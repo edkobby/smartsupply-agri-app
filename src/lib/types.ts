@@ -30,3 +30,14 @@ export interface Testimonial {
   comment: string;
   image: string;
 }
+
+export interface Farm {
+  id: string;
+  name: string;
+  logo: string;
+  location: string;
+  management: 'SmartSupply-managed' | 'Self-managed';
+  rating: number;
+  reviews: number;
+  dataAiHint?: string;
+}

@@ -1,8 +1,11 @@
+"use client"
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { testimonials } from '@/lib/data';
 import { Star } from 'lucide-react';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Autoplay from "embla-carousel-autoplay"
 
 export function TestimonialsSection() {
   return (
@@ -14,30 +17,50 @@ export function TestimonialsSection() {
             Stories from happy customers and proud farm partners.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <Card key={index} className="bg-card">
-              <CardContent className="pt-6">
-                <div className="flex mb-4">
-                    {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
-                    ))}
-                </div>
-                <blockquote className="text-muted-foreground italic mb-6">"{testimonial.comment}"</blockquote>
-                <div className="flex items-center">
-                  <Avatar>
-                    <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
-                    <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="ml-4">
-                    <p className="font-semibold text-primary">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.location}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          plugins={[
+            Autoplay({
+              delay: 5000,
+              stopOnInteraction: true,
+            }),
+          ]}
+          className="w-full"
+        >
+          <CarouselContent>
+            {testimonials.map((testimonial, index) => (
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                 <div className="p-4">
+                    <Card className="bg-card h-full">
+                        <CardContent className="pt-6 flex flex-col h-full">
+                            <div className="flex mb-4">
+                                {[...Array(5)].map((_, i) => (
+                                    <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                                ))}
+                            </div>
+                            <blockquote className="text-muted-foreground italic mb-6 flex-grow">"{testimonial.comment}"</blockquote>
+                            <div className="flex items-center">
+                            <Avatar>
+                                <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
+                                <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className="ml-4">
+                                <p className="font-semibold text-primary">{testimonial.name}</p>
+                                <p className="text-sm text-muted-foreground">{testimonial.location}</p>
+                            </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                 </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
+        </Carousel>
       </div>
     </section>
   );
