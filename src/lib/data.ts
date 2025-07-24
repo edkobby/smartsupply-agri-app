@@ -21,7 +21,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 124,
     stock: 50,
-    tags: ['organic', 'fresh'],
+    tags: ['organic', 'fresh', 'new'],
     dataAiHint: 'heirloom tomatoes'
   },
   {
@@ -105,7 +105,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 88,
     stock: 70,
-    tags: ['organic', 'fresh'],
+    tags: ['organic', 'fresh', 'new'],
     dataAiHint: 'fresh carrots'
   },
   {
@@ -129,25 +129,29 @@ export const testimonials: Testimonial[] = [
         name: 'Sarah L.',
         location: 'Greenwood',
         comment: 'The quality of the produce is unmatched. I love knowing I\'m supporting local farmers and feeding my family the best.',
-        image: 'https://placehold.co/100x100'
+        image: 'https://placehold.co/100x100',
+        rating: 5
     },
     {
         name: 'Mike R.',
         location: 'Oakdale',
         comment: 'SmartSupply has changed the way I shop for groceries. The convenience and freshness are incredible. Highly recommended!',
-        image: 'https://placehold.co/100x100'
+        image: 'https://placehold.co/100x100',
+        rating: 5
     },
     {
         name: 'Jessica P.',
         location: 'Maple Creek',
         comment: 'As a small farmer, this platform has given me access to a whole new market. It\'s easy to use and has been great for my business.',
-        image: 'https://placehold.co/100x100'
+        image: 'https://placehold.co/100x100',
+        rating: 5
     },
     {
         name: 'David Chen',
         location: 'Greenwood',
         comment: 'I\'m consistently impressed with the variety and quality. The featured farms section helped me discover some amazing local producers I never knew about.',
-        image: 'https://placehold.co/100x100'
+        image: 'https://placehold.co/100x100',
+        rating: 4
     }
 ];
 

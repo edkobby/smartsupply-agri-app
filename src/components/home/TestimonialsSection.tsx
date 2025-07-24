@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { testimonials } from '@/lib/data';
-import { Star } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay"
 
@@ -33,24 +33,25 @@ export function TestimonialsSection() {
           <CarouselContent>
             {testimonials.map((testimonial, index) => (
               <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                 <div className="p-4">
-                    <Card className="bg-card h-full">
-                        <CardContent className="pt-6 flex flex-col h-full">
-                            <div className="flex mb-4">
+                 <div className="p-4 h-full">
+                    <Card className="bg-card h-full flex flex-col">
+                        <CardContent className="pt-6 flex flex-col h-full relative">
+                            <Quote className="absolute top-4 right-4 h-10 w-10 text-primary/10" />
+                            <div className="flex items-center mb-4">
+                                <Avatar>
+                                    <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
+                                    <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div className="ml-4">
+                                    <p className="font-semibold text-primary">{testimonial.name}</p>
+                                    <p className="text-sm text-muted-foreground">{testimonial.location}</p>
+                                </div>
+                            </div>
+                            <blockquote className="text-muted-foreground italic mb-4 flex-grow">"{testimonial.comment}"</blockquote>
+                            <div className="flex mt-auto">
                                 {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                                    <Star key={i} className={`h-5 w-5 ${i < testimonial.rating ? 'fill-amber-400 text-amber-400' : 'fill-gray-300 text-gray-300'}`} />
                                 ))}
-                            </div>
-                            <blockquote className="text-muted-foreground italic mb-6 flex-grow">"{testimonial.comment}"</blockquote>
-                            <div className="flex items-center">
-                            <Avatar>
-                                <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
-                                <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <div className="ml-4">
-                                <p className="font-semibold text-primary">{testimonial.name}</p>
-                                <p className="text-sm text-muted-foreground">{testimonial.location}</p>
-                            </div>
                             </div>
                         </CardContent>
                     </Card>

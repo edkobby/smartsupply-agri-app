@@ -29,6 +29,7 @@ export interface Testimonial {
   location: string;
   comment: string;
   image: string;
+  rating: number;
 }
 
 export interface Farm {

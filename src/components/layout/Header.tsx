@@ -8,6 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu';
 import { Menu, Search, ShoppingCart, Heart, User, ChevronDown } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
@@ -18,12 +19,14 @@ import { Input } from '../ui/input';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/products', label: 'Shop' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const pagesLinks = [
-    { href: '/about', label: 'About Us' },
+    { href: '/farms', label: 'Our Farms' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/contact', label: 'Contact Us' },
+    { href: '/blog', label: 'Blog' },
     { href: '/terms', label: 'Terms of Service' },
     { href: '/privacy', label: 'Privacy Policy' },
 ]
@@ -58,12 +61,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        <div className="mr-4 hidden md:flex">
+      <div className="container flex h-20 items-center">
+        <div className="mr-auto hidden md:flex">
           <Logo />
         </div>
 
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center md:hidden mr-4">
             <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -72,37 +75,32 @@ export function Header() {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
-                    <Logo />
-                    <nav className="mt-8 flex flex-col gap-4">
+                    <div className="p-4">
+                      <Logo />
+                    </div>
+                    <nav className="mt-4 flex flex-col gap-2 p-4">
                         {navItems}
                     </nav>
                 </SheetContent>
             </Sheet>
         </div>
+        
+        <div className="md:hidden">
+            <Logo />
+        </div>
 
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            <form>
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search products..."
-                  className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
-                />
-              </div>
-            </form>
-          </div>
-          <nav className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
             {navItems}
-          </nav>
+        </div>
+
+        <div className="flex flex-1 items-center justify-end space-x-2">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" asChild>
               <Link href="/wishlist" aria-label="Wishlist">
                 <div className="relative">
                   <Heart className="h-5 w-5" />
                   {isWishlistReady && wishlistCount > 0 && (
-                    <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs">
+                    <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
                       {wishlistCount}
                     </span>
                   )}
@@ -114,7 +112,7 @@ export function Header() {
                  <div className="relative">
                     <ShoppingCart className="h-5 w-5" />
                     {isCartReady && totalItems > 0 && (
-                        <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs">
+                        <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
                         {totalItems}
                         </span>
                     )}
@@ -131,7 +129,9 @@ export function Header() {
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild><Link href="/login">Login</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/register">Register</Link></DropdownMenuItem>
+                    <DropdownMenuSeparator />
                     <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/orders">My Orders</Link></DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
           </div>
