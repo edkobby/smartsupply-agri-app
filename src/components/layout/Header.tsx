@@ -15,6 +15,7 @@ import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
 import { Input } from '../ui/input';
+import React from 'react';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -34,6 +35,7 @@ const pagesLinks = [
 export function Header() {
   const { totalItems, isCartReady } = useCart();
   const { wishlistCount, isWishlistReady } = useWishlist();
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
 
   const navItems = (
     <>
@@ -65,7 +67,7 @@ export function Header() {
         <div className="mr-auto hidden md:flex">
           <Logo />
         </div>
-
+        
         <div className="flex items-center md:hidden mr-4">
             <Sheet>
                 <SheetTrigger asChild>
@@ -85,15 +87,26 @@ export function Header() {
             </Sheet>
         </div>
         
-        <div className="md:hidden">
+        <div className="md:hidden flex-1 flex justify-center">
             <Logo />
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <nav className="hidden items-center gap-2 md:flex">
             {navItems}
-        </div>
+        </nav>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
+            <div className="relative hidden md:block">
+                <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
+                    <Search className="h-6 w-6 text-primary" />
+                </Button>
+                {isSearchOpen && (
+                    <div className="absolute top-full right-0 mt-2 w-64">
+                        <Input placeholder="Search products..." className="w-full"/>
+                    </div>
+                )}
+            </div>
+
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" asChild>
               <Link href="/wishlist" aria-label="Wishlist">
@@ -134,7 +147,7 @@ export function Header() {
                     <DropdownMenuItem asChild><Link href="/orders">My Orders</Link></DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
-            <Button asChild className="bg-accent hover:bg-yellow-500 text-white rounded-full px-6">
+            <Button asChild className="bg-accent hover:bg-yellow-500 text-white rounded-full px-6 hidden md:inline-flex">
                 <Link href="/register">Sign Up</Link>
             </Button>
           </div>
