@@ -9,7 +9,7 @@ import Autoplay from "embla-carousel-autoplay"
 
 export function TestimonialsSection() {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-16 sm:py-24 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-primary">What Our Community Says</h2>
@@ -34,23 +34,23 @@ export function TestimonialsSection() {
             {testimonials.map((testimonial, index) => (
               <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                  <div className="p-4 h-full">
-                    <Card className="bg-card h-full flex flex-col">
-                        <CardContent className="pt-6 flex flex-col h-full relative">
-                            <Quote className="absolute top-4 right-4 h-10 w-10 text-primary/10" />
+                    <Card className="bg-white h-full flex flex-col shadow-lg rounded-xl">
+                        <CardContent className="p-8 flex flex-col h-full relative">
+                            <Quote className="absolute top-6 right-6 h-12 w-12 text-primary/10" />
                             <div className="flex items-center mb-4">
-                                <Avatar>
+                                <Avatar className="w-16 h-16 border-4 border-accent">
                                     <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
                                     <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
                                 <div className="ml-4">
-                                    <p className="font-semibold text-primary">{testimonial.name}</p>
+                                    <p className="font-semibold text-primary text-lg">{testimonial.name}</p>
                                     <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                                 </div>
                             </div>
-                            <blockquote className="text-muted-foreground italic mb-4 flex-grow">"{testimonial.comment}"</blockquote>
+                            <blockquote className="text-muted-foreground italic text-base mb-4 flex-grow">"{testimonial.comment}"</blockquote>
                             <div className="flex mt-auto">
                                 {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className={`h-5 w-5 ${i < testimonial.rating ? 'fill-amber-400 text-amber-400' : 'fill-gray-300 text-gray-300'}`} />
+                                    <Star key={i} className={`h-5 w-5 ${i < testimonial.rating ? 'fill-accent text-accent' : 'fill-gray-300 text-gray-300'}`} />
                                 ))}
                             </div>
                         </CardContent>

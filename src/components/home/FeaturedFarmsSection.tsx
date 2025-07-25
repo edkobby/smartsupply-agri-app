@@ -9,7 +9,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 
 export function FeaturedFarmsSection() {
   return (
-    <section className="py-16 sm:py-24 bg-card">
+    <section className="py-16 sm:py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-primary">Featured Farms</h2>
@@ -28,7 +28,7 @@ export function FeaturedFarmsSection() {
             {farms.map((farm) => (
               <CarouselItem key={farm.id} className="md:basis-1/2 lg:basis-1/3">
                 <div className="p-1">
-                  <Card className="group overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300">
+                  <Card className="group overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 rounded-xl">
                     <Link href={`/farms/${farm.id}`} className="block">
                       <div className="relative">
                         <Image
@@ -36,33 +36,33 @@ export function FeaturedFarmsSection() {
                             alt={`${farm.name} cover image`}
                             width={400}
                             height={200}
-                            className="w-full h-32 object-cover"
+                            className="w-full h-40 object-cover"
                             data-ai-hint="farm landscape"
                         />
                          <div className="absolute bottom-0 left-4 translate-y-1/2">
                             <Image
                                 src={farm.logo}
                                 alt={`${farm.name} logo`}
-                                width={64}
-                                height={64}
-                                className="rounded-full w-16 h-16 object-cover border-4 border-card bg-card"
+                                width={80}
+                                height={80}
+                                className="rounded-full w-20 h-20 object-cover border-4 border-white bg-white shadow-md"
                                 data-ai-hint={farm.dataAiHint}
                             />
                         </div>
                       </div>
-                      <CardContent className="p-4 pt-10">
-                        <h3 className="font-bold text-lg text-primary truncate">{farm.name}</h3>
-                        <div className="flex items-center text-sm text-muted-foreground mt-1">
-                            <MapPin className="w-4 h-4 mr-1"/>
+                      <CardContent className="p-6 pt-14">
+                        <h3 className="font-bold text-xl text-primary truncate group-hover:text-accent">{farm.name}</h3>
+                        <div className="flex items-center text-base text-muted-foreground mt-2">
+                            <MapPin className="w-5 h-5 mr-2 text-accent"/>
                             <p>{farm.location}</p>
                         </div>
-                         <div className="flex items-center gap-4 mt-2 justify-between">
+                         <div className="flex items-center gap-4 mt-4 justify-between">
                             <div className="flex items-center gap-1">
-                                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                                <span className="text-sm font-semibold">{farm.rating}</span>
-                                <span className="text-sm text-muted-foreground">({farm.reviews} reviews)</span>
+                                <Star className="w-5 h-5 fill-accent text-accent" />
+                                <span className="text-base font-semibold text-primary">{farm.rating}</span>
+                                <span className="text-base text-muted-foreground">({farm.reviews} reviews)</span>
                             </div>
-                           <Badge variant={farm.management === 'SmartSupply-managed' ? 'default' : 'secondary'}>
+                           <Badge variant={farm.management === 'SmartSupply-managed' ? 'default' : 'secondary'} className="text-sm rounded-md">
                             {farm.management}
                            </Badge>
                         </div>

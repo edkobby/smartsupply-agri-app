@@ -39,12 +39,12 @@ export function Header() {
     <>
       {navLinks.map((link) => (
         <Button key={link.href} variant="ghost" asChild>
-          <Link href={link.href}>{link.label}</Link>
+          <Link href={link.href} className="text-base font-semibold text-primary hover:text-accent">{link.label}</Link>
         </Button>
       ))}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost">
+          <Button variant="ghost" className="text-base font-semibold text-primary hover:text-accent">
             Pages <ChevronDown className="h-4 w-4 ml-1" />
           </Button>
         </DropdownMenuTrigger>
@@ -98,9 +98,9 @@ export function Header() {
             <Button variant="ghost" size="icon" asChild>
               <Link href="/wishlist" aria-label="Wishlist">
                 <div className="relative">
-                  <Heart className="h-5 w-5" />
+                  <Heart className="h-6 w-6 text-primary hover:text-accent" />
                   {isWishlistReady && wishlistCount > 0 && (
-                    <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
+                    <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white text-xs font-bold">
                       {wishlistCount}
                     </span>
                   )}
@@ -110,9 +110,9 @@ export function Header() {
             <Button variant="ghost" size="icon" asChild>
               <Link href="/cart" aria-label="Shopping Cart">
                  <div className="relative">
-                    <ShoppingCart className="h-5 w-5" />
+                    <ShoppingCart className="h-6 w-6 text-primary hover:text-accent" />
                     {isCartReady && totalItems > 0 && (
-                        <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
+                        <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white text-xs font-bold">
                         {totalItems}
                         </span>
                     )}
@@ -122,18 +122,21 @@ export function Header() {
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
-                        <User className="h-5 w-5" />
+                        <User className="h-6 w-6 text-primary hover:text-accent" />
                         <span className="sr-only">User Menu</span>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild><Link href="/login">Login</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/register">Register</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/login">Sign In</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/register">Sign Up</Link></DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/orders">My Orders</Link></DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
+            <Button asChild className="bg-accent hover:bg-yellow-500 text-white rounded-full px-6">
+                <Link href="/register">Sign Up</Link>
+            </Button>
           </div>
         </div>
       </div>
