@@ -176,13 +176,7 @@ export function Header() {
                 </div>
                 </Link>
             </Button>
-        </div>
-        <div className="hidden lg:flex items-center gap-2 ml-2">
-            <Button variant="link" asChild><Link href="/login">Sign In</Link></Button>
-            <Button asChild variant="accent"><Link href="/register">Sign Up</Link></Button>
-        </div>
-         <div className="lg:hidden">
-            <DropdownMenu>
+             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
                         <User className="h-6 w-6 text-primary hover:text-secondary" />
