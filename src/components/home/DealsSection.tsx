@@ -31,7 +31,7 @@ export function DealsSection() {
             <div className="md:col-span-1">
                 <div className="relative rounded-lg overflow-hidden h-full">
                     <Image
-                        src="https://placehold.co/300x500"
+                        src="https://smartsupplyagridemo.netlify.app/assets/images/misc/deal-banner.jpg"
                         alt="Farming equipment"
                         width={300}
                         height={500}

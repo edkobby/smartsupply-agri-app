@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const campaigns = [
   {
-    image: "https://placehold.co/600x400",
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/1.png",
     title: "Harvesting Tools",
     subtitle: "UPTO 35% OFF",
     link: "/products?category=tools",
@@ -13,7 +13,7 @@ const campaigns = [
     dataAiHint: "harvesting tools"
   },
   {
-    image: "https://placehold.co/600x400",
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/2.png",
     title: "Seeds & Fertilizers",
     subtitle: "UPTO 25% OFF",
     link: "/products?category=seeds-fertilizers",
@@ -22,7 +22,7 @@ const campaigns = [
     dataAiHint: "seeds fertilizer"
   },
   {
-    image: "https://placehold.co/600x400",
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/3.png",
     title: "Irrigation Systems",
     subtitle: "UPTO 45% OFF",
     link: "/products?category=irrigation",
@@ -31,7 +31,7 @@ const campaigns = [
     dataAiHint: "irrigation system"
   },
   {
-    image: "https://placehold.co/600x400",
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/4.png",
     title: "Protective Gear",
     subtitle: "UPTO 55% OFF",
     link: "/products?category=safety-gear",

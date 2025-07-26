@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section className="relative bg-gray-900 text-white h-[600px] flex items-center">
       <Image 
-        src="https://placehold.co/1200x600" 
+        src="https://smartsupplyagridemo.netlify.app/assets/images/hero/1.jpg" 
         alt="A farmer in a lush green field"
         layout="fill"
         objectFit="cover"

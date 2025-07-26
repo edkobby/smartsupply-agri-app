@@ -19,7 +19,7 @@ export function SuperCampaignsSection() {
                                 <Link href="/products/1">Shop Now</Link>
                             </Button>
                         </div>
-                        <Image src="https://placehold.co/200x200" alt="Hybrid Corn Seeds" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="corn seeds bag" />
+                        <Image src="https://smartsupplyagridemo.netlify.app/assets/images/products/corn-seeds.png" alt="Hybrid Corn Seeds" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="corn seeds bag" />
                     </div>
                      <div className="relative rounded-lg p-8 flex items-center bg-purple-100/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-105">
                         <div className="relative z-10">
@@ -30,7 +30,7 @@ export function SuperCampaignsSection() {
                                 <Link href="/products/1">Shop Now</Link>
                             </Button>
                         </div>
-                        <Image src="https://placehold.co/200x200" alt="Power Tiller" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="power tiller" />
+                        <Image src="https://smartsupplyagridemo.netlify.app/assets/images/products/power-tiller.png" alt="Power Tiller" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="power tiller" />
                     </div>
                 </div>
             </div>

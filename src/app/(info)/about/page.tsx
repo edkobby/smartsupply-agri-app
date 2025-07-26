@@ -8,7 +8,7 @@ export default function AboutPage() {
         We are passionate about connecting communities with the freshest, highest-quality produce from local farms. Our mission is to build a sustainable food system that benefits both consumers and producers.
       </p>
       <Image 
-        src="https://placehold.co/800x400" 
+        src="https://smartsupplyagridemo.netlify.app/assets/images/about/1.jpg" 
         alt="Team of farmers" 
         width={800} 
         height={400} 
