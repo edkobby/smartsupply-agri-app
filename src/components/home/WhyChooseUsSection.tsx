@@ -1,4 +1,4 @@
-import { Award, Truck, ShieldCheck, Leaf, CreditCard, Smile } from 'lucide-react';
+import { Award, Truck, Leaf, CreditCard } from 'lucide-react';
 import Image from 'next/image';
 
 const features = [
