@@ -8,116 +8,155 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu';
-import { Menu, Search, ShoppingCart, Heart, User, ChevronDown } from 'lucide-react';
+import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
-import { Input } from '../ui/input';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/products', label: 'Shop' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+const marketplaceLinks = [
+    { href: '/products', label: 'Browse Products' },
+    { href: '/products?category=fresh-fruits-vegetables', label: 'Fresh Fruits & Vegetables' },
+    { href: '/products?category=grains-cereals', label: 'Grains & Cereals' },
+    { href: '/products?category=organic-products', label: 'Organic Products' },
 ];
-
-const pagesLinks = [
-    { href: '/farms', label: 'Our Farms' },
-    { href: '/faq', label: 'FAQ' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/terms', label: 'Terms of Service' },
-    { href: '/privacy', label: 'Privacy Policy' },
+const servicesLinks = [
+    { href: '/services', label: 'Services' },
+    { href: '/equipment-rental', label: 'Equipment Rental' },
+    { href: '/delivery-services', label: 'Delivery Services' },
+    { href: '/farmer-storefronts', label: 'Farmer Storefronts' },
 ]
+const pagesLinks = [
+    { href: '/about', label: 'About Us' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/contact', label: 'Contact' },
+    { href: '/faq', label: 'FAQ' },
+    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/coming-soon', label: 'Coming Soon' },
+]
+
+function NavMenu({ links, title }: { links: {href: string, label: string}[], title: string }) {
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
+                    {title} <ChevronDown className="h-4 w-4 ml-1" />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+                {links.map((link) => (
+                    <DropdownMenuItem key={link.href} asChild>
+                        <Link href={link.href}>{link.label}</Link>
+                    </DropdownMenuItem>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+}
+
+function CountdownTimer() {
+  const [timeLeft, setTimeLeft] = useState({ hours: 24, minutes: 40, seconds: 0 });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(prevTime => {
+        const { hours, minutes, seconds } = prevTime;
+        if (seconds > 0) {
+          return { ...prevTime, seconds: seconds - 1 };
+        }
+        if (minutes > 0) {
+          return { ...prevTime, minutes: minutes - 1, seconds: 59 };
+        }
+        if (hours > 0) {
+          return { ...prevTime, hours: hours - 1, minutes: 59, seconds: 59 };
+        }
+        return prevTime;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="flex items-center gap-2 text-sm">
+        <Clock className="h-5 w-5"/>
+        <span>{String(timeLeft.hours).padStart(2, '0')}h</span>
+        <span>{String(timeLeft.minutes).padStart(2, '0')}m</span>
+        <span className="hidden sm:inline">{String(timeLeft.seconds).padStart(2, '0')}s</span>
+    </div>
+  );
+}
+
+function TopBar() {
+    return (
+        <div className="bg-primary text-white">
+            <div className="container mx-auto px-4 h-10 flex items-center justify-between">
+                <p className="text-sm font-medium">FREE DELIVERY FOR ALL ORDERS OF $50+</p>
+                <CountdownTimer />
+            </div>
+        </div>
+    )
+}
+
 
 export function Header() {
   const { totalItems, isCartReady } = useCart();
   const { wishlistCount, isWishlistReady } = useWishlist();
 
   const navItems = (
-    <>
-      {navLinks.map((link) => (
-        <Button key={link.href} variant="ghost" asChild>
-          <Link href={link.href} className="text-base font-semibold text-primary hover:text-secondary">{link.label}</Link>
+      <>
+        <Button variant="ghost" asChild>
+            <Link href="/" className="text-base font-semibold text-primary hover:text-secondary px-3">HOME</Link>
         </Button>
-      ))}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary">
-            Pages <ChevronDown className="h-4 w-4 ml-1" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          {pagesLinks.map((link) => (
-            <DropdownMenuItem key={link.href} asChild>
-              <Link href={link.href}>{link.label}</Link>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </>
+        <NavMenu links={marketplaceLinks} title="MARKETPLACE" />
+        <NavMenu links={servicesLinks} title="SERVICES" />
+        <Button variant="ghost" asChild>
+            <Link href="/farmers" className="text-base font-semibold text-primary hover:text-secondary px-3">FARMERS</Link>
+        </Button>
+        <Button variant="ghost" asChild>
+            <Link href="/fresh-produce" className="text-base font-semibold text-primary hover:text-secondary px-3">FRESH PRODUCE</Link>
+        </Button>
+        <NavMenu links={pagesLinks} title="PAGES" />
+      </>
   );
 
-  return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
-        <div className="mr-auto hidden md:flex">
-          <Logo />
-        </div>
-        
-        <div className="flex items-center md:hidden mr-4">
-            <Sheet>
-                <SheetTrigger asChild>
-                    <Button variant="outline" size="icon">
-                    <Menu className="h-6 w-6" />
-                    <span className="sr-only">Open navigation menu</span>
-                    </Button>
-                </SheetTrigger>
-                <SheetContent side="left">
-                    <div className="p-4">
-                      <Logo />
-                    </div>
-                    <nav className="mt-4 flex flex-col gap-2 p-4">
-                        {navItems}
-                    </nav>
-                </SheetContent>
-            </Sheet>
-        </div>
-        
-        <div className="md:hidden flex-1 flex justify-center">
-            <Logo />
-        </div>
-
-        <nav className="hidden items-center gap-2 md:flex mx-auto">
-            {navItems}
-        </nav>
-
-        <div className="flex flex-1 items-center justify-end space-x-2">
-            <div className="relative flex items-center border rounded-full px-2">
-                <Input placeholder="Search..." className="border-none focus-visible:ring-0 h-9 w-40"/>
-                <Button variant="ghost" size="icon" className="h-8 w-8">
-                    <Search className="h-5 w-5 text-primary" />
-                </Button>
-            </div>
-
-          <div className="flex items-center gap-1">
+  const rightSideItems = (
+    <div className="flex items-center gap-2">
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="text-sm">ENGLISH <ChevronDown className="h-4 w-4 ml-1" /></Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+                <DropdownMenuItem>ENGLISH</DropdownMenuItem>
+                <DropdownMenuItem>ESPAÑOL</DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                 <Button variant="ghost" size="sm" className="text-sm">USD $ <ChevronDown className="h-4 w-4 ml-1" /></Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+                <DropdownMenuItem>USD $</DropdownMenuItem>
+                <DropdownMenuItem>EUR €</DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+        <div className="flex items-center gap-1 ml-2">
             <Button variant="ghost" size="icon" asChild>
-              <Link href="/wishlist" aria-label="Wishlist">
+                <Link href="/wishlist" aria-label="Wishlist">
                 <div className="relative">
-                  <Heart className="h-6 w-6 text-primary hover:text-destructive" />
-                  {isWishlistReady && wishlistCount > 0 && (
+                    <Heart className="h-6 w-6 text-primary hover:text-destructive" />
+                    {isWishlistReady && wishlistCount > 0 && (
                     <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white text-xs font-bold">
-                      {wishlistCount}
+                        {wishlistCount}
                     </span>
-                  )}
+                    )}
                 </div>
-              </Link>
+                </Link>
             </Button>
             <Button variant="ghost" size="icon" asChild>
-              <Link href="/cart" aria-label="Shopping Cart">
-                 <div className="relative">
+                <Link href="/cart" aria-label="Shopping Cart">
+                    <div className="relative">
                     <ShoppingCart className="h-6 w-6 text-primary hover:text-secondary" />
                     {isCartReady && totalItems > 0 && (
                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white text-xs font-bold">
@@ -125,26 +164,69 @@ export function Header() {
                         </span>
                     )}
                 </div>
-              </Link>
+                </Link>
             </Button>
+        </div>
+        <div className="hidden lg:flex items-center gap-2 ml-2">
+            <Button variant="link" asChild><Link href="/login">Sign In</Link></Button>
+            <Button asChild variant="accent"><Link href="/register">Sign Up</Link></Button>
+        </div>
+         <div className="lg:hidden">
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
                         <User className="h-6 w-6 text-primary hover:text-secondary" />
-                        <span className="sr-only">User Menu</span>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild><Link href="/login">Sign In</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/register">Sign Up</Link></DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/orders">My Orders</Link></DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
-          </div>
         </div>
-      </div>
+    </div>
+  );
+
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <TopBar />
+        <div className="container flex h-20 items-center">
+            <div className="mr-6 hidden lg:flex">
+                <Logo />
+            </div>
+            
+            <div className="flex items-center lg:hidden mr-4">
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="outline" size="icon">
+                        <Menu className="h-6 w-6" />
+                        <span className="sr-only">Open navigation menu</span>
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left" className="w-full sm:w-[320px]">
+                        <div className="p-4 border-b">
+                            <Logo />
+                        </div>
+                        <nav className="mt-4 flex flex-col gap-2 p-4">
+                            {navItems}
+                        </nav>
+                    </SheetContent>
+                </Sheet>
+            </div>
+            
+            <div className="lg:hidden flex-1 flex justify-center">
+                <Logo />
+            </div>
+
+            <nav className="hidden items-center gap-1 lg:flex flex-1">
+                {navItems}
+            </nav>
+
+            <div className="flex items-center justify-end">
+                {rightSideItems}
+            </div>
+        </div>
     </header>
   );
 }
