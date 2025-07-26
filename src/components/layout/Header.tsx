@@ -20,13 +20,12 @@ const marketplaceLinks = [
     { href: '/products?category=fresh-fruits-vegetables', label: 'Fresh Fruits & Vegetables' },
     { href: '/products?category=grains-cereals', label: 'Grains & Cereals' },
     { href: '/products?category=organic-products', label: 'Organic Products' },
-];
-const servicesLinks = [
     { href: '/services', label: 'Services' },
     { href: '/equipment-rental', label: 'Equipment Rental' },
     { href: '/delivery-services', label: 'Delivery Services' },
     { href: '/farmer-storefronts', label: 'Farmer Storefronts' },
-]
+];
+
 const pagesLinks = [
     { href: '/about', label: 'About Us' },
     { href: '/blog', label: 'Blog' },
@@ -110,14 +109,13 @@ export function Header() {
             <Link href="/" className="text-base font-semibold text-primary hover:text-secondary px-3">HOME</Link>
         </Button>
         <NavMenu links={marketplaceLinks} title="MARKETPLACE" />
-        <NavMenu links={servicesLinks} title="SERVICES" />
+        <NavMenu links={pagesLinks} title="PAGES" />
         <Button variant="ghost" asChild>
             <Link href="/farmers" className="text-base font-semibold text-primary hover:text-secondary px-3">FARMERS</Link>
         </Button>
         <Button variant="ghost" asChild>
             <Link href="/fresh-produce" className="text-base font-semibold text-primary hover:text-secondary px-3">FRESH PRODUCE</Link>
         </Button>
-        <NavMenu links={pagesLinks} title="PAGES" />
       </>
   );
 
