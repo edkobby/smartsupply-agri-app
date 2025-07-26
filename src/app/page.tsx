@@ -7,6 +7,7 @@ import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { FeaturedBrandsSection } from "@/components/home/FeaturedBrandsSection";
 import { CampaignsSection } from "@/components/home/CampaignsSection";
 import { SuperCampaignsSection } from "@/components/home/SuperCampaignsSection";
+import { FarmSuppliesSection } from "@/components/home/FarmSuppliesSection";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <SuperCampaignsSection />
       <div className="bg-white">
         <FeaturedProductsSection />
+        <FarmSuppliesSection />
         <TestimonialsSection />
         <FeaturedBrandsSection />
       </div>

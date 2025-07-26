@@ -33,16 +33,16 @@ const heroSlides = [
   },
   {
     image:
-      'https://smartsupplyagridemo.netlify.app/assets/images/hero/2.jpg',
-    alt: 'A vibrant display of fresh fruits and vegetables at a market',
-    hint: 'fresh fruit vegetables',
-    badge: 'EAT THE RAINBOW',
-    title: 'Healthy, Vibrant, Delicious',
+      'https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=2874&auto=format&fit=crop',
+    alt: 'Farming tools and supplies organized neatly',
+    hint: 'farming tools supplies',
+    badge: 'SUPPLIES & ESSENTIALS',
+    title: 'Equip Your Success',
     description:
-      'Explore our colorful selection of fruits and vegetables, packed with nutrients and flavor.',
+      'Find high-quality farming tools, seeds, and essential supplies to maximize your yield and efficiency.',
     primaryCta: {
-      text: 'Shop Fruits & Veggies',
-      link: '/products?category=fresh-fruits-vegetables',
+      text: 'Shop Farm Supplies',
+      link: '/products?category=supplies',
     },
     secondaryCta: {
       text: 'Learn More',

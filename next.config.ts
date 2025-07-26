@@ -21,7 +21,13 @@ const nextConfig: NextConfig = {
         hostname: 'smartsupplyagridemo.netlify.app',
         port: '',
         pathname: '/**',
-      }
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
