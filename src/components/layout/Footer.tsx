@@ -12,7 +12,7 @@ export function Footer() {
             <div className="lg:col-span-4 space-y-6">
                 <Logo />
                 <p className="text-base max-w-xs text-muted-foreground">
-                Your one-stop shop for premium agricultural supplies, direct from the source.
+                Fresh from the farm, direct to your door. Your source for local, high-quality produce.
                 </p>
                 <div className="rounded-lg border p-4 bg-primary/5">
                     <div className="flex items-center gap-3">
@@ -46,7 +46,7 @@ export function Footer() {
                         <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
                         <li><Link href="/contact" className="hover:text-primary">Contact Us</Link></li>
                         <li><Link href="/blog" className="hover:text-primary">Blog</Link></li>
-                        <li><Link href="#" className="hover:text-primary">Careers</Link></li>
+                        <li><Link href="/farms" className="hover:text-primary">Our Farmers</Link></li>
                     </ul>
                 </div>
                 <div>
@@ -67,12 +67,12 @@ export function Footer() {
                         <li><Link href="#" className="hover:text-primary">Returns</Link></li>
                     </ul>
                 </div>
-                <div>
-                    <h3 className="font-semibold text-lg mb-4 text-primary">For Business</h3>
+                 <div>
+                    <h3 className="font-semibold text-lg mb-4 text-primary">For Farmers</h3>
                      <ul className="space-y-3 text-base text-muted-foreground">
-                        <li><Link href="#" className="hover:text-primary">Become a Vendor</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Become a Partner</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Farmer Tools</Link></li>
                         <li><Link href="#" className="hover:text-primary">Affiliate Program</Link></li>
-                        <li><Link href="#" className="hover:text-primary">Corporate Sales</Link></li>
                     </ul>
                 </div>
             </div>

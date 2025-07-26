@@ -17,14 +17,14 @@ import { useWishlist } from '@/hooks/useWishlist';
 import React, { useState, useEffect } from 'react';
 
 const marketplaceLinks = [
-    { href: '/products', label: 'Browse Products' },
-    { href: '/products?category=fresh-fruits-vegetables', label: 'Fresh Fruits & Vegetables' },
-    { href: '/products?category=grains-cereals', label: 'Grains & Cereals' },
-    { href: '/products?category=organic-products', label: 'Organic Products' },
-    { href: '/services', label: 'Services' },
-    { href: '/equipment-rental', label: 'Equipment Rental' },
-    { href: '/delivery-services', label: 'Delivery Services' },
-    { href: '/farmer-storefronts', label: 'Farmer Storefronts' },
+    { href: '/products', label: 'Browse All Produce' },
+    { href: '/products?category=fruits', label: 'Fruits' },
+    { href: '/products?category=vegetables', label: 'Vegetables' },
+    { href: '/products?category=dairy-eggs', label: 'Dairy & Eggs' },
+    { href: '/products?category=meat-seafood', label: 'Meat & Seafood' },
+    { href: '/products?category=bakery', label: 'Bakery' },
+    { href: '/products?category=pantry', label: 'Pantry' },
+    { href: '/products?category=organic', label: 'Organic Shop' },
 ];
 
 const pagesLinks = [
@@ -32,34 +32,30 @@ const pagesLinks = [
     { href: '/blog', label: 'Blog' },
     { href: '/contact', label: 'Contact' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/farms', label: 'Our Farmers'},
     { href: '/coming-soon', label: 'Coming Soon' },
 ]
 
 function NavMenu({ links, title }: { links: {href: string, label: string}[], title: string }) {
     const [isOpen, setIsOpen] = useState(false);
 
-    const handleOpenChange = (open: boolean) => {
-        setIsOpen(open);
-    };
-
     return (
-        <DropdownMenu open={isOpen} onOpenChange={handleOpenChange}>
-            <div onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
-                        {title} <ChevronDown className="h-4 w-4 ml-1" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                    {links.map((link) => (
-                        <DropdownMenuItem key={link.href} asChild>
-                            <Link href={link.href}>{link.label}</Link>
-                        </DropdownMenuItem>
-                    ))}
-                </DropdownMenuContent>
-            </div>
-        </DropdownMenu>
+      <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+        <div onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
+          <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
+                  {title} <ChevronDown className="h-4 w-4 ml-1" />
+              </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent onMouseLeave={() => setIsOpen(false)}>
+              {links.map((link) => (
+                  <DropdownMenuItem key={link.href} asChild>
+                      <Link href={link.href}>{link.label}</Link>
+                  </DropdownMenuItem>
+              ))}
+          </DropdownMenuContent>
+        </div>
+      </DropdownMenu>
     )
 }
 
@@ -125,8 +121,8 @@ export function Header() {
         <Button variant="ghost" asChild>
             <Link href="/farmers" className="text-base font-semibold text-primary hover:text-secondary px-3">FARMERS</Link>
         </Button>
-        <Button variant="ghost" asChild>
-            <Link href="/fresh-produce" className="text-base font-semibold text-primary hover:text-secondary px-3">FRESH PRODUCE</Link>
+         <Button variant="ghost" asChild>
+            <Link href="/about" className="text-base font-semibold text-primary hover:text-secondary px-3">ABOUT</Link>
         </Button>
       </>
   );

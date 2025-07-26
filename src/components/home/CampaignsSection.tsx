@@ -4,40 +4,40 @@ import { Button } from "@/components/ui/button";
 
 const campaigns = [
   {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/1.png",
-    title: "Harvesting Tools",
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/fresh-vegetables.png",
+    title: "Fresh Vegetables",
     subtitle: "UPTO 35% OFF",
-    link: "/products?category=tools",
-    bgColor: "bg-orange-100",
-    buttonColor: "bg-orange-500 hover:bg-orange-600",
-    dataAiHint: "harvesting tools"
-  },
-  {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/2.png",
-    title: "Seeds & Fertilizers",
-    subtitle: "UPTO 25% OFF",
-    link: "/products?category=seeds-fertilizers",
+    link: "/products?category=vegetables",
     bgColor: "bg-green-100",
     buttonColor: "bg-primary hover:bg-secondary",
-    dataAiHint: "seeds fertilizer"
+    dataAiHint: "fresh vegetables"
   },
   {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/3.png",
-    title: "Irrigation Systems",
-    subtitle: "UPTO 45% OFF",
-    link: "/products?category=irrigation",
-    bgColor: "bg-cyan-100",
-    buttonColor: "bg-cyan-500 hover:bg-cyan-600",
-    dataAiHint: "irrigation system"
-  },
-  {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/4.png",
-    title: "Protective Gear",
-    subtitle: "UPTO 55% OFF",
-    link: "/products?category=safety-gear",
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/fresh-fruits.png",
+    title: "Fresh Fruits",
+    subtitle: "UPTO 25% OFF",
+    link: "/products?category=fruits",
     bgColor: "bg-red-100",
     buttonColor: "bg-red-500 hover:bg-red-600",
-    dataAiHint: "protective farm gear"
+    dataAiHint: "fresh fruits"
+  },
+  {
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/farm-dairy.png",
+    title: "Farm Dairy",
+    subtitle: "UPTO 45% OFF",
+    link: "/products?category=dairy",
+    bgColor: "bg-blue-100",
+    buttonColor: "bg-blue-500 hover:bg-blue-600",
+    dataAiHint: "dairy products"
+  },
+  {
+    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/organic-food.png",
+    title: "Organic Food",
+    subtitle: "UPTO 55% OFF",
+    link: "/products?category=organic",
+    bgColor: "bg-orange-100",
+    buttonColor: "bg-orange-500 hover:bg-orange-600",
+    dataAiHint: "organic food"
   },
 ];
 

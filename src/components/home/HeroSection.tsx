@@ -16,33 +16,33 @@ const heroSlides = [
   {
     image:
       'https://smartsupplyagridemo.netlify.app/assets/images/hero/1.jpg',
-    alt: 'A farmer in a lush green field',
-    hint: 'farmer field',
-    badge: 'TOP-TIER SUPPLIES',
-    title: 'Powering Modern Agriculture',
+    alt: 'A farmer in a lush green field holding a crate of fresh vegetables',
+    hint: 'farmer fresh vegetables',
+    badge: 'FARM-FRESH DAILY',
+    title: 'Straight from the Farm, to You',
     description:
-      "Discover top-quality seeds, equipment, and solutions to boost your farm's productivity and yield.",
+      "Discover the freshest, locally-sourced produce delivered directly to your doorstep. Taste the difference quality makes.",
     primaryCta: {
-      text: 'Shop Now',
+      text: 'Shop All Produce',
       link: '/products',
     },
     secondaryCta: {
-      text: 'Rent Equipment',
-      link: '/equipment',
+      text: 'Find a Farm',
+      link: '/farms',
     },
   },
   {
     image:
-      'https://smartsupplyagridemo.netlify.app/assets/images/misc/deal-banner.jpg',
-    alt: 'A tractor working in a field at sunset',
-    hint: 'tractor field sunset',
-    badge: 'ADVANCED MACHINERY',
-    title: 'Efficiency in Every Acre',
+      'https://smartsupplyagridemo.netlify.app/assets/images/hero/2.jpg',
+    alt: 'A vibrant display of fresh fruits and vegetables at a market',
+    hint: 'fresh fruit vegetables',
+    badge: 'EAT THE RAINBOW',
+    title: 'Healthy, Vibrant, Delicious',
     description:
-      'Explore our range of high-performance tractors and farming equipment for optimal results.',
+      'Explore our colorful selection of fruits and vegetables, packed with nutrients and flavor.',
     primaryCta: {
-      text: 'View Equipment',
-      link: '/products?category=equipment',
+      text: 'Shop Fruits & Veggies',
+      link: '/products?category=fresh-fruits-vegetables',
     },
     secondaryCta: {
       text: 'Learn More',
@@ -51,13 +51,13 @@ const heroSlides = [
   },
   {
     image:
-      'https://smartsupplyagridemo.netlify.app/assets/images/about/1.jpg',
-    alt: 'Farmers inspecting crops',
-    hint: 'farmers inspecting crops',
-    badge: 'ORGANIC SOLUTIONS',
-    title: 'Sustainable Farming Starts Here',
+      'https://smartsupplyagridemo.netlify.app/assets/images/hero/3.jpg',
+    alt: 'A person holding a basket of organic vegetables',
+    hint: 'basket organic vegetables',
+    badge: 'CERTIFIED ORGANIC',
+    title: 'Pure Goodness, Grown Naturally',
     description:
-      'From organic seeds to natural pest control, find everything you need for sustainable agriculture.',
+      'From organic greens to natural dairy, find everything you need for a healthy, sustainable lifestyle.',
     primaryCta: {
       text: 'Shop Organic',
       link: '/products?category=organic',

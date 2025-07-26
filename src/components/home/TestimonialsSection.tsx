@@ -26,7 +26,7 @@ export function TestimonialsSection() {
         >
           <div className="flex justify-between items-center mb-12">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-primary">Product Reviews</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-primary">What Our Customers Say</h2>
               <p className="mt-2 text-lg text-muted-foreground">
                   Stories from happy customers and proud farm partners.
               </p>

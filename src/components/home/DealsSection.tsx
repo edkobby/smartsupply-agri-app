@@ -12,28 +12,28 @@ import Autoplay from 'embla-carousel-autoplay';
 
 const bannerSlides = [
     {
-        image: "https://smartsupplyagridemo.netlify.app/assets/images/misc/deal-banner.jpg",
-        alt: "Farming equipment",
-        hint: "farming equipment",
-        title: "Quality Equipment",
-        description: "Get the best deals on farming machinery.",
-        link: "/products?category=equipment",
+        image: "https://smartsupplyagridemo.netlify.app/assets/images/misc/deal-banner-fresh.jpg",
+        alt: "Fresh vegetables",
+        hint: "fresh vegetables",
+        title: "Summer Harvest Deals",
+        description: "Get the best prices on seasonal produce.",
+        link: "/products?tag=sale",
     },
     {
-        image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/2.png",
-        alt: "Seeds and fertilizers",
-        hint: "seeds fertilizer",
-        title: "Top-Grade Seeds",
-        description: "Everything you need for a successful planting season.",
-        link: "/products?category=seeds-fertilizers",
+        image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/fresh-fruits.png",
+        alt: "Fresh fruits",
+        hint: "fresh fruits",
+        title: "Juicy Fruit Bonanza",
+        description: "Everything you need for a healthy, refreshing snack.",
+        link: "/products?category=fruits",
     },
      {
-        image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/3.png",
-        alt: "Irrigation systems",
-        hint: "irrigation system",
-        title: "Smart Irrigation",
-        description: "Water-efficient solutions for modern farms.",
-        link: "/products?category=irrigation",
+        image: "https://smartsupplyagridemo.netlify.app/assets/images/hero/3.jpg",
+        alt: "Organic produce",
+        hint: "organic produce",
+        title: "Go Organic",
+        description: "Certified organic produce, fresh from the farm.",
+        link: "/products?category=organic",
     }
 ]
 

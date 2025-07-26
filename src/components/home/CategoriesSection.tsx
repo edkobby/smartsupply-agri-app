@@ -11,9 +11,9 @@ export function CategoriesSection() {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-12">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-primary">Items/Categories</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-primary">Shop By Category</h2>
               <p className="mt-2 text-lg text-muted-foreground">
-                  Browse our wide range of agricultural supplies.
+                  Browse our wide range of farm-fresh products.
               </p>
             </div>
             <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white rounded-md">
