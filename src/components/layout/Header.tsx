@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -36,20 +37,28 @@ const pagesLinks = [
 ]
 
 function NavMenu({ links, title }: { links: {href: string, label: string}[], title: string }) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const handleOpenChange = (open: boolean) => {
+        setIsOpen(open);
+    };
+
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
-                    {title} <ChevronDown className="h-4 w-4 ml-1" />
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-                {links.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                        <Link href={link.href}>{link.label}</Link>
-                    </DropdownMenuItem>
-                ))}
-            </DropdownMenuContent>
+        <DropdownMenu open={isOpen} onOpenChange={handleOpenChange}>
+            <div onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
+                        {title} <ChevronDown className="h-4 w-4 ml-1" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    {links.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild>
+                            <Link href={link.href}>{link.label}</Link>
+                        </DropdownMenuItem>
+                    ))}
+                </DropdownMenuContent>
+            </div>
         </DropdownMenu>
     )
 }
@@ -58,23 +67,26 @@ function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState({ hours: 24, minutes: 40, seconds: 0 });
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(prevTime => {
-        const { hours, minutes, seconds } = prevTime;
-        if (seconds > 0) {
-          return { ...prevTime, seconds: seconds - 1 };
-        }
-        if (minutes > 0) {
-          return { ...prevTime, minutes: minutes - 1, seconds: 59 };
-        }
-        if (hours > 0) {
-          return { ...prevTime, hours: hours - 1, minutes: 59, seconds: 59 };
-        }
-        return prevTime;
-      });
-    }, 1000);
+    // This check is to prevent errors during server-side rendering
+    if (typeof window !== 'undefined') {
+        const timer = setInterval(() => {
+        setTimeLeft(prevTime => {
+            const { hours, minutes, seconds } = prevTime;
+            if (seconds > 0) {
+            return { ...prevTime, seconds: seconds - 1 };
+            }
+            if (minutes > 0) {
+            return { ...prevTime, minutes: minutes - 1, seconds: 59 };
+            }
+            if (hours > 0) {
+            return { ...prevTime, hours: hours - 1, minutes: 59, seconds: 59 };
+            }
+            return prevTime;
+        });
+        }, 1000);
 
-    return () => clearInterval(timer);
+        return () => clearInterval(timer);
+    }
   }, []);
 
   return (
