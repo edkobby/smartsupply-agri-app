@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -50,7 +49,7 @@ export default function CategoriesPage() {
                     <Image
                       src={category.image}
                       alt={category.name}
-                      layout="fill"
+                      fill
                       objectFit="cover"
                       className="transition-transform duration-500 group-hover:scale-110"
                       data-ai-hint={category.dataAiHint}
