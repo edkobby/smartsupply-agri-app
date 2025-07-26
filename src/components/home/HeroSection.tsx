@@ -1,48 +1,43 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, PlayCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 export function HeroSection() {
   return (
-    <section className="relative bg-gradient-to-t from-gray-50 via-gray-50/80 to-transparent">
-      <div className="container mx-auto px-4 py-24 sm:py-32 md:py-40">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-center md:text-left">
-            <div className="inline-block bg-yellow-100 text-yellow-600 font-semibold py-1 px-3 rounded-full text-sm mb-4">
-              PREMIUM QUALITY GUARANTEED
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary mt-2 uppercase">
-              Support
-              <br />
-              <span className="text-accent">Local Farmers</span>
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto md:mx-0">
-              Join thousands of customers who choose to support sustainable agriculture while enjoying the freshest produce available.
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-              <Button asChild size="lg" className="bg-accent hover:bg-yellow-500 text-white rounded-full px-8 py-6 text-base font-semibold">
-                <Link href="/products">
-                  Shop Now <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-full px-8 py-6 text-base font-semibold">
-                <Link href="/farms">
-                  View Farmers
-                </Link>
-              </Button>
-            </div>
+    <section className="relative bg-gray-900 text-white h-[600px] flex items-center">
+      <Image 
+        src="https://placehold.co/1200x600" 
+        alt="A woman in a chef hat with fresh baked goods"
+        layout="fill"
+        objectFit="cover"
+        className="opacity-50"
+        priority
+        data-ai-hint="female baker background"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-2xl">
+          <div className="inline-block bg-destructive text-white font-semibold py-1 px-3 rounded-md text-sm mb-4 animate-fade-in-up">
+            BEST SELLING
           </div>
-          <div className="hidden md:block">
-            <Image 
-              src="https://placehold.co/600x500" 
-              alt="A basket of fresh vegetables"
-              width={600}
-              height={500}
-              className="rounded-lg shadow-xl"
-              priority
-              data-ai-hint="wheat grains"
-            />
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight uppercase animate-fade-in-up" style={{animationDelay: '0.2s'}}>
+            Unleash Your Energy: Let Your Style Speak Volumes
+          </h1>
+          <p className="mt-6 text-lg text-gray-300 max-w-xl animate-fade-in-up" style={{animationDelay: '0.4s'}}>
+            Discover the freshest ingredients and finest goods, delivered from local farms and artisans straight to your kitchen.
+          </p>
+          <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
+            <Button asChild size="lg" variant="accent" className="rounded-md px-8 py-6 text-base font-semibold">
+              <Link href="/products">
+                Shop Now <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" className="bg-destructive hover:bg-destructive/90 text-white rounded-md px-8 py-6 text-base font-semibold">
+              <Link href="/cart">
+                Add to cart
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

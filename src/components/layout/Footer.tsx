@@ -1,72 +1,92 @@
 import Link from 'next/link';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Github, Twitter, Facebook, Instagram } from 'lucide-react';
+import { Github, Twitter, Facebook, Instagram, Phone } from 'lucide-react';
+import Image from 'next/image';
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground border-t border-primary/20">
+    <footer className="bg-white text-gray-700 border-t">
       <div className="container py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-6">
                 <Logo />
-                <p className="text-base text-primary-foreground/80 max-w-xs">
-                Connecting farmers and buyers for a sustainable agricultural future. Fresh produce, direct from farm to table.
+                <p className="text-base max-w-xs text-muted-foreground">
+                Your one-stop shop for the freshest produce, direct from the farm.
                 </p>
+                <div className="rounded-lg border p-4 bg-primary/5">
+                    <div className="flex items-center gap-3">
+                        <Phone className="h-8 w-8 text-accent"/>
+                        <div>
+                            <p className="font-bold text-lg text-primary">(123) 456-7890</p>
+                            <p className="text-sm text-muted-foreground">Best In Call Services</p>
+                        </div>
+                    </div>
+                </div>
                  <div className="flex space-x-2">
-                    <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-accent rounded-full">
-                        <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5 text-white" /></Link>
+                    <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                        <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></Link>
                     </Button>
-                     <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-accent rounded-full">
-                        <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5 text-white" /></Link>
+                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                        <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></Link>
                     </Button>
-                     <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-accent rounded-full">
-                        <Link href="#" aria-label="Instagram"><Instagram className="h-5 w-5 text-white" /></Link>
+                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                        <Link href="#" aria-label="Instagram"><Instagram className="h-5 w-5" /></Link>
                     </Button>
-                     <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-accent rounded-full">
-                        <Link href="#" aria-label="Github"><Github className="h-5 w-5 text-white" /></Link>
+                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                        <Link href="#" aria-label="Github"><Github className="h-5 w-5" /></Link>
                     </Button>
                 </div>
             </div>
 
-            <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div>
-                    <h3 className="font-semibold text-lg mb-4 text-white">Marketplace</h3>
-                    <ul className="space-y-3 text-base">
-                    <li><Link href="/products" className="text-primary-foreground/80 hover:text-accent">Browse Products</Link></li>
-                    <li><Link href="/farms" className="text-primary-foreground/80 hover:text-accent">Local Farmers</Link></li>
-                    <li><Link href="/categories" className="text-primary-foreground/80 hover:text-accent">Categories</Link></li>
-                    <li><Link href="#" className="text-primary-foreground/80 hover:text-accent">Equipment Rental</Link></li>
+                    <h3 className="font-semibold text-lg mb-4 text-primary">About Us</h3>
+                    <ul className="space-y-3 text-base text-muted-foreground">
+                        <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
+                        <li><Link href="/contact" className="hover:text-primary">Contact Us</Link></li>
+                        <li><Link href="/blog" className="hover:text-primary">Blog</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Careers</Link></li>
                     </ul>
                 </div>
-                
                 <div>
-                    <h3 className="font-semibold text-lg mb-4 text-white">Support</h3>
-                    <ul className="space-y-3 text-base">
-                        <li><Link href="/contact" className="text-primary-foreground/80 hover:text-accent">Contact Us</Link></li>
-                        <li><Link href="/faq" className="text-primary-foreground/80 hover:text-accent">Help Center</Link></li>
-                        <li><Link href="#" className="text-primary-foreground/80 hover:text-accent">Delivery Info</Link></li>
-                        <li><Link href="#" className="text-primary-foreground/80 hover:text-accent">Returns</Link></li>
+                    <h3 className="font-semibold text-lg mb-4 text-primary">My Account</h3>
+                    <ul className="space-y-3 text-base text-muted-foreground">
+                        <li><Link href="/dashboard" className="hover:text-primary">My Account</Link></li>
+                        <li><Link href="/orders" className="hover:text-primary">Order History</Link></li>
+                        <li><Link href="/cart" className="hover:text-primary">Shopping Cart</Link></li>
+                        <li><Link href="/wishlist" className="hover:text-primary">Wishlist</Link></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h3 className="font-semibold text-lg mb-4 text-white">Connect</h3>
-                     <ul className="space-y-3 text-base">
-                        <li><Link href="/about" className="text-primary-foreground/80 hover:text-accent">About Us</Link></li>
-                        <li><Link href="/blog" className="text-primary-foreground/80 hover:text-accent">Blog</Link></li>
-                        <li><Link href="#" className="text-primary-foreground/80 hover:text-accent">Careers</Link></li>
+                    <h3 className="font-semibold text-lg mb-4 text-primary">Help Center</h3>
+                    <ul className="space-y-3 text-base text-muted-foreground">
+                        <li><Link href="/faq" className="hover:text-primary">Help Center</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Track Your Order</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Shipping & Delivery</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Returns</Link></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 className="font-semibold text-lg mb-4 text-primary">For Business</h3>
+                     <ul className="space-y-3 text-base text-muted-foreground">
+                        <li><Link href="#" className="hover:text-primary">Become a Vendor</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Affiliate Program</Link></li>
+                        <li><Link href="#" className="hover:text-primary">Corporate Sales</Link></li>
                     </ul>
                 </div>
             </div>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container py-6 flex flex-wrap justify-between items-center text-sm text-primary-foreground/70 gap-4">
+      <div className="border-t">
+        <div className="container py-6 flex flex-wrap justify-between items-center text-sm text-muted-foreground gap-4">
           <p>&copy; {new Date().getFullYear()} SmartSupply Agri. All Rights Reserved.</p>
+          <div className="flex items-center gap-4">
+            <Image src="https://smartsupplyagridemo.netlify.app/assets/images/icons/payment.svg" alt="Payment methods" width={288} height={20} />
+          </div>
           <div className="flex gap-6">
-            <Link href="/terms" className="hover:text-accent">Terms of Service</Link>
-            <Link href="/privacy" className="hover:text-accent">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-primary">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
           </div>
         </div>
       </div>

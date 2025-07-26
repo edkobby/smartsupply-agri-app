@@ -42,3 +42,9 @@ export interface Farm {
   reviews: number;
   dataAiHint?: string;
 }
+
+export interface Brand {
+  id: string;
+  name: string;
+  logo: string;
+}

@@ -1,22 +1,28 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { FeaturedProductsSection } from "@/components/home/FeaturedProductsSection";
-import { HowItWorksSection } from "@/components/home/HowItWorksSection";
+import { DealsSection } from "@/components/home/DealsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
-import { FeaturedFarmsSection } from "@/components/home/FeaturedFarmsSection";
-import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
+import { FeaturedBrandsSection } from "@/components/home/FeaturedBrandsSection";
+import { CampaignsSection } from "@/components/home/CampaignsSection";
+import { SuperCampaignsSection } from "@/components/home/SuperCampaignsSection";
 
 export default function Home() {
   return (
-    <div className="animate-in fade-in duration-500">
+    <div className="animate-in fade-in duration-500 bg-background">
       <HeroSection />
-      <CategoriesSection />
-      <FeaturedProductsSection />
-      <WhyChooseUsSection />
-      <HowItWorksSection />
-      <TestimonialsSection />
-      <FeaturedFarmsSection />
+      <div className="bg-white">
+        <CategoriesSection />
+        <CampaignsSection />
+        <DealsSection />
+      </div>
+      <SuperCampaignsSection />
+      <div className="bg-white">
+        <FeaturedProductsSection />
+        <TestimonialsSection />
+        <FeaturedBrandsSection />
+      </div>
       <NewsletterSection />
     </div>
   );

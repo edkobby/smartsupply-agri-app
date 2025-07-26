@@ -3,20 +3,14 @@ import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { testimonials } from '@/lib/data';
-import { Star, Quote } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay"
 
 export function TestimonialsSection() {
   return (
-    <section className="py-16 sm:py-24 bg-gray-50">
+    <section className="py-16 sm:py-24">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-primary">What Our Community Says</h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Stories from happy customers and proud farm partners.
-          </p>
-        </div>
         <Carousel
           opts={{
             align: "start",
@@ -30,37 +24,46 @@ export function TestimonialsSection() {
           ]}
           className="w-full"
         >
+          <div className="flex justify-between items-center mb-12">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-primary">Product Reviews</h2>
+              <p className="mt-2 text-lg text-muted-foreground">
+                  Stories from happy customers and proud farm partners.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+                  <CarouselPrevious className="relative -top-0 -left-0 -translate-y-0 h-10 w-10" />
+                  <CarouselNext className="relative -top-0 -right-0 -translate-y-0 h-10 w-10" />
+            </div>
+          </div>
           <CarouselContent>
             {testimonials.map((testimonial, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                 <div className="p-4 h-full">
-                    <Card className="bg-white h-full flex flex-col shadow-lg rounded-xl">
-                        <CardContent className="p-8 flex flex-col h-full relative">
-                            <Quote className="absolute top-6 right-6 h-12 w-12 text-primary/10" />
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                 <div className="p-2 h-full">
+                    <Card className="bg-white h-full flex flex-col shadow-md rounded-xl border">
+                        <CardContent className="p-6 flex flex-col h-full">
                             <div className="flex items-center mb-4">
-                                <Avatar className="w-16 h-16 border-4 border-accent">
+                                <Avatar className="w-14 h-14">
                                     <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
                                     <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
                                 <div className="ml-4">
-                                    <p className="font-semibold text-primary text-lg">{testimonial.name}</p>
+                                    <p className="font-semibold text-primary text-base">{testimonial.name}</p>
                                     <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                                 </div>
                             </div>
-                            <blockquote className="text-muted-foreground italic text-base mb-4 flex-grow">"{testimonial.comment}"</blockquote>
-                            <div className="flex mt-auto">
+                            <div className="flex mb-2">
                                 {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className={`h-5 w-5 ${i < testimonial.rating ? 'fill-accent text-accent' : 'fill-gray-300 text-gray-300'}`} />
+                                    <Star key={i} className={`h-4 w-4 ${i < testimonial.rating ? 'fill-yellow-400 text-yellow-400' : 'fill-gray-300 text-gray-300'}`} />
                                 ))}
                             </div>
+                            <blockquote className="text-muted-foreground text-sm flex-grow">"{testimonial.comment}"</blockquote>
                         </CardContent>
                     </Card>
                  </div>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
         </Carousel>
       </div>
     </section>

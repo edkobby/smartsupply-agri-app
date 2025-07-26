@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 154 60% 15%;
+    --background: 144 25% 97%; /* desaturated light green #E0EEE7 */
+    --foreground: 152 63% 15%; /* dark text for readability */
     --card: 0 0% 100%;
-    --card-foreground: 154 60% 15%;
+    --card-foreground: 152 63% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 154 60% 15%;
+    --popover-foreground: 152 63% 15%;
     --primary: 152 63% 22%; /* #17593D */
     --primary-foreground: 0 0% 98%;
-    --secondary: 115 48% 34%; /* #327D2B */
+    --secondary: 118 48% 33%; /* #327D2B - Lighter green */
     --secondary-foreground: 0 0% 98%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 40 100% 50%; /* #FFAA00 */
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
+    --accent: 34 100% 50%; /* #FA9200 - Mid Orange */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 356 92% 47%; /* #DC0F00 */
     --destructive-foreground: 0 0% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
@@ -35,13 +35,13 @@
     --popover-foreground: 210 40% 98%;
     --primary: 152 63% 22%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 115 48% 34%;
+    --secondary: 118 48% 33%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 40 100% 50%;
+    --accent: 34 100% 50%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 356 92% 47%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
@@ -55,5 +55,23 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .prose {
+    --tw-prose-body: hsl(var(--foreground));
+    --tw-prose-headings: hsl(var(--primary));
+    --tw-prose-lead: hsl(var(--muted-foreground));
+    --tw-prose-links: hsl(var(--primary));
+    --tw-prose-bold: hsl(var(--primary));
+    --tw-prose-counters: hsl(var(--muted-foreground));
+    --tw-prose-bullets: hsl(var(--primary));
+    --tw-prose-hr: hsl(var(--border));
+    --tw-prose-quotes: hsl(var(--primary));
+    --tw-prose-quote-borders: hsl(var(--border));
+    --tw-prose-captions: hsl(var(--muted-foreground));
+    --tw-prose-code: hsl(var(--primary));
+    --tw-prose-pre-code: hsl(var(--card-foreground));
+    --tw-prose-pre-bg: hsl(var(--card));
+    --tw-prose-th-borders: hsl(var(--border));
+    --tw-prose-td-borders: hsl(var(--border));
   }
 }

@@ -1,12 +1,14 @@
-import type { Product, Category, Testimonial, Farm } from './types';
+import type { Product, Category, Testimonial, Farm, Brand } from './types';
 
 export const categories: Category[] = [
-  { id: 'fresh-produce', name: 'Fresh Produce', image: 'https://placehold.co/150x150', dataAiHint: 'vegetables basket' },
-  { id: 'organic-goods', name: 'Organic Goods', image: 'https://placehold.co/150x150', dataAiHint: 'organic food' },
-  { id: 'dairy-products', name: 'Dairy Products', image: 'https://placehold.co/150x150', dataAiHint: 'milk cheese' },
-  { id: 'meat-poultry', name: 'Meat & Poultry', image: 'https://placehold.co/150x150', dataAiHint: 'raw steak' },
-  { id: 'bakery-items', name: 'Bakery Items', image: 'https://placehold.co/150x150', dataAiHint: 'fresh bread' },
-  { id: 'pantry-staples', name: 'Pantry Staples', image: 'https://placehold.co/150x150', dataAiHint: 'flour sugar' },
+  { id: 'fresh-produce', name: 'Fresh', image: 'https://placehold.co/80x80', dataAiHint: 'vegetables fruits' },
+  { id: 'dairy-products', name: 'Milk', image: 'https://placehold.co/80x80', dataAiHint: 'milk carton' },
+  { id: 'meat-poultry', name: 'Meat', image: 'https://placehold.co/80x80', dataAiHint: 'raw steak' },
+  { id: 'bakery-items', name: 'Snacks', image: 'https://placehold.co/80x80', dataAiHint: 'potato chips' },
+  { id: 'beverages', name: 'Beverages', image: 'https://placehold.co/80x80', dataAiHint: 'juice bottle' },
+  { id: 'pantry-staples', name: 'Beauty', image: 'https://placehold.co/80x80', dataAiHint: 'cosmetics cream' },
+  { id: 'frozen-foods', name: 'Bread', image: 'https://placehold.co/80x80', dataAiHint: 'fresh bread' },
+  { id: 'organic-goods', name: 'Eggs', image: 'https://placehold.co/80x80', dataAiHint: 'eggs carton' },
 ];
 
 export const products: Product[] = [
@@ -15,7 +17,7 @@ export const products: Product[] = [
     name: 'Organic Heirloom Tomatoes',
     description: 'Juicy, sweet, and bursting with flavor. Our heirloom tomatoes are grown with care and picked at peak ripeness.',
     price: 4.99,
-    images: ['https://placehold.co/600x600', 'https://placehold.co/600x600', 'https://placehold.co/600x600'],
+    images: ['https://placehold.co/400x400', 'https://placehold.co/400x400', 'https://placehold.co/400x400'],
     category: 'Fresh Produce',
     vendor: 'Green Valley Farms',
     rating: 4.8,
@@ -26,80 +28,66 @@ export const products: Product[] = [
   },
   {
     id: '2',
-    name: 'Pasture-Raised Eggs',
-    description: 'A dozen of our finest pasture-raised eggs. Rich yolks and firm whites make for the perfect breakfast.',
-    price: 6.50,
-    images: ['https://placehold.co/600x600', 'https://placehold.co/600x600'],
-    category: 'Dairy Products',
+    name: 'Organic Cucumbers',
+    description: 'Crisp and refreshing organic cucumbers, perfect for salads and snacks.',
+    price: 2.50,
+    images: ['https://placehold.co/400x400'],
+    category: 'Fresh Produce',
     vendor: 'Sunny Meadow Homestead',
     rating: 4.9,
     reviews: 210,
     stock: 30,
-    tags: ['fresh'],
-    dataAiHint: 'eggs carton'
+    tags: ['fresh', 'organic'],
+    dataAiHint: 'cucumbers'
   },
   {
     id: '3',
-    name: 'Artisanal Sourdough Bread',
-    description: 'A crusty loaf of naturally leavened sourdough bread, made with organic flour and a whole lot of love.',
-    price: 7.00,
-    images: ['https://placehold.co/600x600'],
-    category: 'Bakery Items',
-    vendor: 'The Local Loaf',
+    name: 'Red Apples',
+    description: 'Sweet and crunchy red apples, great for a healthy snack.',
+    price: 3.00,
+    images: ['https://placehold.co/400x400'],
+    category: 'Fresh Produce',
+    vendor: 'Orchard Hill',
     rating: 4.7,
     reviews: 98,
     stock: 25,
-    tags: ['new'],
-    dataAiHint: 'sourdough bread'
+    tags: ['new', 'sale'],
+    dataAiHint: 'red apples'
   },
   {
     id: '4',
-    name: 'Granny Smith Apples',
-    description: 'Crisp, tart, and perfect for baking or a healthy snack. Sold by the pound.',
-    price: 2.99,
-    images: ['https://placehold.co/600x600'],
+    name: 'Green Bell Pepper',
+    description: 'Fresh and crisp green bell peppers, ideal for cooking and salads.',
+    price: 1.99,
+    images: ['https://placehold.co/400x400'],
     category: 'Fresh Produce',
     vendor: 'Orchard Hill',
     rating: 4.6,
     reviews: 75,
     stock: 100,
     tags: ['fresh', 'sale'],
-    dataAiHint: 'green apples'
+    dataAiHint: 'green bell pepper'
   },
   {
     id: '5',
-    name: 'Grass-Fed Ground Beef',
-    description: 'One pound of premium, lean grass-fed ground beef. Perfect for burgers, tacos, and more.',
-    price: 9.99,
-    images: ['https://placehold.co/600x600'],
-    category: 'Meat & Poultry',
+    name: 'Green Cabbage',
+    description: 'A fresh head of green cabbage, perfect for slaws and stews.',
+    price: 2.99,
+    images: ['https://placehold.co/400x400'],
+    category: 'Fresh Produce',
     vendor: 'Creekstone Ranch',
     rating: 4.8,
     reviews: 150,
     stock: 40,
     tags: ['organic'],
-    dataAiHint: 'ground beef'
+    dataAiHint: 'cabbage'
   },
   {
     id: '6',
-    name: 'Raw Wildflower Honey',
-    description: 'Unfiltered and unpasteurized honey, straight from the hive. A taste of nature\'s sweetness.',
-    price: 12.00,
-    images: ['https://placehold.co/600x600'],
-    category: 'Pantry Staples',
-    vendor: 'Bee-utiful Honey Co.',
-    rating: 4.9,
-    reviews: 180,
-    stock: 60,
-    tags: ['organic', 'new'],
-    dataAiHint: 'honey jar'
-  },
-  {
-    id: '7',
     name: 'Fresh Organic Carrots',
     description: 'A bunch of sweet and crunchy organic carrots, perfect for roasting, juicing, or snacking.',
     price: 3.49,
-    images: ['https://placehold.co/600x600'],
+    images: ['https://placehold.co/400x400'],
     category: 'Fresh Produce',
     vendor: 'Green Valley Farms',
     rating: 4.7,
@@ -108,19 +96,33 @@ export const products: Product[] = [
     tags: ['organic', 'fresh', 'new'],
     dataAiHint: 'fresh carrots'
   },
+   {
+    id: '7',
+    name: 'Gala Apples',
+    description: 'Sweet and crisp Gala apples, sold by the pound.',
+    price: 2.49,
+    images: ['https://placehold.co/400x400'],
+    category: 'Fresh Produce',
+    vendor: 'Green Valley Farms',
+    rating: 4.7,
+    reviews: 88,
+    stock: 70,
+    tags: ['fresh', 'new'],
+    dataAiHint: 'gala apples'
+  },
   {
     id: '8',
-    name: 'Sharp Cheddar Cheese',
-    description: 'An 8oz block of aged sharp cheddar cheese, with a crumbly texture and nutty flavor.',
-    price: 8.25,
-    images: ['https://placehold.co/600x600'],
-    category: 'Dairy Products',
+    name: 'Red Bell Pepper',
+    description: 'Sweet and vibrant red bell peppers, perfect for adding color and flavor to any dish.',
+    price: 2.25,
+    images: ['https://placehold.co/400x400'],
+    category: 'Fresh Produce',
     vendor: 'The Curd Nerd',
     rating: 4.8,
     reviews: 112,
     stock: 35,
-    tags: [],
-    dataAiHint: 'cheddar cheese'
+    tags: ['sale'],
+    dataAiHint: 'red bell pepper'
   }
 ];
 
@@ -152,7 +154,14 @@ export const testimonials: Testimonial[] = [
         comment: 'I\'m consistently impressed with the variety and quality. The featured farms section helped me discover some amazing local producers I never knew about.',
         image: 'https://placehold.co/100x100',
         rating: 4
-    }
+    },
+    {
+        name: 'Emily White',
+        location: 'Oakdale',
+        comment: 'The fruits are always so fresh and juicy. My kids love the apples and berries. A fantastic service!',
+        image: 'https://placehold.co/100x100',
+        rating: 5
+    },
 ];
 
 export const farms: Farm[] = [
@@ -162,4 +171,12 @@ export const farms: Farm[] = [
     { id: '4', name: 'Creekstone Ranch', logo: 'https://placehold.co/100x100', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 150, dataAiHint: 'farm logo' },
     { id: '5', name: 'The Local Loaf', logo: 'https://placehold.co/100x100', location: 'Oakdale', management: 'Self-managed', rating: 4.7, reviews: 98, dataAiHint: 'farm logo' },
     { id: '6', name: 'Bee-utiful Honey Co.', logo: 'https://placehold.co/100x100', location: 'Maple Creek', management: 'Self-managed', rating: 4.9, reviews: 180, dataAiHint: 'farm logo' }
+];
+
+export const brands: Brand[] = [
+    { id: '1', name: 'Story', logo: 'https://placehold.co/150x50' },
+    { id: '2', name: 'Thunder', logo: 'https://placehold.co/150x50' },
+    { id: '3', name: 'Milk', logo: 'https://placehold.co/150x50' },
+    { id: '4', name: 'Coconut', logo: 'https://placehold.co/150x50' },
+    { id: '5', name: 'Thunder', logo: 'https://placehold.co/150x50' },
 ];

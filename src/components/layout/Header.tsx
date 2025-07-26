@@ -41,12 +41,12 @@ export function Header() {
     <>
       {navLinks.map((link) => (
         <Button key={link.href} variant="ghost" asChild>
-          <Link href={link.href} className="text-base font-semibold text-primary hover:text-accent">{link.label}</Link>
+          <Link href={link.href} className="text-base font-semibold text-primary hover:text-secondary">{link.label}</Link>
         </Button>
       ))}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="text-base font-semibold text-primary hover:text-accent">
+          <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary">
             Pages <ChevronDown className="h-4 w-4 ml-1" />
           </Button>
         </DropdownMenuTrigger>
@@ -91,29 +91,25 @@ export function Header() {
             <Logo />
         </div>
 
-        <nav className="hidden items-center gap-2 md:flex">
+        <nav className="hidden items-center gap-2 md:flex mx-auto">
             {navItems}
         </nav>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-            <div className="relative hidden md:block">
-                <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
-                    <Search className="h-6 w-6 text-primary" />
+            <div className="relative flex items-center border rounded-full px-2">
+                <Input placeholder="Search..." className="border-none focus-visible:ring-0 h-9 w-40"/>
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Search className="h-5 w-5 text-primary" />
                 </Button>
-                {isSearchOpen && (
-                    <div className="absolute top-full right-0 mt-2 w-64">
-                        <Input placeholder="Search products..." className="w-full"/>
-                    </div>
-                )}
             </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <Button variant="ghost" size="icon" asChild>
               <Link href="/wishlist" aria-label="Wishlist">
                 <div className="relative">
-                  <Heart className="h-6 w-6 text-primary hover:text-accent" />
+                  <Heart className="h-6 w-6 text-primary hover:text-destructive" />
                   {isWishlistReady && wishlistCount > 0 && (
-                    <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white text-xs font-bold">
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white text-xs font-bold">
                       {wishlistCount}
                     </span>
                   )}
@@ -123,9 +119,9 @@ export function Header() {
             <Button variant="ghost" size="icon" asChild>
               <Link href="/cart" aria-label="Shopping Cart">
                  <div className="relative">
-                    <ShoppingCart className="h-6 w-6 text-primary hover:text-accent" />
+                    <ShoppingCart className="h-6 w-6 text-primary hover:text-secondary" />
                     {isCartReady && totalItems > 0 && (
-                        <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white text-xs font-bold">
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white text-xs font-bold">
                         {totalItems}
                         </span>
                     )}
@@ -135,7 +131,7 @@ export function Header() {
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
-                        <User className="h-6 w-6 text-primary hover:text-accent" />
+                        <User className="h-6 w-6 text-primary hover:text-secondary" />
                         <span className="sr-only">User Menu</span>
                     </Button>
                 </DropdownMenuTrigger>
@@ -147,9 +143,6 @@ export function Header() {
                     <DropdownMenuItem asChild><Link href="/orders">My Orders</Link></DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
-            <Button asChild className="bg-accent hover:bg-yellow-500 text-white rounded-full px-6 hidden md:inline-flex">
-                <Link href="/register">Sign Up</Link>
-            </Button>
           </div>
         </div>
       </div>
