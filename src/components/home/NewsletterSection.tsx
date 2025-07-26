@@ -12,7 +12,7 @@ export function NewsletterSection() {
                 <div>
                     <h2 className="text-xl font-bold">Sign Up Newsletter</h2>
                     <p className="opacity-80">
-                        Get the latest updates on fresh arrivals and exclusive offers.
+                        Get the latest updates on new products and exclusive offers.
                     </p>
                 </div>
             </div>

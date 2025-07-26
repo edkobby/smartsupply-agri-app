@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { products } from '@/lib/data';
 import { ProductCard } from '@/components/shared/ProductCard';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Product } from '@/lib/types';
 import { Button } from '../ui/button';
 import { ArrowRight } from 'lucide-react';
@@ -34,7 +34,7 @@ export function FeaturedProductsSection() {
            <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-primary">Popular Products</h2>
             <p className="mt-2 text-lg text-muted-foreground">
-                Check out the freshest arrivals and best-selling products.
+                Check out our best-selling equipment and supplies.
             </p>
            </div>
            <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white rounded-md">

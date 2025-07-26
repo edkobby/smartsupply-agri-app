@@ -1,182 +1,182 @@
 import type { Product, Category, Testimonial, Farm, Brand } from './types';
 
 export const categories: Category[] = [
-  { id: 'fresh-produce', name: 'Fresh', image: 'https://placehold.co/80x80', dataAiHint: 'vegetables fruits' },
-  { id: 'dairy-products', name: 'Milk', image: 'https://placehold.co/80x80', dataAiHint: 'milk carton' },
-  { id: 'meat-poultry', name: 'Meat', image: 'https://placehold.co/80x80', dataAiHint: 'raw steak' },
-  { id: 'bakery-items', name: 'Snacks', image: 'https://placehold.co/80x80', dataAiHint: 'potato chips' },
-  { id: 'beverages', name: 'Beverages', image: 'https://placehold.co/80x80', dataAiHint: 'juice bottle' },
-  { id: 'pantry-staples', name: 'Beauty', image: 'https://placehold.co/80x80', dataAiHint: 'cosmetics cream' },
-  { id: 'frozen-foods', name: 'Bread', image: 'https://placehold.co/80x80', dataAiHint: 'fresh bread' },
-  { id: 'organic-goods', name: 'Eggs', image: 'https://placehold.co/80x80', dataAiHint: 'eggs carton' },
+  { id: 'seeds-fertilizers', name: 'Seeds', image: 'https://placehold.co/80x80', dataAiHint: 'seeds bag' },
+  { id: 'tools', name: 'Tools', image: 'https://placehold.co/80x80', dataAiHint: 'farming tools' },
+  { id: 'equipment', name: 'Equipment', image: 'https://placehold.co/80x80', dataAiHint: 'tractor' },
+  { id: 'irrigation', name: 'Irrigation', image: 'https://placehold.co/80x80', dataAiHint: 'sprinkler' },
+  { id: 'pesticides', name: 'Pesticides', image: 'https://placehold.co/80x80', dataAiHint: 'pesticide spray' },
+  { id: 'animal-feed', name: 'Animal Feed', image: 'https://placehold.co/80x80', dataAiHint: 'livestock feed' },
+  { id: 'safety-gear', name: 'Safety Gear', image: 'https://placehold.co/80x80', dataAiHint: 'safety gloves' },
+  { id: 'agri-tech', name: 'Agri-Tech', image: 'https://placehold.co/80x80', dataAiHint: 'farm drone' },
 ];
 
 export const products: Product[] = [
   {
     id: '1',
-    name: 'Organic Heirloom Tomatoes',
-    description: 'Juicy, sweet, and bursting with flavor. Our heirloom tomatoes are grown with care and picked at peak ripeness.',
-    price: 4.99,
+    name: 'Organic Compost Fertilizer',
+    description: 'Rich, organic compost to boost soil health and plant growth. Perfect for all types of crops.',
+    price: 25.99,
     images: ['https://placehold.co/400x400', 'https://placehold.co/400x400', 'https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Green Valley Farms',
+    category: 'Seeds & Fertilizers',
+    vendor: 'Green Valley Organics',
     rating: 4.8,
     reviews: 124,
     stock: 50,
-    tags: ['organic', 'fresh', 'new'],
-    dataAiHint: 'heirloom tomatoes'
+    tags: ['organic', 'new'],
+    dataAiHint: 'fertilizer bag'
   },
   {
     id: '2',
-    name: 'Organic Cucumbers',
-    description: 'Crisp and refreshing organic cucumbers, perfect for salads and snacks.',
-    price: 2.50,
+    name: 'Heavy-Duty Garden Hoe',
+    description: 'A durable garden hoe with a comfortable grip, designed for tough soil and long-lasting use.',
+    price: 32.50,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Sunny Meadow Homestead',
+    category: 'Tools',
+    vendor: 'FarmHand Tools',
     rating: 4.9,
     reviews: 210,
     stock: 30,
-    tags: ['fresh', 'organic'],
-    dataAiHint: 'cucumbers'
+    tags: ['sale'],
+    dataAiHint: 'garden hoe'
   },
   {
     id: '3',
-    name: 'Red Apples',
-    description: 'Sweet and crunchy red apples, great for a healthy snack.',
-    price: 3.00,
+    name: 'Heirloom Tomato Seeds',
+    description: 'A variety pack of non-GMO, open-pollinated heirloom tomato seeds for a colorful and flavorful harvest.',
+    price: 8.00,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Orchard Hill',
+    category: 'Seeds & Fertilizers',
+    vendor: 'Heritage Seed Co.',
     rating: 4.7,
     reviews: 98,
     stock: 25,
-    tags: ['new', 'sale'],
-    dataAiHint: 'red apples'
+    tags: ['new', 'organic'],
+    dataAiHint: 'seed packet'
   },
   {
     id: '4',
-    name: 'Green Bell Pepper',
-    description: 'Fresh and crisp green bell peppers, ideal for cooking and salads.',
-    price: 1.99,
+    name: 'Drip Irrigation Kit',
+    description: 'A complete drip irrigation kit for a 1/2 acre plot. Conserves water and improves crop yield.',
+    price: 150.99,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Orchard Hill',
+    category: 'Irrigation',
+    vendor: 'AquaGrow Systems',
     rating: 4.6,
     reviews: 75,
     stock: 100,
-    tags: ['fresh', 'sale'],
-    dataAiHint: 'green bell pepper'
+    tags: ['sale'],
+    dataAiHint: 'irrigation kit'
   },
   {
     id: '5',
-    name: 'Green Cabbage',
-    description: 'A fresh head of green cabbage, perfect for slaws and stews.',
-    price: 2.99,
+    name: 'Portable Power Sprayer',
+    description: 'A 5-gallon portable power sprayer for efficient application of pesticides and fertilizers.',
+    price: 299.99,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Creekstone Ranch',
+    category: 'Equipment',
+    vendor: 'AgriPower',
     rating: 4.8,
     reviews: 150,
     stock: 40,
-    tags: ['organic'],
-    dataAiHint: 'cabbage'
+    tags: ['new'],
+    dataAiHint: 'power sprayer'
   },
   {
     id: '6',
-    name: 'Fresh Organic Carrots',
-    description: 'A bunch of sweet and crunchy organic carrots, perfect for roasting, juicing, or snacking.',
-    price: 3.49,
+    name: 'Organic Chicken Feed',
+    description: 'A 50lb bag of certified organic, non-GMO layer feed for healthy hens and nutritious eggs.',
+    price: 45.00,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Green Valley Farms',
+    category: 'Animal Feed',
+    vendor: 'Homestead Feeds',
     rating: 4.7,
     reviews: 88,
     stock: 70,
-    tags: ['organic', 'fresh', 'new'],
-    dataAiHint: 'fresh carrots'
+    tags: ['organic', 'new'],
+    dataAiHint: 'chicken feed'
   },
    {
     id: '7',
-    name: 'Gala Apples',
-    description: 'Sweet and crisp Gala apples, sold by the pound.',
-    price: 2.49,
+    name: 'All-Purpose Farm Shovel',
+    description: 'A rugged, multi-purpose shovel for digging, scooping, and all farm tasks. Tempered steel head.',
+    price: 42.49,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'Green Valley Farms',
+    category: 'Tools',
+    vendor: 'FarmHand Tools',
     rating: 4.7,
     reviews: 88,
     stock: 70,
-    tags: ['fresh', 'new'],
-    dataAiHint: 'gala apples'
+    tags: [],
+    dataAiHint: 'farm shovel'
   },
   {
     id: '8',
-    name: 'Red Bell Pepper',
-    description: 'Sweet and vibrant red bell peppers, perfect for adding color and flavor to any dish.',
-    price: 2.25,
+    name: 'Neem Oil Pesticide',
+    description: 'A 32oz bottle of concentrated cold-pressed neem oil. An effective organic solution for pest control.',
+    price: 22.25,
     images: ['https://placehold.co/400x400'],
-    category: 'Fresh Produce',
-    vendor: 'The Curd Nerd',
+    category: 'Pesticides',
+    vendor: 'Green Valley Organics',
     rating: 4.8,
     reviews: 112,
     stock: 35,
-    tags: ['sale'],
-    dataAiHint: 'red bell pepper'
+    tags: ['organic', 'sale'],
+    dataAiHint: 'neem oil'
   }
 ];
 
 export const testimonials: Testimonial[] = [
     {
-        name: 'Sarah L.',
+        name: 'John K.',
         location: 'Greenwood',
-        comment: 'The quality of the produce is unmatched. I love knowing I\'m supporting local farmers and feeding my family the best.',
+        comment: 'The quality of the equipment is top-notch. SmartSupply has become my go-to for all my farming needs.',
         image: 'https://placehold.co/100x100',
         rating: 5
     },
     {
-        name: 'Mike R.',
+        name: 'Maria G.',
         location: 'Oakdale',
-        comment: 'SmartSupply has changed the way I shop for groceries. The convenience and freshness are incredible. Highly recommended!',
+        comment: 'Fast delivery and excellent customer service. The organic fertilizers have done wonders for my crops.',
         image: 'https://placehold.co/100x100',
         rating: 5
     },
     {
-        name: 'Jessica P.',
+        name: 'David P.',
         location: 'Maple Creek',
-        comment: 'As a small farmer, this platform has given me access to a whole new market. It\'s easy to use and has been great for my business.',
+        comment: 'As a small farmer, this platform gives me access to supplies I couldn\'t find locally. It\'s been a game-changer for my business.',
         image: 'https://placehold.co/100x100',
         rating: 5
     },
     {
-        name: 'David Chen',
+        name: 'Chen W.',
         location: 'Greenwood',
-        comment: 'I\'m consistently impressed with the variety and quality. The featured farms section helped me discover some amazing local producers I never knew about.',
+        comment: 'I\'m consistently impressed with the variety and quality. The irrigation systems are efficient and easy to set up.',
         image: 'https://placehold.co/100x100',
         rating: 4
     },
     {
-        name: 'Emily White',
+        name: 'Emily S.',
         location: 'Oakdale',
-        comment: 'The fruits are always so fresh and juicy. My kids love the apples and berries. A fantastic service!',
+        comment: 'The seeds have a great germination rate. A fantastic and reliable service!',
         image: 'https://placehold.co/100x100',
         rating: 5
     },
 ];
 
 export const farms: Farm[] = [
-    { id: '1', name: 'Green Valley Farms', logo: 'https://placehold.co/100x100', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 124, dataAiHint: 'farm logo' },
-    { id: '2', name: 'Sunny Meadow Homestead', logo: 'https://placehold.co/100x100', location: 'Oakdale', management: 'Self-managed', rating: 4.9, reviews: 210, dataAiHint: 'farm logo' },
-    { id: '3', name: 'Orchard Hill', logo: 'https://placehold.co/100x100', location: 'Maple Creek', management: 'Self-managed', rating: 4.6, reviews: 75, dataAiHint: 'farm logo' },
-    { id: '4', name: 'Creekstone Ranch', logo: 'https://placehold.co/100x100', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 150, dataAiHint: 'farm logo' },
-    { id: '5', name: 'The Local Loaf', logo: 'https://placehold.co/100x100', location: 'Oakdale', management: 'Self-managed', rating: 4.7, reviews: 98, dataAiHint: 'farm logo' },
-    { id: '6', name: 'Bee-utiful Honey Co.', logo: 'https://placehold.co/100x100', location: 'Maple Creek', management: 'Self-managed', rating: 4.9, reviews: 180, dataAiHint: 'farm logo' }
+    { id: '1', name: 'Green Valley Organics', logo: 'https://placehold.co/100x100', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 124, dataAiHint: 'farm logo' },
+    { id: '2', name: 'FarmHand Tools', logo: 'https://placehold.co/100x100', location: 'Oakdale', management: 'Self-managed', rating: 4.9, reviews: 210, dataAiHint: 'farm logo' },
+    { id: '3', name: 'Heritage Seed Co.', logo: 'https://placehold.co/100x100', location: 'Maple Creek', management: 'Self-managed', rating: 4.6, reviews: 75, dataAiHint: 'farm logo' },
+    { id: '4', name: 'AquaGrow Systems', logo: 'https://placehold.co/100x100', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 150, dataAiHint: 'farm logo' },
+    { id: '5', name: 'AgriPower', logo: 'https://placehold.co/100x100', location: 'Oakdale', management: 'Self-managed', rating: 4.7, reviews: 98, dataAiHint: 'farm logo' },
+    { id: '6', name: 'Homestead Feeds', logo: 'https://placehold.co/100x100', location: 'Maple Creek', management: 'Self-managed', rating: 4.9, reviews: 180, dataAiHint: 'farm logo' }
 ];
 
 export const brands: Brand[] = [
-    { id: '1', name: 'Story', logo: 'https://placehold.co/150x50' },
-    { id: '2', name: 'Thunder', logo: 'https://placehold.co/150x50' },
-    { id: '3', name: 'Milk', logo: 'https://placehold.co/150x50' },
-    { id: '4', name: 'Coconut', logo: 'https://placehold.co/150x50' },
-    { id: '5', name: 'Thunder', logo: 'https://placehold.co/150x50' },
+    { id: '1', name: 'AgroMax', logo: 'https://placehold.co/150x50' },
+    { id: '2', name: 'CropPro', logo: 'https://placehold.co/150x50' },
+    { id: '3', name: 'FarmHand', logo: 'https://placehold.co/150x50' },
+    { id: '4', 'name': 'SoilBoost', logo: 'https://placehold.co/150x50' },
+    { id: '5', 'name': 'YieldMaster', logo: 'https://placehold.co/150x50' },
 ];

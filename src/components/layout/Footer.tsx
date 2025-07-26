@@ -12,14 +12,14 @@ export function Footer() {
             <div className="lg:col-span-4 space-y-6">
                 <Logo />
                 <p className="text-base max-w-xs text-muted-foreground">
-                Your one-stop shop for the freshest produce, direct from the farm.
+                Your one-stop shop for premium agricultural supplies, direct from the source.
                 </p>
                 <div className="rounded-lg border p-4 bg-primary/5">
                     <div className="flex items-center gap-3">
                         <Phone className="h-8 w-8 text-accent"/>
                         <div>
                             <p className="font-bold text-lg text-primary">(123) 456-7890</p>
-                            <p className="text-sm text-muted-foreground">Best In Call Services</p>
+                            <p className="text-sm text-muted-foreground">Support Hotline</p>
                         </div>
                     </div>
                 </div>

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { products } from '@/lib/data';
 import { ProductCard } from '@/components/shared/ProductCard';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Product } from '@/lib/types';
 import { Button } from '../ui/button';
 import Image from 'next/image';
@@ -32,17 +32,17 @@ export function DealsSection() {
                 <div className="relative rounded-lg overflow-hidden h-full">
                     <Image
                         src="https://placehold.co/300x500"
-                        alt="Fresh Fruits"
+                        alt="Farming equipment"
                         width={300}
                         height={500}
                         className="object-cover w-full h-full"
-                        data-ai-hint="fresh fruits poster"
+                        data-ai-hint="farming equipment"
                     />
                     <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center text-white p-4">
-                        <h3 className="text-3xl font-bold">Fresh Fruits</h3>
-                        <p className="my-4">Get the best deals on seasonal fruits</p>
+                        <h3 className="text-3xl font-bold">Quality Equipment</h3>
+                        <p className="my-4">Get the best deals on farming machinery.</p>
                         <Button asChild variant="accent" className="rounded-md">
-                            <Link href="/products?category=fresh-produce">Shop Now</Link>
+                            <Link href="/products?category=equipment">Shop Now</Link>
                         </Button>
                     </div>
                 </div>

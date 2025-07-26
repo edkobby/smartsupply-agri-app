@@ -5,39 +5,39 @@ import { Button } from "@/components/ui/button";
 const campaigns = [
   {
     image: "https://placehold.co/600x400",
-    title: "Fresh Fruits & Drinks",
+    title: "Harvesting Tools",
     subtitle: "UPTO 35% OFF",
-    link: "/products?category=fresh-produce",
+    link: "/products?category=tools",
     bgColor: "bg-orange-100",
     buttonColor: "bg-orange-500 hover:bg-orange-600",
-    dataAiHint: "fruit packaging"
+    dataAiHint: "harvesting tools"
   },
   {
     image: "https://placehold.co/600x400",
-    title: "Vegetables & Grocery",
+    title: "Seeds & Fertilizers",
     subtitle: "UPTO 25% OFF",
-    link: "/products?category=pantry-staples",
+    link: "/products?category=seeds-fertilizers",
     bgColor: "bg-green-100",
     buttonColor: "bg-primary hover:bg-secondary",
-    dataAiHint: "grocery bag"
+    dataAiHint: "seeds fertilizer"
   },
   {
     image: "https://placehold.co/600x400",
-    title: "Fresh Lemon & Mint",
+    title: "Irrigation Systems",
     subtitle: "UPTO 45% OFF",
-    link: "/products?category=fresh-produce",
+    link: "/products?category=irrigation",
     bgColor: "bg-cyan-100",
     buttonColor: "bg-cyan-500 hover:bg-cyan-600",
-    dataAiHint: "lemon mint"
+    dataAiHint: "irrigation system"
   },
   {
     image: "https://placehold.co/600x400",
-    title: "Potato & Tomato",
+    title: "Protective Gear",
     subtitle: "UPTO 55% OFF",
-    link: "/products?category=fresh-produce",
+    link: "/products?category=safety-gear",
     bgColor: "bg-red-100",
     buttonColor: "bg-red-500 hover:bg-red-600",
-    dataAiHint: "potato tomato"
+    dataAiHint: "protective farm gear"
   },
 ];
 

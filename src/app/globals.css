@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 144 25% 97%; /* desaturated light green #E0EEE7 */
+    --background: 144 25% 97%; /* desaturated light green #F5F9F7 */
     --foreground: 152 63% 15%; /* dark text for readability */
     --card: 0 0% 100%;
     --card-foreground: 152 63% 15%;
@@ -16,9 +16,9 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 34 100% 50%; /* #FA9200 - Mid Orange */
+    --accent: 34 100% 50%; /* #FFAA00 - Mid Orange */
     --accent-foreground: 0 0% 100%;
-    --destructive: 356 92% 47%; /* #DC0F00 */
+    --destructive: 13 93% 47%; /* #EB5300 - Orange Dark */
     --destructive-foreground: 0 0% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
@@ -41,7 +41,7 @@
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 34 100% 50%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 356 92% 47%;
+    --destructive: 13 93% 47%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;

@@ -13,7 +13,7 @@ export function CategoriesSection() {
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold text-primary">Items/Categories</h2>
               <p className="mt-2 text-lg text-muted-foreground">
-                  Discover fresh, locally sourced produce from trusted farmers.
+                  Browse our wide range of agricultural supplies.
               </p>
             </div>
             <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white rounded-md">
