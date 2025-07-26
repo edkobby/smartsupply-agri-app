@@ -22,6 +22,8 @@ export interface Category {
   name: string;
   image: string;
   dataAiHint?: string;
+  description?: string;
+  itemCount?: number;
 }
 
 export interface Testimonial {
