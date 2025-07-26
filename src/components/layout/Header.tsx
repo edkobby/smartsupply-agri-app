@@ -8,6 +8,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock } from 'lucide-react';
@@ -27,16 +28,22 @@ const marketplaceLinks = [
     { href: '/products?category=organic', label: 'Organic Shop' },
 ];
 
+const serviceLinks = [
+    { href: '/services', label: 'Services' },
+    { href: '/equipment-rental', label: 'Equipment Rental' },
+    { href: '/delivery-services', label: 'Delivery Services' },
+    { href: '/farmer-storefronts', label: 'Farmer Storefronts' },
+];
+
 const pagesLinks = [
     { href: '/about', label: 'About Us' },
     { href: '/blog', label: 'Blog' },
     { href: '/contact', label: 'Contact' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/farms', label: 'Our Farmers'},
     { href: '/coming-soon', label: 'Coming Soon' },
 ]
 
-function NavMenu({ links, title }: { links: {href: string, label: string}[], title: string }) {
+function NavMenu({ links, title, hasServices }: { links: {href: string, label: string}[], title: string, hasServices?: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -53,6 +60,16 @@ function NavMenu({ links, title }: { links: {href: string, label: string}[], tit
                       <Link href={link.href}>{link.label}</Link>
                   </DropdownMenuItem>
               ))}
+              {hasServices && (
+                  <>
+                    <DropdownMenuSeparator />
+                    {serviceLinks.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild>
+                            <Link href={link.href}>{link.label}</Link>
+                        </DropdownMenuItem>
+                    ))}
+                  </>
+              )}
           </DropdownMenuContent>
         </div>
       </DropdownMenu>
@@ -116,7 +133,7 @@ export function Header() {
         <Button variant="ghost" asChild>
             <Link href="/" className="text-base font-semibold text-primary hover:text-secondary px-3">HOME</Link>
         </Button>
-        <NavMenu links={marketplaceLinks} title="MARKETPLACE" />
+        <NavMenu links={marketplaceLinks} title="MARKETPLACE" hasServices />
         <NavMenu links={pagesLinks} title="PAGES" />
         <Button variant="ghost" asChild>
             <Link href="/farmers" className="text-base font-semibold text-primary hover:text-secondary px-3">FARMERS</Link>
