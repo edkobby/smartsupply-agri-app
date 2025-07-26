@@ -196,7 +196,7 @@ export function HeroSection() {
                         asChild
                         size="lg"
                         variant="outline"
-                        className="border-white text-white hover:bg-white hover:text-primary rounded-md px-8 py-6 text-base font-semibold transition-transform hover:scale-105"
+                        className="border-white text-white hover:bg-white hover:text-primary rounded-md px-8 py-6 text-base font-semibold transition-transform hover:scale-105 bg-white/10 backdrop-blur-sm"
                       >
                         <Link href={slide.secondaryCta.link}>
                           {slide.secondaryCta.text}
