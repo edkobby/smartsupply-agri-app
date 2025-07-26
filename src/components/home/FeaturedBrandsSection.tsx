@@ -24,7 +24,7 @@ export function FeaturedBrandsSection() {
                 alt={brand.name}
                 width={150}
                 height={50}
-                className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300 hover:scale-105"
               />
             </Link>
           ))}

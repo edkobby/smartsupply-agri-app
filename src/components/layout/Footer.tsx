@@ -24,16 +24,16 @@ export function Footer() {
                     </div>
                 </div>
                  <div className="flex space-x-2">
-                    <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                    <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full transition-transform hover:scale-110">
                         <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></Link>
                     </Button>
-                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full transition-transform hover:scale-110">
                         <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></Link>
                     </Button>
-                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full transition-transform hover:scale-110">
                         <Link href="#" aria-label="Instagram"><Instagram className="h-5 w-5" /></Link>
                     </Button>
-                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full">
+                     <Button variant="outline" size="icon" className="bg-white hover:bg-primary hover:text-white rounded-full transition-transform hover:scale-110">
                         <Link href="#" aria-label="Github"><Github className="h-5 w-5" /></Link>
                     </Button>
                 </div>
@@ -81,7 +81,7 @@ export function Footer() {
       <div className="border-t">
         <div className="container py-6 flex flex-wrap justify-between items-center text-sm text-muted-foreground gap-4">
           <p>&copy; {new Date().getFullYear()} SmartSupply Agri. All Rights Reserved.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 transition-opacity hover:opacity-80">
             <Image src="https://smartsupplyagridemo.netlify.app/assets/images/icons/payment.svg" alt="Payment methods" width={288} height={20} />
           </div>
           <div className="flex gap-6">

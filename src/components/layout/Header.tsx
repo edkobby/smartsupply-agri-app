@@ -35,7 +35,6 @@ const pagesLinks = [
 export function Header() {
   const { totalItems, isCartReady } = useCart();
   const { wishlistCount, isWishlistReady } = useWishlist();
-  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
 
   const navItems = (
     <>

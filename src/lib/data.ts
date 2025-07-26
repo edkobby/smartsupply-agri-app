@@ -1,14 +1,14 @@
 import type { Product, Category, Testimonial, Farm, Brand } from './types';
 
 export const categories: Category[] = [
-  { id: 'seeds-fertilizers', name: 'Seeds', image: 'https://placehold.co/80x80', dataAiHint: 'seeds bag' },
-  { id: 'tools', name: 'Tools', image: 'https://placehold.co/80x80', dataAiHint: 'farming tools' },
-  { id: 'equipment', name: 'Equipment', image: 'https://placehold.co/80x80', dataAiHint: 'tractor' },
-  { id: 'irrigation', name: 'Irrigation', image: 'https://placehold.co/80x80', dataAiHint: 'sprinkler' },
-  { id: 'pesticides', name: 'Pesticides', image: 'https://placehold.co/80x80', dataAiHint: 'pesticide spray' },
-  { id: 'animal-feed', name: 'Animal Feed', image: 'https://placehold.co/80x80', dataAiHint: 'livestock feed' },
-  { id: 'safety-gear', name: 'Safety Gear', image: 'https://placehold.co/80x80', dataAiHint: 'safety gloves' },
-  { id: 'agri-tech', name: 'Agri-Tech', image: 'https://placehold.co/80x80', dataAiHint: 'farm drone' },
+  { id: 'seeds-fertilizers', name: 'Seeds', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/1.svg', dataAiHint: 'seeds bag' },
+  { id: 'tools', name: 'Tools', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/2.svg', dataAiHint: 'farming tools' },
+  { id: 'equipment', name: 'Equipment', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/3.svg', dataAiHint: 'tractor' },
+  { id: 'irrigation', name: 'Irrigation', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/4.svg', dataAiHint: 'sprinkler' },
+  { id: 'pesticides', name: 'Pesticides', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/5.svg', dataAiHint: 'pesticide spray' },
+  { id: 'animal-feed', name: 'Animal Feed', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/6.svg', dataAiHint: 'livestock feed' },
+  { id: 'safety-gear', name: 'Safety Gear', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/7.svg', dataAiHint: 'safety gloves' },
+  { id: 'agri-tech', name: 'Agri-Tech', image: 'https://smartsupplyagridemo.netlify.app/assets/images/icons/categories/8.svg', dataAiHint: 'farm drone' },
 ];
 
 export const products: Product[] = [
@@ -174,9 +174,9 @@ export const farms: Farm[] = [
 ];
 
 export const brands: Brand[] = [
-    { id: '1', name: 'AgroMax', logo: 'https://placehold.co/150x50' },
-    { id: '2', name: 'CropPro', logo: 'https://placehold.co/150x50' },
-    { id: '3', name: 'FarmHand', logo: 'https://placehold.co/150x50' },
-    { id: '4', 'name': 'SoilBoost', logo: 'https://placehold.co/150x50' },
-    { id: '5', 'name': 'YieldMaster', logo: 'https://placehold.co/150x50' },
+    { id: '1', name: 'AgroMax', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/1.svg' },
+    { id: '2', name: 'CropPro', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/2.svg' },
+    { id: '3', name: 'FarmHand', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/3.svg' },
+    { id: '4', 'name': 'SoilBoost', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/4.svg' },
+    { id: '5', 'name': 'YieldMaster', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/5.svg' },
 ];

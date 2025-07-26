@@ -43,12 +43,12 @@ export function TestimonialsSection() {
                     <Card className="bg-white h-full flex flex-col shadow-md rounded-xl border">
                         <CardContent className="p-6 flex flex-col h-full">
                             <div className="flex items-center mb-4">
-                                <Avatar className="w-14 h-14">
+                                <Avatar className="w-14 h-14 transition-transform hover:scale-110">
                                     <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint="person portrait"/>
                                     <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
                                 <div className="ml-4">
-                                    <p className="font-semibold text-primary text-base">{testimonial.name}</p>
+                                    <p className="font-semibold text-primary text-base group-hover:underline">{testimonial.name}</p>
                                     <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                                 </div>
                             </div>

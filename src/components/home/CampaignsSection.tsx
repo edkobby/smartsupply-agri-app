@@ -47,11 +47,11 @@ export function CampaignsSection() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {campaigns.map((campaign, index) => (
-            <div key={index} className={`relative rounded-lg overflow-hidden p-6 flex items-center ${campaign.bgColor}`}>
+            <div key={index} className={`relative rounded-lg overflow-hidden p-6 flex items-center ${campaign.bgColor} transition-all duration-300 hover:shadow-xl hover:-translate-y-1`}>
               <div className="relative z-10">
                 <p className="font-semibold text-lg text-primary">{campaign.subtitle}</p>
                 <h3 className="text-2xl font-bold text-primary mt-1 mb-3">{campaign.title}</h3>
-                <Button asChild className={`${campaign.buttonColor} text-white rounded-md`}>
+                <Button asChild className={`${campaign.buttonColor} text-white rounded-md transition-transform hover:scale-105`}>
                   <Link href={campaign.link}>Shop Now</Link>
                 </Button>
               </div>

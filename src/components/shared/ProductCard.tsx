@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isSale = product.tags?.includes('sale');
 
   return (
-    <Card className="group overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col rounded-lg border">
+    <Card className="group overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col rounded-lg border hover:scale-105">
       <div className="relative overflow-hidden">
         <Link href={`/products/${product.id}`} className="block">
           <Image
@@ -40,7 +40,7 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.name}
             width={400}
             height={400}
-            className="object-cover w-full h-48 sm:h-56 transform transition-transform duration-500 group-hover:scale-110"
+            className="object-cover w-full h-48 sm:h-56 transform transition-transform duration-500 group-hover:scale-110 group-hover:brightness-110"
             data-ai-hint={product.dataAiHint || 'product image'}
           />
         </Link>
@@ -52,7 +52,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-gray-600 hover:text-red-500"
+            className="h-8 w-8 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-gray-600 hover:text-red-500 transition-transform hover:rotate-12"
             onClick={handleWishlistClick}
             aria-label="Add to wishlist"
           >
@@ -82,9 +82,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <Link href={`/products/${product.id}`} className="block">
             <h3 className="font-semibold text-base truncate text-primary group-hover:text-secondary">{product.name}</h3>
           </Link>
-          <div className="flex items-center gap-1 pt-1">
+          <div className="flex items-center gap-1 pt-1 animate-pulse">
             {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`w-4 h-4 ${i < product.rating ? 'fill-yellow-400 text-yellow-400' : 'fill-gray-300 text-gray-300'}`} />
+                <Star key={i} className={`w-4 h-4 transition-colors ${i < product.rating ? 'fill-yellow-400 text-yellow-400' : 'fill-gray-300 text-gray-300'}`} />
             ))}
             <span className="text-sm text-muted-foreground ml-1">({product.reviews})</span>
           </div>

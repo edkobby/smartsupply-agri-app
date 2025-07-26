@@ -28,12 +28,12 @@ export function HeroSection() {
             Discover top-quality seeds, equipment, and solutions to boost your farm's productivity and yield.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
-            <Button asChild size="lg" variant="accent" className="rounded-md px-8 py-6 text-base font-semibold">
+            <Button asChild size="lg" variant="accent" className="rounded-md px-8 py-6 text-base font-semibold transition-transform hover:scale-105">
               <Link href="/products">
                 Shop Now <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button asChild size="lg" className="bg-destructive hover:bg-destructive/90 text-white rounded-md px-8 py-6 text-base font-semibold">
+            <Button asChild size="lg" className="bg-destructive hover:bg-destructive/90 text-white rounded-md px-8 py-6 text-base font-semibold transition-transform hover:scale-105">
               <Link href="/equipment">
                 Rent Equipment
               </Link>

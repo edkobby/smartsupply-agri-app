@@ -23,7 +23,7 @@ export function CategoriesSection() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-6">
           {categories.map((category) => (
             <Link href={`/products?category=${category.id}`} key={category.id} className="group">
-              <Card className="overflow-hidden text-center hover:shadow-xl transition-shadow duration-300 h-full border-2 border-gray-200 hover:border-primary rounded-lg">
+              <Card className="overflow-hidden text-center hover:shadow-xl transition-shadow duration-300 h-full border-2 border-gray-200 hover:border-primary rounded-lg hover:scale-105">
                 <CardContent className="p-4 flex flex-col items-center justify-center h-full">
                   <div className="relative w-20 h-20 mb-3">
                     <Image

@@ -10,7 +10,7 @@ export function SuperCampaignsSection() {
                     <h2 className="text-3xl sm:text-4xl font-bold text-primary">Top Quality Supplies for a Bountiful Harvest!</h2>
                 </div>
                 <div className="grid md:grid-cols-2 gap-8">
-                    <div className="relative rounded-lg p-8 flex items-center bg-red-100/50 overflow-hidden">
+                    <div className="relative rounded-lg p-8 flex items-center bg-red-100/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-105">
                         <div className="relative z-10">
                             <h3 className="text-2xl font-bold text-primary">Hybrid Corn Seeds</h3>
                             <p className="text-muted-foreground my-2">High Yield & Disease Resistant</p>
@@ -21,7 +21,7 @@ export function SuperCampaignsSection() {
                         </div>
                         <Image src="https://placehold.co/200x200" alt="Hybrid Corn Seeds" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="corn seeds bag" />
                     </div>
-                     <div className="relative rounded-lg p-8 flex items-center bg-purple-100/50 overflow-hidden">
+                     <div className="relative rounded-lg p-8 flex items-center bg-purple-100/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-105">
                         <div className="relative z-10">
                             <h3 className="text-2xl font-bold text-primary">Power Tiller</h3>
                              <p className="text-muted-foreground my-2">Heavy Duty & Efficient</p>
