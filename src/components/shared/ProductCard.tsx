@@ -33,7 +33,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isSale = product.tags?.includes('sale');
 
   return (
-    <Card className="group overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col rounded-lg border-2 border-transparent hover:border-primary hover:scale-105">
+    <Card className="group overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col rounded-lg border-2 border-transparent hover:scale-105">
       <div className="relative overflow-hidden">
         <Link href={`/products/${product.id}`} className="block">
           <Image
@@ -50,36 +50,38 @@ export function ProductCard({ product }: ProductCardProps) {
           {isSale && <Badge className="bg-destructive text-white border-none" variant="destructive">Sale</Badge>}
         </div>
         
-        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary hover:text-red-500 transition-transform hover:rotate-12"
-            onClick={handleWishlistClick}
-            aria-label="Add to wishlist"
-          >
-            <Heart className={`h-5 w-5 ${isInWishlist(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
-          </Button>
-           <Button
-            variant="outline"
-            size="icon"
-            className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
-            aria-label="Add to cart"
-            onClick={handleCartClick}
-          >
-            <ShoppingCart className="h-5 w-5" />
-          </Button>
-           <Button
-            variant="outline"
-            size="icon"
-            className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
-            aria-label="Quick view"
-            asChild
-          >
-            <Link href={`/products/${product.id}`}>
-                <Eye className="h-5 w-5" />
-            </Link>
-          </Button>
+        <div className="absolute -bottom-12 group-hover:bottom-4 w-full px-4 transition-all duration-300">
+            <div className="flex items-center justify-center gap-2">
+                <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary hover:text-red-500 transition-transform hover:rotate-12"
+                    onClick={handleWishlistClick}
+                    aria-label="Add to wishlist"
+                >
+                    <Heart className={`h-5 w-5 ${isInWishlist(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                </Button>
+                <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
+                    aria-label="Quick view"
+                    asChild
+                >
+                    <Link href={`/products/${product.id}`}>
+                        <Eye className="h-5 w-5" />
+                    </Link>
+                </Button>
+                 <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
+                    aria-label="Add to cart"
+                    onClick={handleCartClick}
+                >
+                    <ShoppingCart className="h-5 w-5" />
+                </Button>
+            </div>
         </div>
       </div>
       <CardContent className="p-4 space-y-1 flex-grow flex flex-col">
