@@ -49,11 +49,12 @@ export function ProductCard({ product }: ProductCardProps) {
           {isNew && <Badge className="bg-secondary text-white border-none" variant="secondary">New</Badge>}
           {isSale && <Badge className="bg-destructive text-white border-none" variant="destructive">Sale</Badge>}
         </div>
-        <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        
+        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <Button
             variant="outline"
             size="icon"
-            className="h-9 w-9 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary hover:text-red-500 transition-transform hover:rotate-12"
+            className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary hover:text-red-500 transition-transform hover:rotate-12"
             onClick={handleWishlistClick}
             aria-label="Add to wishlist"
           >
@@ -62,24 +63,22 @@ export function ProductCard({ product }: ProductCardProps) {
            <Button
             variant="outline"
             size="icon"
-            className="h-9 w-9 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
+            className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
+            aria-label="Add to cart"
+            onClick={handleCartClick}
+          >
+            <ShoppingCart className="h-5 w-5" />
+          </Button>
+           <Button
+            variant="outline"
+            size="icon"
+            className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
             aria-label="Quick view"
             asChild
           >
             <Link href={`/products/${product.id}`}>
                 <Eye className="h-5 w-5" />
             </Link>
-          </Button>
-        </div>
-        <div className="absolute bottom-0 left-0 w-full p-2 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
-          <Button
-              variant="secondary"
-              className="w-full bg-primary text-white hover:bg-secondary rounded-md"
-              onClick={handleCartClick}
-              aria-label="Add to cart"
-            >
-              <ShoppingCart className="h-5 w-5 mr-2" />
-              Add to Cart
           </Button>
         </div>
       </div>
