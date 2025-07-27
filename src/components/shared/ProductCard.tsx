@@ -33,7 +33,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isSale = product.tags?.includes('sale');
 
   return (
-    <Card className="group overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col rounded-lg border hover:scale-105">
+    <Card className="group overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col rounded-lg border-2 border-transparent hover:border-primary hover:scale-105">
       <div className="relative overflow-hidden">
         <Link href={`/products/${product.id}`} className="block">
           <Image
@@ -41,7 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.name}
             width={400}
             height={400}
-            className="object-cover w-full h-48 sm:h-56 transform transition-transform duration-500 group-hover:scale-110 group-hover:brightness-110"
+            className="object-cover w-full h-48 sm:h-56 transform transition-transform duration-500 group-hover:scale-110"
             data-ai-hint={product.dataAiHint || 'product image'}
           />
         </Link>
@@ -49,42 +49,44 @@ export function ProductCard({ product }: ProductCardProps) {
           {isNew && <Badge className="bg-secondary text-white border-none" variant="secondary">New</Badge>}
           {isSale && <Badge className="bg-destructive text-white border-none" variant="destructive">Sale</Badge>}
         </div>
-        <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="h-8 w-8 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-gray-600 hover:text-red-500 transition-transform hover:rotate-12"
+            className="h-9 w-9 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary hover:text-red-500 transition-transform hover:rotate-12"
             onClick={handleWishlistClick}
             aria-label="Add to wishlist"
           >
-            <Heart className={`h-4 w-4 ${isInWishlist(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
+            <Heart className={`h-5 w-5 ${isInWishlist(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
           </Button>
            <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="h-8 w-8 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-gray-600 hover:text-primary"
+            className="h-9 w-9 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-primary"
             aria-label="Quick view"
             asChild
           >
             <Link href={`/products/${product.id}`}>
-                <Eye className="h-4 w-4" />
+                <Eye className="h-5 w-5" />
             </Link>
           </Button>
         </div>
-        <Button
-            variant="secondary"
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] bg-primary text-white hover:bg-secondary rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
-            onClick={handleCartClick}
-            aria-label="Add to cart"
-          >
-            <ShoppingCart className="h-5 w-5 mr-2" />
-            Add to Cart
-        </Button>
+        <div className="absolute bottom-0 left-0 w-full p-2 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+          <Button
+              variant="secondary"
+              className="w-full bg-primary text-white hover:bg-secondary rounded-md"
+              onClick={handleCartClick}
+              aria-label="Add to cart"
+            >
+              <ShoppingCart className="h-5 w-5 mr-2" />
+              Add to Cart
+          </Button>
+        </div>
       </div>
-      <CardContent className="p-4 space-y-1 flex-grow">
+      <CardContent className="p-4 space-y-1 flex-grow flex flex-col">
           <p className="text-sm text-muted-foreground">{product.category}</p>
-          <Link href={`/products/${product.id}`} className="block">
-            <h3 className="font-semibold text-base truncate text-primary group-hover:text-secondary">{product.name}</h3>
+          <Link href={`/products/${product.id}`} className="block flex-grow">
+            <h3 className="font-semibold text-base leading-tight text-primary group-hover:text-secondary">{product.name}</h3>
           </Link>
           <div className="flex items-center gap-1 pt-1">
             {[...Array(5)].map((_, i) => (
@@ -92,7 +94,7 @@ export function ProductCard({ product }: ProductCardProps) {
             ))}
             <span className="text-sm text-muted-foreground ml-1">({product.reviews})</span>
           </div>
-           <p className="text-primary font-bold text-lg">${product.price.toFixed(2)}</p>
+           <p className="text-primary font-bold text-lg pt-1">${product.price.toFixed(2)}</p>
       </CardContent>
     </Card>
   );
