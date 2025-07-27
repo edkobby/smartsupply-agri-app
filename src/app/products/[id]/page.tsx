@@ -1,21 +1,19 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-
 import { products } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from '@/components/ui/separator';
-import { Progress } from '@/components/ui/progress';
-
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Star, Heart, GitCompare, Minus, Plus, ShoppingCart, ShieldCheck, Truck, CalendarDays } from 'lucide-react';
 import { ProductCard } from '@/components/shared/ProductCard';
 import { useCart } from '@/hooks/useCart';
@@ -193,17 +191,74 @@ const ProductDetailsTabs = ({ product }: { product: Product }) => {
     )
 }
 
-const RelatedProducts = ({ currentProduct }: { currentProduct: Product }) => {
-    const related = useMemo(() => {
-        return products.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 4);
+const YouMayAlsoLike = ({ currentProduct }: { currentProduct: Product }) => {
+    const similarProducts = useMemo(() => {
+        // Logic to find similar products based on tags, etc.
+        return products.filter(p => p.id !== currentProduct.id && p.tags?.some(tag => currentProduct.tags?.includes(tag))).slice(0, 6);
     }, [currentProduct]);
+    
+    if (similarProducts.length === 0) return null;
 
     return (
         <div className="py-16">
             <h2 className="text-2xl font-bold text-primary mb-6">You May Also Like</h2>
+            <Carousel opts={{ align: "start", loop: true }}>
+                <CarouselContent className="-ml-4">
+                    {similarProducts.map(product => (
+                        <CarouselItem key={product.id} className="pl-4 md:basis-1/3 lg:basis-1/4">
+                            <ProductCard product={product} />
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10" />
+                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10" />
+            </Carousel>
+        </div>
+    )
+}
+
+
+const RelatedProducts = ({ currentProduct }: { currentProduct: Product }) => {
+    const related = useMemo(() => {
+        return products.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 8);
+    }, [currentProduct]);
+
+    return (
+        <div className="py-16">
+            <h2 className="text-2xl font-bold text-primary mb-6">Related Products</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {related.map(product => <ProductCard key={product.id} product={product}/>)}
             </div>
+        </div>
+    )
+}
+
+const RecentlyViewedProducts = ({ currentProductId }: { currentProductId: string }) => {
+    const [viewed, setViewed] = useState<Product[]>([]);
+
+    useEffect(() => {
+        // This is a placeholder. In a real app, this would come from a service or localStorage.
+        const recentlyViewedIds = ['2', '3', '4', '5'].filter(id => id !== currentProductId);
+        const viewedProducts = products.filter(p => recentlyViewedIds.includes(p.id));
+        setViewed(viewedProducts);
+    }, [currentProductId]);
+    
+    if(viewed.length === 0) return null;
+
+    return (
+        <div className="py-16">
+            <h2 className="text-2xl font-bold text-primary mb-6">Recently Viewed Products</h2>
+            <Carousel opts={{ align: "start", loop: true }}>
+                <CarouselContent className="-ml-4">
+                    {viewed.map(product => (
+                        <CarouselItem key={product.id} className="pl-4 md:basis-1/3 lg:basis-1/4">
+                            <ProductCard product={product} />
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10" />
+                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10" />
+            </Carousel>
         </div>
     )
 }
@@ -229,7 +284,9 @@ export default function ProductPage() {
                 </div>
             </div>
             <div className="container mx-auto px-4">
+                 <YouMayAlsoLike currentProduct={product} />
                  <RelatedProducts currentProduct={product} />
+                 <RecentlyViewedProducts currentProductId={product.id} />
             </div>
         </div>
     );
