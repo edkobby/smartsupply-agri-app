@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -63,8 +64,11 @@ export function ProductCard({ product }: ProductCardProps) {
             size="icon"
             className="h-8 w-8 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white text-gray-600 hover:text-primary"
             aria-label="Quick view"
+            asChild
           >
-            <Eye className="h-4 w-4" />
+            <Link href={`/products/${product.id}`}>
+                <Eye className="h-4 w-4" />
+            </Link>
           </Button>
         </div>
         <Button
@@ -82,7 +86,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <Link href={`/products/${product.id}`} className="block">
             <h3 className="font-semibold text-base truncate text-primary group-hover:text-secondary">{product.name}</h3>
           </Link>
-          <div className="flex items-center gap-1 pt-1 animate-pulse">
+          <div className="flex items-center gap-1 pt-1">
             {[...Array(5)].map((_, i) => (
                 <Star key={i} className={`w-4 h-4 transition-colors ${i < product.rating ? 'fill-yellow-400 text-yellow-400' : 'fill-gray-300 text-gray-300'}`} />
             ))}
