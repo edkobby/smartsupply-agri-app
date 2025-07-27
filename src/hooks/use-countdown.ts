@@ -32,4 +32,3 @@ const getReturnValues = (countDown: number) => {
 
   return [days, hours, minutes, seconds];
 };
-
