@@ -3,7 +3,6 @@ import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { FeaturedProductsSection } from "@/components/home/FeaturedProductsSection";
 import { DealsSection } from "@/components/home/DealsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { FeaturedBrandsSection } from "@/components/home/FeaturedBrandsSection";
 import { CampaignsSection } from "@/components/home/CampaignsSection";
 import { SuperCampaignsSection } from "@/components/home/SuperCampaignsSection";
@@ -25,7 +24,6 @@ export default function Home() {
         <TestimonialsSection />
         <FeaturedBrandsSection />
       </div>
-      <NewsletterSection />
     </div>
   );
 }

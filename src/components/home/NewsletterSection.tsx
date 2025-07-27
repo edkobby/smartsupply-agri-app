@@ -10,9 +10,9 @@ export function NewsletterSection() {
             <div className="flex items-center gap-4">
                 <Send className="h-10 w-10 text-accent" />
                 <div>
-                    <h2 className="text-xl font-bold">Sign Up Newsletter</h2>
+                    <h2 className="text-xl font-bold">From the field to your inbox!</h2>
                     <p className="opacity-80">
-                        Get the latest updates on new products and exclusive offers.
+                        Tips, deals, and farmer stories!
                     </p>
                 </div>
             </div>

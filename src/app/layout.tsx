@@ -3,6 +3,7 @@ import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
+import { NewsletterSection } from '@/components/home/NewsletterSection';
 
 export const metadata: Metadata = {
   title: 'SmartSupply Agri',
@@ -25,6 +26,7 @@ export default function RootLayout({
         <div className="flex flex-col min-h-screen">
             <Header />
             <main className="flex-grow">{children}</main>
+            <NewsletterSection />
             <Footer />
         </div>
         <Toaster />
