@@ -36,23 +36,21 @@ export const useWishlist = (): WishlistStore => {
   }, [wishlist, isWishlistReady]);
 
   const toggleWishlist = useCallback((product: Product) => {
-    setWishlist((prevWishlist) => {
-      const existingItem = prevWishlist.find((item) => item.id === product.id);
-      if (existingItem) {
+    const existingItem = wishlist.find((item) => item.id === product.id);
+    if (existingItem) {
+        setWishlist(prev => prev.filter(item => item.id !== product.id));
         toast({
-          title: 'Removed from wishlist',
-          description: `${product.name} has been removed from your wishlist.`,
+            title: 'Removed from wishlist',
+            description: `${product.name} has been removed from your wishlist.`,
         });
-        return prevWishlist.filter((item) => item.id !== product.id);
-      } else {
+    } else {
+        setWishlist(prev => [...prev, product]);
         toast({
-          title: 'Added to wishlist',
-          description: `${product.name} has been added to your wishlist.`,
+            title: 'Added to wishlist',
+            description: `${product.name} has been added to your wishlist.`,
         });
-        return [...prevWishlist, product];
-      }
-    });
-  }, [toast]);
+    }
+  }, [wishlist, toast]);
   
   const isInWishlist = useCallback((productId: string) => {
     return wishlist.some(item => item.id === productId);

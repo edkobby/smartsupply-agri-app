@@ -55,11 +55,14 @@ export const useCart = (): CartStore => {
   }, [toast]);
 
   const removeFromCart = useCallback((productId: string) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
-    toast({
-      title: 'Item removed',
-      description: `The item has been removed from your cart.`,
-      variant: 'destructive',
+    setCart((prevCart) => {
+        const newCart = prevCart.filter((item) => item.id !== productId)
+        toast({
+            title: 'Item removed',
+            description: 'The item has been removed from your cart.',
+            variant: 'destructive',
+        });
+        return newCart;
     });
   }, [toast]);
 
