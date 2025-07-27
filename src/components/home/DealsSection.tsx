@@ -12,7 +12,7 @@ import Autoplay from 'embla-carousel-autoplay';
 
 const bannerSlides = [
     {
-        image: "https://smartsupplyagridemo.netlify.app/assets/images/misc/deal-banner-fresh.jpg",
+        image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=800&auto=format&fit=crop",
         alt: "Fresh vegetables",
         hint: "fresh vegetables",
         title: "Summer Harvest Deals",
@@ -20,7 +20,7 @@ const bannerSlides = [
         link: "/products?tag=sale",
     },
     {
-        image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/fresh-fruits.png",
+        image: "https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=800&auto=format&fit=crop",
         alt: "Fresh fruits",
         hint: "fresh fruits",
         title: "Juicy Fruit Bonanza",
@@ -28,7 +28,7 @@ const bannerSlides = [
         link: "/products?category=fruits",
     },
      {
-        image: "https://smartsupplyagridemo.netlify.app/assets/images/hero/3.jpg",
+        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800&auto=format&fit=crop",
         alt: "Organic produce",
         hint: "organic produce",
         title: "Go Organic",
@@ -75,8 +75,7 @@ export function DealsSection() {
                                     <Image
                                         src={slide.image}
                                         alt={slide.alt}
-                                        width={300}
-                                        height={500}
+                                        fill
                                         className="object-cover w-full h-full"
                                         data-ai-hint={slide.hint}
                                     />

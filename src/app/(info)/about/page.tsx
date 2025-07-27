@@ -8,7 +8,7 @@ export default function AboutPage() {
         We are passionate about connecting communities with the freshest, highest-quality produce from local farms. Our mission is to build a sustainable food system that benefits both consumers and producers.
       </p>
       <Image 
-        src="https://smartsupplyagridemo.netlify.app/assets/images/about/1.jpg" 
+        src="https://images.unsplash.com/photo-1567357504381-83188a1b5d1e?q=80&w=2940&auto=format&fit=crop" 
         alt="Team of farmers" 
         width={800} 
         height={400} 

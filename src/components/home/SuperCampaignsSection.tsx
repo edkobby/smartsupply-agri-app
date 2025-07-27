@@ -19,7 +19,9 @@ export function SuperCampaignsSection() {
                                 <Link href="/products/1">Shop Now</Link>
                             </Button>
                         </div>
-                        <Image src="https://smartsupplyagridemo.netlify.app/assets/images/products/strawberry.png" alt="Fresh Strawberry" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="fresh strawberries" />
+                        <div className="absolute right-4 bottom-4 w-[200px] h-[200px]">
+                            <Image src="https://images.unsplash.com/photo-1587486913049-52c181fd07ec?q=80&w=600&auto=format&fit=crop" alt="Fresh Strawberry" fill className="object-contain" data-ai-hint="fresh strawberries" />
+                        </div>
                     </div>
                      <div className="relative rounded-lg p-8 flex items-center bg-green-100/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-105">
                         <div className="relative z-10">
@@ -30,7 +32,9 @@ export function SuperCampaignsSection() {
                                 <Link href="/products/1">Shop Now</Link>
                             </Button>
                         </div>
-                        <Image src="https://smartsupplyagridemo.netlify.app/assets/images/products/cabbage.png" alt="Green Cabbage" width={200} height={200} className="absolute right-4 bottom-4" data-ai-hint="green cabbage" />
+                        <div className="absolute right-4 bottom-4 w-[200px] h-[200px]">
+                            <Image src="https://images.unsplash.com/photo-1569146196989-715b9a89b2a6?q=80&w=600&auto=format&fit=crop" alt="Green Cabbage" fill className="object-contain" data-ai-hint="green cabbage" />
+                        </div>
                     </div>
                 </div>
             </div>

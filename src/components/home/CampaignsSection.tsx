@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const campaigns = [
   {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/fresh-vegetables.png",
+    image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=600&auto=format&fit=crop",
     title: "Fresh Vegetables",
     subtitle: "UPTO 35% OFF",
     link: "/products?category=vegetables",
@@ -13,7 +13,7 @@ const campaigns = [
     dataAiHint: "fresh vegetables"
   },
   {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/fresh-fruits.png",
+    image: "https://images.unsplash.com/photo-1619566636858-58a745811d21?q=80&w=600&auto=format&fit=crop",
     title: "Fresh Fruits",
     subtitle: "UPTO 25% OFF",
     link: "/products?category=fruits",
@@ -22,7 +22,7 @@ const campaigns = [
     dataAiHint: "fresh fruits"
   },
   {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/farm-dairy.png",
+    image: "https://images.unsplash.com/photo-1628088062854-37a1e856373b?q=80&w=600&auto=format&fit=crop",
     title: "Farm Dairy",
     subtitle: "UPTO 45% OFF",
     link: "/products?category=dairy",
@@ -31,7 +31,7 @@ const campaigns = [
     dataAiHint: "dairy products"
   },
   {
-    image: "https://smartsupplyagridemo.netlify.app/assets/images/campaigns/organic-food.png",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600&auto=format&fit=crop",
     title: "Organic Food",
     subtitle: "UPTO 55% OFF",
     link: "/products?category=organic",
@@ -55,14 +55,15 @@ export function CampaignsSection() {
                   <Link href={campaign.link}>Shop Now</Link>
                 </Button>
               </div>
-              <Image
-                src={campaign.image}
-                alt={campaign.title}
-                width={150}
-                height={150}
-                className="absolute right-0 bottom-0 opacity-80"
-                data-ai-hint={campaign.dataAiHint}
-              />
+              <div className="absolute right-0 bottom-0 w-[150px] h-[150px]">
+                <Image
+                  src={campaign.image}
+                  alt={campaign.title}
+                  fill
+                  className="object-contain opacity-80"
+                  data-ai-hint={campaign.dataAiHint}
+                />
+              </div>
             </div>
           ))}
         </div>
