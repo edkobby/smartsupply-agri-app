@@ -208,35 +208,36 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <TopBar />
-        <div className="container flex h-20 items-center">
-            <div className="mr-6 hidden lg:flex">
-                <Logo />
-            </div>
-            
-            <div className="flex items-center lg:hidden mr-4">
-                <Sheet>
-                    <SheetTrigger asChild>
-                        <Button variant="outline" size="icon">
-                        <Menu className="h-6 w-6" />
-                        <span className="sr-only">Open navigation menu</span>
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left" className="w-full sm:w-[320px]">
-                        <div className="p-4 border-b">
-                            <Logo />
-                        </div>
-                        <nav className="mt-4 flex flex-col gap-2 p-4">
-                            {navItems}
-                        </nav>
-                    </SheetContent>
-                </Sheet>
+        <div className="container flex h-20 items-center justify-between">
+            <div className="flex items-center">
+                <div className="flex items-center lg:hidden mr-4">
+                    <Sheet>
+                        <SheetTrigger asChild>
+                            <Button variant="outline" size="icon">
+                            <Menu className="h-6 w-6" />
+                            <span className="sr-only">Open navigation menu</span>
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="left" className="w-full sm:w-[320px]">
+                            <div className="p-4 border-b">
+                                <Logo />
+                            </div>
+                            <nav className="mt-4 flex flex-col gap-2 p-4">
+                                {navItems}
+                            </nav>
+                        </SheetContent>
+                    </Sheet>
+                </div>
+                <div className="hidden lg:flex">
+                    <Logo />
+                </div>
             </div>
             
             <div className="lg:hidden flex-1 flex justify-center">
-                <Logo />
+                 <div className="lg:hidden"><Logo /></div>
             </div>
 
-            <nav className="hidden items-center gap-1 lg:flex flex-1">
+            <nav className="hidden lg:flex items-center justify-center gap-1 flex-1">
                 {navItems}
             </nav>
 
