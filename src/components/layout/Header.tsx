@@ -78,29 +78,37 @@ function NavMenu({ links, title, hasServices }: { links: {href: string, label: s
 
 function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState({ hours: 24, minutes: 40, seconds: 0 });
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // This check is to prevent errors during server-side rendering
-    if (typeof window !== 'undefined') {
-        const timer = setInterval(() => {
-        setTimeLeft(prevTime => {
-            const { hours, minutes, seconds } = prevTime;
-            if (seconds > 0) {
-            return { ...prevTime, seconds: seconds - 1 };
-            }
-            if (minutes > 0) {
-            return { ...prevTime, minutes: minutes - 1, seconds: 59 };
-            }
-            if (hours > 0) {
-            return { ...prevTime, hours: hours - 1, minutes: 59, seconds: 59 };
-            }
-            return prevTime;
-        });
-        }, 1000);
-
-        return () => clearInterval(timer);
-    }
+    setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+
+    const timer = setInterval(() => {
+    setTimeLeft(prevTime => {
+        const { hours, minutes, seconds } = prevTime;
+        if (seconds > 0) {
+        return { ...prevTime, seconds: seconds - 1 };
+        }
+        if (minutes > 0) {
+        return { ...prevTime, minutes: minutes - 1, seconds: 59 };
+        }
+        if (hours > 0) {
+        return { ...prevTime, hours: hours - 1, minutes: 59, seconds: 59 };
+        }
+        return prevTime;
+    });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isClient]);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="flex items-center gap-2 text-sm">
