@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 
 const supplyCategories = [
@@ -55,29 +54,25 @@ export function FarmSuppliesSection() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {supplyCategories.map((category) => (
-            <Card key={category.name} className="group overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-              <div className="relative h-64 w-full">
-                <Image
-                  src={category.image}
-                  alt={category.name}
-                  layout="fill"
-                  objectFit="cover"
-                  className="transition-transform duration-500 group-hover:scale-110"
-                  data-ai-hint={category.dataAiHint}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6">
-                  <h3 className="text-2xl font-bold text-white ">{category.name}</h3>
+            <Link href={category.link} key={category.name} className="group relative block overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div className="relative h-80 w-full">
+                    <Image
+                        src={category.image}
+                        alt={category.name}
+                        fill
+                        objectFit="cover"
+                        className="transition-transform duration-500 group-hover:scale-110"
+                        data-ai-hint={category.dataAiHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
                 </div>
-              </div>
-              <CardContent className="p-6 bg-white">
-                <Button asChild variant="secondary" className="w-full rounded-md transition-transform hover:scale-105">
-                  <Link href={category.link}>
-                    Explore More <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
+                <div className="absolute inset-0 p-6 flex flex-col justify-end">
+                    <h3 className="text-2xl font-bold text-white mb-4">{category.name}</h3>
+                    <Button variant="secondary" className="w-fit bg-white/20 text-white backdrop-blur-sm border border-white/30 hover:bg-white/30 transition-colors duration-300">
+                        Explore More <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                </div>
+            </Link>
           ))}
         </div>
       </div>
