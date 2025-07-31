@@ -74,9 +74,9 @@ export default function LoginPage() {
             </p>
 
             <div className="flex items-center my-6">
-                <Separator className="flex-grow" />
+                <Separator className="flex-1" />
                 <span className="mx-4 text-xs font-semibold text-muted-foreground">OR</span>
-                <Separator className="flex-grow" />
+                <Separator className="flex-1" />
             </div>
 
             <div className="space-y-3">
