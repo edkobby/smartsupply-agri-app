@@ -47,11 +47,11 @@ export function DealsSection() {
     const getFilteredProducts = (tab: string): Product[] => {
         switch(tab) {
         case 'deals':
-            return products.filter(p => p.tags?.includes('sale')).slice(0, 4);
+            return products.filter(p => p.tags?.includes('sale')).slice(0, 5);
         case 'on-sale':
-            return products.filter(p => p.tags?.includes('sale')).slice(0, 4);
+            return products.filter(p => p.tags?.includes('sale')).slice(0, 5);
         case 'new-arrivals':
-            return products.filter(p => p.tags?.includes('new')).slice(0, 4);
+            return products.filter(p => p.tags?.includes('new')).slice(0, 5);
         default:
             return [];
         }
@@ -100,7 +100,7 @@ export function DealsSection() {
                         <TabsTrigger value="on-sale" className="rounded-none text-base data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent">On Sale</TabsTrigger>
                         <TabsTrigger value="new-arrivals" className="rounded-none text-base data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent">New Arrivals</TabsTrigger>
                     </TabsList>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-6">
                         {getFilteredProducts(activeTab).map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}
