@@ -72,7 +72,7 @@ export function DealsSection() {
                     <CarouselContent className="h-full">
                         {bannerSlides.map((slide, index) => (
                              <CarouselItem key={index} className="h-full">
-                                <div className="relative rounded-lg overflow-hidden h-full">
+                                <div className="relative rounded-lg overflow-hidden h-full min-h-[400px]">
                                     <Image
                                         src={slide.image}
                                         alt={slide.alt}
