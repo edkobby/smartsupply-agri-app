@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,18 +13,14 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address." }),
-  password: z.string().min(1, { message: "Password is required." }),
-  remember: z.boolean().default(false),
 });
 
 export default function LoginPage() {
@@ -33,82 +30,67 @@ export default function LoginPage() {
         resolver: zodResolver(formSchema),
         defaultValues: {
             email: "",
-            password: "",
-            remember: false,
         },
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
         console.log(values);
-        // Placeholder for actual login logic
         toast({
-            title: "Login Attempted",
-            description: "This is a placeholder. No actual login occurred.",
+            title: "Continue Clicked",
+            description: "This is a placeholder. Logic to handle next step would go here.",
         });
     }
 
     return (
-        <div>
-            <h1 className="text-3xl font-bold text-primary">Welcome Back!</h1>
-            <p className="text-muted-foreground mt-2">Sign in to continue to SmartSupply.</p>
+        <div className="text-center">
+            <h1 className="text-2xl font-bold text-primary">Welcome to SmartSupply</h1>
+            <p className="text-muted-foreground mt-2 mb-6">Type your e-mail or phone number to log in or create an account.</p>
 
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-8">
-                <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Email Address</FormLabel>
-                        <FormControl>
-                        <Input placeholder="john.doe@example.com" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                    <FormItem>
-                         <div className="flex justify-between items-baseline">
-                            <FormLabel>Password</FormLabel>
-                            <Link href="/forgot-password" className="text-sm text-primary hover:underline">
-                                Forgot password?
-                            </Link>
-                         </div>
-                        <FormControl>
-                        <Input type="password" placeholder="••••••••" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-
-                <div className="flex items-center space-x-2">
-                    <Checkbox id="remember" />
-                    <label
-                        htmlFor="remember"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                        Remember me
-                    </label>
-                </div>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormControl>
+                            <Input placeholder="Email or Mobile Number*" {...field} className="h-12 text-center"/>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
                 
-                <Button type="submit" className="w-full" size="lg">Sign In</Button>
+                    <Button type="submit" variant="accent" className="w-full h-12 text-base font-bold">Continue</Button>
                 
                 </form>
             </Form>
-
-            <Separator className="my-8" />
             
-            <p className="text-center text-sm text-muted-foreground">
-                Don't have an account?{" "}
-                <Link href="/register" className="font-semibold text-primary hover:underline">
-                    Sign up
+            <p className="text-xs text-muted-foreground mt-4">
+                By continuing you agree to SmartSupply’s{" "}
+                <Link href="/terms" className="font-semibold text-primary hover:underline">
+                    Terms and Conditions
                 </Link>
+            </p>
+
+            <div className="mt-6 space-y-3">
+                <Button variant="outline" className="w-full h-12 bg-[#1877F2] text-white hover:bg-[#1877F2]/90">
+                     <Image src="https://smartsupplyagridemo.netlify.app/assets/images/icons/facebook.svg" alt="Facebook" width={24} height={24} className="mr-2"/>
+                     Log in with Facebook
+                </Button>
+                 <Button variant="outline" className="w-full h-12 border-gray-300 hover:bg-gray-100">
+                     <Image src="https://smartsupplyagridemo.netlify.app/assets/images/icons/google.svg" alt="Google" width={24} height={24} className="mr-2"/>
+                     Login with Google
+                </Button>
+            </div>
+             <p className="text-center text-sm text-muted-foreground mt-8">
+                For further support, you may visit the{" "}
+                <Link href="/contact" className="font-semibold text-primary hover:underline">
+                    Help Center
+                </Link>
+                 {" "}or contact our customer service team.
             </p>
         </div>
     );
 }
+
