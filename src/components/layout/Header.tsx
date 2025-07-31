@@ -262,17 +262,11 @@ export function Header() {
                 </SheetTrigger>
                 <CartDrawer />
             </Sheet>
-             <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <User className="h-6 w-6 text-primary hover:text-secondary" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild><Link href="/login">Sign In</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/register">Sign Up</Link></DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
+             <Button variant="ghost" size="icon" asChild>
+                <Link href="/login" aria-label="Login">
+                    <User className="h-6 w-6 text-primary hover:text-secondary" />
+                </Link>
+            </Button>
         </div>
     </div>
   );
