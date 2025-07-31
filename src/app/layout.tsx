@@ -4,7 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
-import { CartProvider } from '@/hooks/useCart.tsx';
+import { CartProvider } from '@/hooks/useCart';
 
 export const metadata: Metadata = {
   title: 'SmartSupply Agri',
@@ -16,6 +16,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isAuthPage =
+    (children as React.ReactElement)?.props?.childProp?.segment === '(auth)';
+    
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -25,12 +28,17 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CartProvider>
-            <div className="flex flex-col min-h-screen">
-                <Header />
-                <main className="flex-grow">{children}</main>
-                <NewsletterSection />
-                <Footer />
-            </div>
+            {isAuthPage ? (
+              <main>{children}</main>
+            ) : (
+               <div className="flex flex-col min-h-screen">
+                  <Header />
+                  <main className="flex-grow">{children}</main>
+                  <NewsletterSection />
+                  <Footer />
+              </div>
+            )}
+           
             <Toaster />
         </CartProvider>
       </body>
