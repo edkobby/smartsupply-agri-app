@@ -1,10 +1,11 @@
+
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import type { CartItem, Product } from '@/lib/types';
 import { useToast } from './use-toast';
 
-type CartStore = {
+export type CartStore = {
   cart: CartItem[];
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
@@ -15,7 +16,18 @@ type CartStore = {
   isCartReady: boolean;
 };
 
+export const CartContext = createContext<CartStore | null>(null);
+
 export const useCart = (): CartStore => {
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error('useCart must be used within a CartProvider');
+  }
+  return context;
+};
+
+
+export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartReady, setIsCartReady] = useState(false);
   const { toast } = useToast();
@@ -90,5 +102,11 @@ export const useCart = (): CartStore => {
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
   const totalPrice = cart.reduce((total, item) => total + item.price * item.quantity, 0);
 
-  return { cart, addToCart, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice, isCartReady };
+  const store: CartStore = { cart, addToCart, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice, isCartReady };
+
+  return (
+    <CartContext.Provider value={store}>
+      {children}
+    </CartContext.Provider>
+  );
 };
