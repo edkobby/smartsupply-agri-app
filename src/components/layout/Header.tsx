@@ -285,6 +285,9 @@ export function Header() {
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="left" className="w-full sm:w-[320px]">
+                        <SheetHeader>
+                           <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                        </SheetHeader>
                         <div className="p-4 border-b">
                             <Logo />
                         </div>
