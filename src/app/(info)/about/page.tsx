@@ -4,7 +4,7 @@
 import Image from "next/image";
 
 const AboutHero = () => (
-    <section className="relative h-[70vh] flex items-center justify-center text-white overflow-hidden">
+    <section className="relative h-screen flex items-center justify-center text-white overflow-hidden">
         <video
             autoPlay
             loop
