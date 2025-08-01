@@ -1,4 +1,5 @@
-import type { Product, Category, Testimonial, Farm, Brand } from './types';
+
+import type { Product, Category, Testimonial, Farm, Brand, BlogPost } from './types';
 
 export const categories: Category[] = [
   { id: 'fruits', name: 'Fruits', image: 'https://images.unsplash.com/photo-157435234734_w=400', dataAiHint: 'fruits basket' },
@@ -262,4 +263,95 @@ export const brands: Brand[] = [
     { id: '3', name: 'Homestead Farms', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-3.svg' },
     { id: '4', 'name': 'Evergreen Acres', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-4.svg' },
     { id: '5', 'name': 'The Local Loaf', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-5.svg' },
+];
+
+export const blogPosts: BlogPost[] = [
+    {
+        id: '1',
+        slug: 'crisp-veggies-vibrant-health',
+        title: 'Crisp veggies bring vibrant health',
+        excerpt: 'We all intend to plan ahead, but too often let the day-to-day minutia get in the way of making a calendar for the year.',
+        image: 'https://images.unsplash.com/photo-1540420773420-a36a77e009a4?q=80&w=800&auto=format&fit=crop',
+        category: 'Nutrition',
+        author: 'Jane Doe',
+        date: '2023-08-11T10:00:00Z',
+        dataAiHint: 'vegetable bowl'
+    },
+    {
+        id: '2',
+        slug: 'juicy-fruits-natures-delight',
+        title: 'Juicy fruits, nature\'s sweet delight',
+        excerpt: 'Never ever think of giving up. Winners never quit and quitters never win. Take all negative words out of your mental dictionary and focus.',
+        image: 'https://images.unsplash.com/photo-1464965911861-746a04b4b4ae?q=80&w=800&auto=format&fit=crop',
+        category: 'Health',
+        author: 'John Smith',
+        date: '2023-08-11T11:00:00Z',
+        dataAiHint: 'fruit platter'
+    },
+    {
+        id: '3',
+        slug: 'leafy-greens-immune-system',
+        title: 'Leafy greens for a strong immune system',
+        excerpt: 'We all intend to plan ahead, but too often let the day-to-day minutia get in the way of making a calendar for the year.',
+        image: 'https://images.unsplash.com/photo-1543362905-f2423ef7e062?q=80&w=800&auto=format&fit=crop',
+        category: 'Farming',
+        author: 'Emily White',
+        date: '2023-08-05T14:30:00Z',
+        dataAiHint: 'leafy greens'
+    },
+    {
+        id: '4',
+        slug: 'seasonal-produce-fresh-flavorful',
+        title: 'Seasonal produce, fresh and flavorful',
+        excerpt: 'The day-to-day minutia get in the way of making a calendar for the year. But it is not impossible to change this.',
+        image: 'https://images.unsplash.com/photo-1615485210701-a39324a4a4e5?q=80&w=800&auto=format&fit=crop',
+        category: 'Cooking',
+        author: 'Michael Green',
+        date: '2021-12-27T09:00:00Z',
+        dataAiHint: 'seasonal vegetables'
+    },
+    {
+        id: '5',
+        slug: 'colorful-berries-antioxidants',
+        title: 'Colorful berries, a burst of antioxidants',
+        excerpt: 'We all intend to plan ahead, but too often let the day-to-day minutia get in the way of making a calendar for the year.',
+        image: 'https://images.unsplash.com/photo-1626079922511-6daf2294101a?q=80&w=800&auto=format&fit=crop',
+        category: 'Nutrition',
+        author: 'Jane Doe',
+        date: '2021-12-20T16:00:00Z',
+        dataAiHint: 'mixed berries'
+    },
+    {
+        id: '6',
+        slug: 'farm-fresh-veggies-soil-to-table',
+        title: 'Farm-fresh veggies, from soil to table',
+        excerpt: 'We all intend to plan ahead, but too often let the day-to-day minutia get in the way of making a calendar for the year. Sure, you can\'t know every...',
+        image: 'https://images.unsplash.com/photo-1597362925123-77861d3fbac8?q=80&w=800&auto=format&fit=crop',
+        category: 'Farming',
+        author: 'John Smith',
+        date: '2021-12-05T11:45:00Z',
+        dataAiHint: 'fresh vegetables'
+    },
+    {
+        id: '7',
+        slug: 'sustainability-in-modern-farming',
+        title: 'Sustainability in Modern Farming',
+        excerpt: 'Exploring the methods and benefits of sustainable agriculture and how it impacts our food and planet.',
+        image: 'https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=800&auto=format&fit=crop',
+        category: 'Farming',
+        author: 'Emily White',
+        date: '2023-07-22T10:00:00Z',
+        dataAiHint: 'sustainable farming'
+    },
+    {
+        id: '8',
+        slug: 'the-art-of-composting',
+        title: 'The Art of Composting at Home',
+        excerpt: 'Turn your kitchen scraps into nutrient-rich soil. A beginner\'s guide to starting your own compost bin.',
+        image: 'https://images.unsplash.com/photo-1604262226365-91a32235414a?q=80&w=800&auto=format&fit=crop',
+        category: 'Gardening',
+        author: 'Michael Green',
+        date: '2023-06-15T13:00:00Z',
+        dataAiHint: 'compost pile'
+    }
 ];

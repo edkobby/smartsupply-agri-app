@@ -1,3 +1,4 @@
+
 export interface Product {
   id: string;
   name: string;
@@ -49,4 +50,16 @@ export interface Brand {
   id: string;
   name: string;
   logo: string;
+}
+
+export interface BlogPost {
+    id: string;
+    slug: string;
+    title: string;
+    excerpt: string;
+    image: string;
+    category: string;
+    author: string;
+    date: string; // ISO 8601 format
+    dataAiHint?: string;
 }
