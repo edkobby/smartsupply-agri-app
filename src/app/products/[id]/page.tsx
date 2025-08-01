@@ -95,8 +95,8 @@ const ProductInfo = ({ product }: { product: Product }) => {
             </div>
 
             <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-destructive">${product.price.toFixed(2)}</span>
-                {isSale && <span className="text-xl text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>}
+                <span className="text-3xl font-bold text-destructive">₵{product.price.toFixed(2)}</span>
+                {isSale && <span className="text-xl text-muted-foreground line-through">₵{originalPrice.toFixed(2)}</span>}
             </div>
 
             <p className="text-muted-foreground">{product.description}</p>
@@ -137,7 +137,7 @@ const ProductInfo = ({ product }: { product: Product }) => {
             <Card>
                 <CardContent className="p-4 space-y-3 text-sm">
                     <div className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 text-primary"/><p>100% Quality & Freshness Guarantee</p></div>
-                    <div className="flex items-center gap-3"><Truck className="h-5 w-5 text-primary"/><p>Free Delivery on orders over $50</p></div>
+                    <div className="flex items-center gap-3"><Truck className="h-5 w-5 text-primary"/><p>Free Delivery on orders over ₵50</p></div>
                     <div className="flex items-center gap-3"><CalendarDays className="h-5 w-5 text-primary"/><p>Harvested: {new Date().toLocaleDateString()}</p></div>
                 </CardContent>
             </Card>

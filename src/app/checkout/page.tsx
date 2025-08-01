@@ -103,7 +103,7 @@ const OrderSummary = () => {
                                     <p className="font-semibold">{item.name} x {item.quantity}</p>
                                 </div>
                             </div>
-                            <p>${(item.price * item.quantity).toFixed(2)}</p>
+                            <p>₵{(item.price * item.quantity).toFixed(2)}</p>
                         </div>
                     ))}
                 </div>
@@ -111,7 +111,7 @@ const OrderSummary = () => {
                 <div className="space-y-2">
                     <div className="flex justify-between">
                         <span>Subtotal</span>
-                        <span className="font-semibold">${totalPrice.toFixed(2)}</span>
+                        <span className="font-semibold">₵{totalPrice.toFixed(2)}</span>
                     </div>
                      <div className="flex justify-between">
                         <span>Shipping</span>
@@ -121,7 +121,7 @@ const OrderSummary = () => {
                 <Separator className="my-6" />
                 <div className="flex justify-between font-bold text-xl">
                     <span>Total</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>₵{total.toFixed(2)}</span>
                 </div>
                 <div className="mt-6 bg-primary/5 p-4 rounded-md">
                     <RadioGroup defaultValue="bank">

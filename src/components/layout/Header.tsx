@@ -112,7 +112,7 @@ function TopBar() {
     return (
         <div className="bg-primary text-white">
             <div className="container mx-auto px-4 h-10 flex items-center justify-between">
-                <p className="text-sm font-medium">FREE DELIVERY FOR ALL ORDERS OF $50+</p>
+                <p className="text-sm font-medium">FREE DELIVERY FOR ALL ORDERS OF ₵50+</p>
                 <TopBarCountdown />
             </div>
         </div>
@@ -138,7 +138,7 @@ function CartDrawer() {
             </div>
             {totalPrice < freeShippingThreshold && (
               <div>
-                <p className="text-sm text-center mb-2">Buy <span className="font-bold text-primary">${(freeShippingThreshold - totalPrice).toFixed(2)}</span> more to enjoy FREE SHIPPING</p>
+                <p className="text-sm text-center mb-2">Buy <span className="font-bold text-primary">₵{(freeShippingThreshold - totalPrice).toFixed(2)}</span> more to enjoy FREE SHIPPING</p>
                 <Progress value={shippingProgress} className="h-2" />
               </div>
             )}
@@ -150,7 +150,7 @@ function CartDrawer() {
                   <Image src={item.images[0]} alt={item.name} width={80} height={80} className="rounded-md object-cover" data-ai-hint={item.dataAiHint}/>
                   <div className="flex-grow">
                     <h4 className="font-semibold">{item.name}</h4>
-                    <p className="text-sm text-muted-foreground">${item.price.toFixed(2)} x {item.quantity}</p>
+                    <p className="text-sm text-muted-foreground">₵{item.price.toFixed(2)} x {item.quantity}</p>
                     <div className="flex items-center border rounded-md w-fit mt-2">
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity - 1)}><Minus className="h-4 w-4"/></Button>
                         <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
@@ -168,7 +168,7 @@ function CartDrawer() {
             <div className="space-y-4 w-full">
               <div className="flex justify-between font-semibold text-lg">
                 <span>Subtotal:</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>₵{totalPrice.toFixed(2)}</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <Button asChild size="lg"><Link href="/cart">View Cart</Link></Button>
@@ -227,9 +227,10 @@ export function Header() {
         </DropdownMenu>
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                 <Button variant="ghost" size="sm" className="text-sm">USD $ <ChevronDown className="h-4 w-4 ml-1" /></Button>
+                 <Button variant="ghost" size="sm" className="text-sm">GHS ₵ <ChevronDown className="h-4 w-4 ml-1" /></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
+                <DropdownMenuItem>GHS ₵</DropdownMenuItem>
                 <DropdownMenuItem>USD $</DropdownMenuItem>
                 <DropdownMenuItem>EUR €</DropdownMenuItem>
             </DropdownMenuContent>

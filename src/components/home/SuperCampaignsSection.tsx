@@ -14,7 +14,7 @@ export function SuperCampaignsSection() {
                         <div className="relative z-10">
                             <h3 className="text-2xl font-bold text-primary">Fresh Strawberry</h3>
                             <p className="text-muted-foreground my-2">Sweet, Juicy & Ready to Eat</p>
-                            <p className="text-3xl font-bold text-destructive mb-4">$8.50 <span className="text-lg font-normal text-muted-foreground">/punnet</span></p>
+                            <p className="text-3xl font-bold text-destructive mb-4">₵8.50 <span className="text-lg font-normal text-muted-foreground">/punnet</span></p>
                             <Button asChild className="bg-destructive hover:bg-destructive/90 text-white rounded-md">
                                 <Link href="/products/1">Shop Now</Link>
                             </Button>
@@ -27,7 +27,7 @@ export function SuperCampaignsSection() {
                         <div className="relative z-10">
                             <h3 className="text-2xl font-bold text-primary">Green Cabbage</h3>
                              <p className="text-muted-foreground my-2">Crisp, Fresh & Full of Vitamins</p>
-                            <p className="text-3xl font-bold text-primary-dark mb-4">$2.99 <span className="text-lg font-normal text-muted-foreground">/head</span></p>
+                            <p className="text-3xl font-bold text-primary-dark mb-4">₵2.99 <span className="text-lg font-normal text-muted-foreground">/head</span></p>
                             <Button asChild className="bg-primary hover:bg-secondary text-white rounded-md">
                                 <Link href="/products/1">Shop Now</Link>
                             </Button>

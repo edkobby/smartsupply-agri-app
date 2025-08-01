@@ -76,7 +76,7 @@ export default function WishlistPage() {
                                                     <Link href={`/products/${item.id}`} className="font-semibold hover:text-primary">{item.name}</Link>
                                                 </div>
                                             </TableCell>
-                                            <TableCell>${item.price.toFixed(2)}</TableCell>
+                                            <TableCell>₵{item.price.toFixed(2)}</TableCell>
                                             <TableCell>
                                                 {item.stock > 0 ? (
                                                     <Badge variant="secondary">In Stock</Badge>

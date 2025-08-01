@@ -85,7 +85,7 @@ export function BlogSidebar() {
                                 <Star key={i} className={`w-3 h-3 ${i < product.rating ? 'fill-yellow-400 text-yellow-400' : 'fill-gray-300 text-gray-300'}`} />
                             ))}
                         </div>
-                        <p className="font-bold text-primary">${product.price.toFixed(2)}</p>
+                        <p className="font-bold text-primary">₵{product.price.toFixed(2)}</p>
                     </div>
                 </div>
             ))}

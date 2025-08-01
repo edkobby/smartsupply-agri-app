@@ -95,7 +95,7 @@ export function ProductCard({ product }: ProductCardProps) {
             ))}
             <span className="text-sm text-muted-foreground ml-1">({product.reviews})</span>
           </div>
-           <p className="text-primary font-bold text-lg pt-1">${product.price.toFixed(2)}</p>
+           <p className="text-primary font-bold text-lg pt-1">₵{product.price.toFixed(2)}</p>
       </CardContent>
     </Card>
   );

@@ -53,7 +53,7 @@ const CartItemsTable = () => {
                                             <span className="font-semibold">{item.name}</span>
                                         </div>
                                     </TableCell>
-                                    <TableCell>${item.price.toFixed(2)}</TableCell>
+                                    <TableCell>₵{item.price.toFixed(2)}</TableCell>
                                     <TableCell>
                                         <div className="flex items-center border rounded-md w-fit">
                                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity - 1)}><Minus className="h-4 w-4"/></Button>
@@ -61,7 +61,7 @@ const CartItemsTable = () => {
                                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity + 1)}><Plus className="h-4 w-4"/></Button>
                                         </div>
                                     </TableCell>
-                                    <TableCell>${(item.price * item.quantity).toFixed(2)}</TableCell>
+                                    <TableCell>₵{(item.price * item.quantity).toFixed(2)}</TableCell>
                                     <TableCell>
                                         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
                                             <Trash2 className="h-5 w-5" />
@@ -101,16 +101,16 @@ const CartTotals = () => {
             <CardContent className="space-y-4">
                 <div className="flex justify-between">
                     <span>Subtotal:</span>
-                    <span>${totalPrice.toFixed(2)}</span>
+                    <span>₵{totalPrice.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                     <span>Shipping:</span>
-                    <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+                    <span>{shipping === 0 ? 'Free' : `₵${shipping.toFixed(2)}`}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between font-bold text-lg">
                     <span>Total:</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>₵{total.toFixed(2)}</span>
                 </div>
                 <Button asChild size="lg" variant="accent" className="w-full">
                     <Link href="/checkout">Proceed to Checkout</Link>
