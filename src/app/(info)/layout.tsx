@@ -1,6 +1,4 @@
 
-import { NewsletterSection } from "@/components/home/NewsletterSection";
-
 export default function InfoPagesLayout({
   children,
 }: {
@@ -8,7 +6,7 @@ export default function InfoPagesLayout({
 }) {
   return (
     <div>
-      <div className="prose-lg max-w-none mx-auto">{children}</div>
+      <div className="prose-lg max-w-none mx-auto py-16 sm:py-24 px-4">{children}</div>
     </div>
   );
 }
