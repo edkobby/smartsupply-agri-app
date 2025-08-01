@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
@@ -16,8 +17,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isAuthPage =
-    (children as React.ReactElement)?.props?.childProp?.segment === '(auth)';
+  const childProps = (children as React.ReactElement)?.props;
+  const isAuthPage = childProps?.childProp?.segment === '(auth)';
+  const isInfoPage = childProps?.childProp?.segment === '(info)';
     
   return (
     <html lang="en" suppressHydrationWarning>
@@ -34,7 +36,7 @@ export default function RootLayout({
                <div className="flex flex-col min-h-screen">
                   <Header />
                   <main className="flex-grow">{children}</main>
-                  <NewsletterSection />
+                  {!isInfoPage && <NewsletterSection />}
                   <Footer />
               </div>
             )}
