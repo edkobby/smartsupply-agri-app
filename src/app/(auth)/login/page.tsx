@@ -90,12 +90,11 @@ export default function LoginPage() {
                 </Button>
             </div>
 
-             <p className="text-center text-sm text-muted-foreground mt-8">
-                For further support, you may visit the{" "}
-                <Link href="/contact" className="font-semibold text-primary hover:underline">
-                    Help Center
+            <p className="text-center text-sm text-muted-foreground mt-8">
+                Don't have an account?{" "}
+                <Link href="/register" className="font-semibold text-primary hover:underline">
+                    Sign Up
                 </Link>
-                 {" "}or contact our customer service team.
             </p>
         </div>
     );
