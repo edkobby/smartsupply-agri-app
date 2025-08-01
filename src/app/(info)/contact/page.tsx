@@ -1,8 +1,10 @@
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Github } from "lucide-react";
+import Link from "next/link";
 
 export default function ContactPage() {
   return (
@@ -42,6 +44,23 @@ export default function ContactPage() {
                     <div>
                         <h3 className="text-xl font-semibold">Office</h3>
                         <p className="text-muted-foreground">123 Green Way, Farmville, AG 54321</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 className="text-xl font-semibold mb-4">Follow Us</h3>
+                    <div className="flex space-x-4">
+                        <Button variant="outline" size="icon" asChild>
+                            <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></Link>
+                        </Button>
+                         <Button variant="outline" size="icon" asChild>
+                            <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></Link>
+                        </Button>
+                         <Button variant="outline" size="icon" asChild>
+                            <Link href="#" aria-label="Instagram"><Instagram className="h-5 w-5" /></Link>
+                        </Button>
+                         <Button variant="outline" size="icon" asChild>
+                            <Link href="#" aria-label="Github"><Github className="h-5 w-5" /></Link>
+                        </Button>
                     </div>
                 </div>
             </div>
