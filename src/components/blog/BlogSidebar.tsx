@@ -11,11 +11,6 @@ import Image from 'next/image';
 import { Star } from 'lucide-react';
 import { Checkbox } from '../ui/checkbox';
 
-const blogCategories = Array.from(new Set(blogPosts.map(p => p.category))).map(cat => ({
-  name: cat,
-  count: blogPosts.filter(p => p.category === cat).length
-}));
-
 const productCategories = [
     { id: 'all-products', name: 'All Products'},
     { id: 'bakery', name: 'Bakery'},
@@ -33,6 +28,11 @@ const archives = [
 ]
 
 export function BlogSidebar() {
+  const blogCategories = Array.from(new Set(blogPosts.map(p => p.category))).map(cat => ({
+    name: cat,
+    count: blogPosts.filter(p => p.category === cat).length
+  }));
+
   return (
     <aside className="space-y-8">
       <Card>
