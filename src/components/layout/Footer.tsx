@@ -49,7 +49,7 @@ export function Footer() {
                         <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
                         <li><Link href="/contact" className="hover:text-primary">Contact Us</Link></li>
                         <li><Link href="/blog" className="hover:text-primary">Blog</Link></li>
-                        <li><Link href="/farms" className="hover:text-primary">Our Farmers</Link></li>
+                        <li><Link href="/farmers" className="hover:text-primary">Our Farmers</Link></li>
                     </ul>
                 </div>
                 <div>
@@ -96,3 +96,4 @@ export function Footer() {
     </footer>
   );
 }
+
