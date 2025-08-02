@@ -45,4 +45,3 @@ export function FarmCard({ farm }: FarmCardProps) {
     </Card>
   );
 }
-
