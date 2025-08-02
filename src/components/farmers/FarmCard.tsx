@@ -39,7 +39,7 @@ export function FarmCard({ farm }: FarmCardProps) {
         </div>
          <p className="text-xs text-primary bg-primary/10 px-2 py-1 rounded-full mt-3">{farm.management}</p>
         <Button asChild className="mt-4" variant="outline">
-            <Link href={`/products?farm=${farm.id}`}>View Products</Link>
+            <Link href={`/farmers/${farm.id}`}>View Storefront</Link>
         </Button>
       </CardContent>
     </Card>
