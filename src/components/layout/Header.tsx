@@ -149,7 +149,7 @@ function CartDrawer() {
                 <div key={item.id} className="flex gap-4">
                   <Image src={item.images[0]} alt={item.name} width={80} height={80} className="rounded-md object-cover" data-ai-hint={item.dataAiHint}/>
                   <div className="flex-grow">
-                    <h4 className="font-semibold">{item.name}</h4>
+                    <Link href={`/products/${item.id}`} className="font-semibold hover:text-primary">{item.name}</Link>
                     <p className="text-sm text-muted-foreground">₵{item.price.toFixed(2)} x {item.quantity}</p>
                     <div className="flex items-center border rounded-md w-fit mt-2">
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity - 1)}><Minus className="h-4 w-4"/></Button>
@@ -318,4 +318,3 @@ export function Header() {
     </header>
   );
 }
-

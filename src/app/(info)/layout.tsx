@@ -1,5 +1,6 @@
 
 
+
 export default function InfoPagesLayout({
   children,
 }: {
@@ -11,3 +12,4 @@ export default function InfoPagesLayout({
     </div>
   );
 }
+

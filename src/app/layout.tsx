@@ -18,9 +18,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const childProps = (children as React.ReactElement)?.props;
-  const isAuthPage = childProps?.childProp?.segment === '(auth)';
-  const isInfoPage = childProps?.childProp?.segment === '(info)';
+  const segment = childProps?.childProp?.segment;
+
+  const isAuthPage = segment === '(auth)';
+  const isInfoPage = segment === '(info)';
+  const isFarmerStorefront = segment === 'farmers' && childProps?.childProp?.parallelRoutes?.children?.props?.childProp?.segment.startsWith('[id]');
     
+  const showNewsletter = !isAuthPage && !isInfoPage && !isFarmerStorefront;
+  
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -36,7 +41,7 @@ export default function RootLayout({
                <div className="flex flex-col min-h-screen">
                   <Header />
                   <main className="flex-grow">{children}</main>
-                  {!isInfoPage && <NewsletterSection />}
+                  {showNewsletter && <NewsletterSection />}
                   <Footer />
               </div>
             )}
