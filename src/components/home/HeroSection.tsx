@@ -155,11 +155,11 @@ export function HeroSection() {
                   alt={slide.alt}
                   layout="fill"
                   objectFit="cover"
-                  className="opacity-50"
+                  className="brightness-75"
                   priority={index === 0}
                   data-ai-hint={slide.hint}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
                 <div className="container mx-auto px-4 relative z-10">
                   <div className="max-w-2xl">
                     <div className="inline-block bg-accent text-white font-semibold py-1 px-3 rounded-md text-sm mb-4 animate-fade-in-up">
@@ -172,7 +172,7 @@ export function HeroSection() {
                       {slide.title}
                     </h1>
                     <p
-                      className="mt-6 text-lg text-gray-300 max-w-xl animate-fade-in-up"
+                      className="mt-6 text-lg text-gray-200 max-w-xl animate-fade-in-up"
                       style={{ animationDelay: '0.4s' }}
                     >
                       {slide.description}
