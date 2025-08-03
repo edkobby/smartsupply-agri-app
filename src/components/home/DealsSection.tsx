@@ -83,7 +83,7 @@ export function DealsSection() {
                                     <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center text-white p-4">
                                         <h3 className="text-3xl font-bold">{slide.title}</h3>
                                         <p className="my-4">{slide.description}</p>
-                                        <Button asChild variant="accent" className="rounded-md">
+                                        <Button asChild variant="accent">
                                             <Link href={slide.link}>Shop Now</Link>
                                         </Button>
                                     </div>

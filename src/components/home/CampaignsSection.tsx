@@ -51,7 +51,7 @@ export function CampaignsSection() {
               <div className="relative z-10">
                 <p className="font-semibold text-lg text-primary">{campaign.subtitle}</p>
                 <h3 className="text-2xl font-bold text-primary mt-1 mb-3">{campaign.title}</h3>
-                <Button asChild className={`${campaign.buttonColor} text-white rounded-md transition-transform hover:scale-105`}>
+                <Button asChild className={`${campaign.buttonColor} text-white transition-transform hover:scale-105`}>
                   <Link href={campaign.link}>Shop Now</Link>
                 </Button>
               </div>

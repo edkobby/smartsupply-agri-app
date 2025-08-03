@@ -22,7 +22,7 @@ export function NewsletterSection() {
                 placeholder="Enter your email address"
                 className="bg-white text-primary placeholder:text-muted-foreground h-12 rounded-md text-base px-4 flex-grow focus:shadow-lg focus:outline-accent"
                 />
-                <Button type="submit" size="lg" variant="accent" className="rounded-md h-12 text-base font-semibold px-6 transition-transform hover:scale-105">
+                <Button type="submit" size="lg" variant="accent" className="h-12 text-base font-semibold px-6 transition-transform hover:scale-105">
                 Subscribe
                 </Button>
             </form>

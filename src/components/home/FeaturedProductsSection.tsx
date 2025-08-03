@@ -37,7 +37,7 @@ export function FeaturedProductsSection() {
                 Check out our freshest, highest-quality produce.
             </p>
            </div>
-           <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white rounded-md">
+           <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white">
                 <Link href="/products">View All <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
         </div>

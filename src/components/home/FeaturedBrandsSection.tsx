@@ -12,7 +12,7 @@ export function FeaturedBrandsSection() {
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold text-primary">Shop By Farm</h2>
             </div>
-            <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white rounded-md">
+            <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white">
                 <Link href="/farms">View All <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
         </div>

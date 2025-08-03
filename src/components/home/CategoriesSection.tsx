@@ -16,7 +16,7 @@ export function CategoriesSection() {
                   Browse our wide range of farm-fresh products.
               </p>
             </div>
-            <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white rounded-md">
+            <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-white">
                 <Link href="/categories">View All <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
         </div>
