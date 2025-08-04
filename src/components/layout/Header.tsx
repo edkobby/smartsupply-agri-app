@@ -50,11 +50,11 @@ const serviceLinks = [
 ];
 
 const pagesLinks = [
-    { href: '/about', label: 'About Us', icon: Info },
-    { href: '/blog', label: 'Blog', icon: Rss },
-    { href: '/contact', label: 'Contact', icon: Phone },
-    { href: '/faq', label: 'FAQ', icon: HelpCircle },
-    { href: '/coming-soon', label: 'Coming Soon', icon: AlertTriangle },
+    { href: '/about', label: 'About Us', icon: Info, description: "Learn more about our mission and team." },
+    { href: '/blog', label: 'Blog', icon: Rss, description: "Latest news, tips, and stories from our farms." },
+    { href: '/contact', label: 'Contact', icon: Phone, description: "Get in touch with us for any inquiries." },
+    { href: '/faq', label: 'FAQ', icon: HelpCircle, description: "Find answers to common questions." },
+    { href: '/coming-soon', label: 'Coming Soon', icon: AlertTriangle, description: "See what's next for SmartSupply." },
 ]
 
 const ListItem = React.forwardRef<
@@ -67,7 +67,7 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent/10 focus:bg-accent/10 text-primary",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent/10 focus:bg-accent/10 text-primary hover:text-primary focus:text-primary",
             className
           )}
           {...props}
@@ -96,7 +96,7 @@ function NavMenu() {
                         MARKETPLACE
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="grid grid-cols-2 gap-x-6 gap-y-2 p-4 w-[600px]">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-2 p-4 w-[500px]">
                             <div>
                                 <h3 className="font-bold text-sm text-primary/80 px-3 mb-2 tracking-wider">FRESH PRODUCE</h3>
                                 <ul className="flex flex-col gap-1">
@@ -123,23 +123,29 @@ function NavMenu() {
 
 function PagesNavMenu() {
     return (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
-                PAGES <ChevronDown className="h-4 w-4 ml-1" />
-            </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className='bg-white w-56'>
-            {pagesLinks.map((link, index) => (
-                <DropdownMenuItem key={index} asChild>
-                    <Link href={link.href} className='flex items-center gap-2 hover:bg-accent/10 text-primary font-medium text-base py-2'>
-                        <link.icon className="h-4 w-4 text-accent"/>
-                        {link.label}
-                    </Link>
-                </DropdownMenuItem>
-            ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger className="text-base font-semibold text-primary hover:text-secondary px-3 bg-transparent hover:bg-accent/10 focus:bg-accent/10 data-[state=open]:bg-accent/10">
+                PAGES
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[250px] gap-1 p-4">
+                  {pagesLinks.map((link) => (
+                    <ListItem
+                      key={link.href}
+                      href={link.href}
+                      title={link.label}
+                      icon={link.icon}
+                      description={link.description}
+                      className='text-sm w-full'
+                    />
+                  ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
     )
 }
 
@@ -381,5 +387,3 @@ export function Header() {
     </header>
   );
 }
-
-    
