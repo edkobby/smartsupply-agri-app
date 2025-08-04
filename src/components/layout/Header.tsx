@@ -20,7 +20,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf } from 'lucide-react';
+import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
@@ -32,36 +32,35 @@ import { ScrollArea } from '../ui/scroll-area';
 import { cn } from '@/lib/utils';
 
 const produceLinks = [
-    { href: '/products', label: 'Browse All Produce', icon: Carrot },
-    { href: '/products?category=fruits', label: 'Fruits', icon: Apple },
-    { href: '/products?category=vegetables', label: 'Vegetables', icon: Carrot },
-    { href: '/products?category=dairy-eggs', label: 'Dairy & Eggs', icon: Milk },
-    { href: '/products?category=meat-seafood', label: 'Meat & Seafood', icon: Fish },
-    { href: '/products?category=bakery', label: 'Bakery', icon: Wheat },
-    { href: '/products?category=pantry', label: 'Pantry', icon: ToyBrick },
-    { href: '/products?category=organic', label: 'Organic Shop', icon: Leaf },
+    { href: '/products', label: 'Browse All Produce', icon: Carrot, description: "See everything we have to offer." },
+    { href: '/products?category=fruits', label: 'Fruits', icon: Apple, description: "The sweetest seasonal and exotic fruits." },
+    { href: '/products?category=vegetables', label: 'Vegetables', icon: Carrot, description: "From leafy greens to root vegetables." },
+    { href: '/products?category=dairy-eggs', label: 'Dairy & Eggs', icon: Milk, description: "Farm-fresh milk, cheese, and eggs." },
+    { href: '/products?category=meat-seafood', label: 'Meat & Seafood', icon: Fish, description: "Sustainably sourced and always fresh." },
+    { href: '/products?category=bakery', label: 'Bakery', icon: Wheat, description: "Freshly baked breads and pastries." },
+    { href: '/products?category=pantry', label: 'Pantry', icon: ToyBrick, description: "Grains, sauces, and other essentials." },
+    { href: '/products?category=organic', label: 'Organic Shop', icon: Leaf, description: "Certified organic produce and products." },
 ];
 
 const serviceLinks = [
-    { href: '/services', label: 'Services Overview', icon: Building2 },
-    { href: '/equipment-rental', label: 'Equipment Rental', icon: Wrench },
-    { href: '/delivery-services', label: 'Delivery Services', icon: Truck },
-    { href: '/farmer-storefronts', label: 'Farmer Storefronts', icon: Building2 },
+    { href: '/services', label: 'Services Overview', icon: Building2, description: "Learn about all our agri-services." },
+    { href: '/equipment-rental', label: 'Equipment Rental', icon: Wrench, description: "Tools and machinery for your farm." },
+    { href: '/delivery-services', label: 'Delivery Services', icon: Truck, description: "Logistics to get products to market." },
+    { href: '/farmer-storefronts', label: 'Farmer Storefronts', icon: Building2, description: "Set up your own digital storefront." },
 ];
 
-
 const pagesLinks = [
-    { href: '/about', label: 'About Us' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/contact', label: 'Contact' },
-    { href: '/faq', label: 'FAQ' },
-    { href: '/coming-soon', label: 'Coming Soon' },
+    { href: '/about', label: 'About Us', icon: Info },
+    { href: '/blog', label: 'Blog', icon: Rss },
+    { href: '/contact', label: 'Contact', icon: Phone },
+    { href: '/faq', label: 'FAQ', icon: HelpCircle },
+    { href: '/coming-soon', label: 'Coming Soon', icon: AlertTriangle },
 ]
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a"> & { icon: React.ElementType }
->(({ className, title, children, icon: Icon, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<"a"> & { icon: React.ElementType, description: string }
+>(({ className, title, icon: Icon, description, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
@@ -77,8 +76,8 @@ const ListItem = React.forwardRef<
             <Icon className="h-5 w-5 text-accent" />
             <div className="text-base font-semibold leading-none">{title}</div>
           </div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground ml-7">
+            {description}
           </p>
         </a>
       </NavigationMenuLink>
@@ -97,20 +96,20 @@ function NavMenu() {
                         MARKETPLACE
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="grid grid-cols-2 gap-x-6 gap-y-4 p-4 w-[600px]">
+                        <div className="grid grid-cols-2 gap-x-6 gap-y-2 p-4 w-[600px]">
                             <div>
-                                <h3 className="font-bold text-primary px-3 mb-2">Fresh Produce</h3>
+                                <h3 className="font-bold text-sm text-primary/80 px-3 mb-2 tracking-wider">FRESH PRODUCE</h3>
                                 <ul className="flex flex-col gap-1">
                                     {produceLinks.map((link) => (
-                                        <ListItem key={link.href} href={link.href} title={link.label} icon={link.icon} className='text-sm' />
+                                        <ListItem key={link.href} href={link.href} title={link.label} icon={link.icon} description={link.description} className='text-sm' />
                                     ))}
                                 </ul>
                             </div>
                             <div>
-                                <h3 className="font-bold text-primary px-3 mb-2">Agri Services</h3>
+                                <h3 className="font-bold text-sm text-primary/80 px-3 mb-2 tracking-wider">AGRI SERVICES</h3>
                                 <ul className="flex flex-col gap-1">
                                     {serviceLinks.map((link) => (
-                                        <ListItem key={link.href} href={link.href} title={link.label} icon={link.icon} className='text-sm' />
+                                        <ListItem key={link.href} href={link.href} title={link.label} icon={link.icon} description={link.description} className='text-sm' />
                                     ))}
                                 </ul>
                             </div>
@@ -122,25 +121,24 @@ function NavMenu() {
     )
 }
 
-function PagesNavMenu({ links, title }: { links: {href: string, label: string}[], title: string}) {
-    const [isOpen, setIsOpen] = useState(false);
-
+function PagesNavMenu() {
     return (
-      <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-        <div onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
-          <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
-                  {title} <ChevronDown className="h-4 w-4 ml-1" />
-              </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent onMouseLeave={() => setIsOpen(false)} className='bg-white'>
-              {links.map((link) => (
-                  <DropdownMenuItem key={link.href} asChild>
-                      <Link href={link.href} className='hover:bg-accent/10 text-primary font-medium'>{link.label}</Link>
-                  </DropdownMenuItem>
-              ))}
-          </DropdownMenuContent>
-        </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="text-base font-semibold text-primary hover:text-secondary px-3">
+                PAGES <ChevronDown className="h-4 w-4 ml-1" />
+            </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className='bg-white w-56'>
+            {pagesLinks.map((link, index) => (
+                <DropdownMenuItem key={index} asChild>
+                    <Link href={link.href} className='flex items-center gap-2 hover:bg-accent/10 text-primary font-medium text-base py-2'>
+                        <link.icon className="h-4 w-4 text-accent"/>
+                        {link.label}
+                    </Link>
+                </DropdownMenuItem>
+            ))}
+        </DropdownMenuContent>
       </DropdownMenu>
     )
 }
@@ -269,7 +267,7 @@ export function Header() {
             <Link href="/" className="text-base font-semibold text-primary hover:text-secondary px-3">HOME</Link>
         </Button>
         <NavMenu />
-        <PagesNavMenu links={pagesLinks} title="PAGES" />
+        <PagesNavMenu />
         <Button variant="ghost" asChild>
             <Link href="/farmers" className="text-base font-semibold text-primary hover:text-secondary px-3">FARMERS</Link>
         </Button>
@@ -384,3 +382,4 @@ export function Header() {
   );
 }
 
+    
