@@ -9,14 +9,14 @@ const services = [
         title: "Equipment Rental",
         description: "Access farming machines like tractors, tillers, and sprayers.",
         image: "https://images.unsplash.com/photo-1594745561081-35618ac6a64e?q=80&w=800&auto=format&fit=crop",
-        link: "#",
+        link: "/equipment-rental",
         dataAiHint: "farm machinery"
     },
     {
         title: "Delivery Services",
         description: "Fast and safe transport for your produce directly to customers.",
         image: "https://images.unsplash.com/photo-1606758057222-51a144314569?q=80&w=800&auto=format&fit=crop",
-        link: "#",
+        link: "/delivery-services",
         dataAiHint: "delivery van"
     },
     {
@@ -37,7 +37,7 @@ const services = [
         title: "Packaging & Branding",
         description: "Custom labeling and design to make your products market-ready.",
         image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=800&auto=format&fit=crop",
-        link: "#",
+        link: "/packaging",
         dataAiHint: "packaged produce"
     },
     {
