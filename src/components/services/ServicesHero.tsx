@@ -37,7 +37,7 @@ export const ServicesHero = () => {
                         onClick={scrollToServices}
                         className="transition-transform hover:scale-105"
                     >
-                        Explore Our Services <ArrowDown className="ml-2 h-5 w-5" />
+                        Partner With Us <ArrowDown className="ml-2 h-5 w-5" />
                     </Button>
                 </div>
             </div>

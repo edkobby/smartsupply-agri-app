@@ -1,38 +1,51 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Tractor, Truck, Warehouse, Package, Waypoints, Wrench } from "lucide-react";
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 const services = [
     {
-        icon: Wrench,
         title: "Equipment Rental",
-        description: "Access a wide range of farming machines like tractors, tillers, and sprayers without the upfront cost."
+        description: "Access farming machines like tractors, tillers, and sprayers.",
+        image: "https://images.unsplash.com/photo-1594745561081-35618ac6a64e?q=80&w=800&auto=format&fit=crop",
+        link: "#",
+        dataAiHint: "farm machinery"
     },
     {
-        icon: Truck,
         title: "Delivery Services",
-        description: "Fast, reliable, and safe transport for your produce directly to customers and local markets."
+        description: "Fast and safe transport for your produce directly to customers.",
+        image: "https://images.unsplash.com/photo-1606758057222-51a144314569?q=80&w=800&auto=format&fit=crop",
+        link: "#",
+        dataAiHint: "delivery van"
     },
     {
-        icon: Warehouse,
         title: "Storage & Warehousing",
-        description: "Secure, climate-controlled local storage centers to keep your produce fresh and reduce spoilage."
+        description: "Secure local storage centers to keep your produce fresh.",
+        image: "https://images.unsplash.com/photo-1587293852726-70cdb122c294?q=80&w=800&auto=format&fit=crop",
+        link: "#",
+        dataAiHint: "warehouse interior"
     },
     {
-        icon: Waypoints,
         title: "Farm-to-Market Transport",
-        description: "Efficient bulk and inter-farm logistics to move your harvest to processing facilities or markets."
+        description: "Efficient bulk and inter-farm logistics for your harvest.",
+        image: "https://images.unsplash.com/photo-1616431832405-3ea236a36650?q=80&w=800&auto=format&fit=crop",
+        link: "#",
+        dataAiHint: "truck rural road"
     },
     {
-        icon: Package,
         title: "Packaging & Branding",
-        description: "Professional help with labeling, custom packaging design, and making your products market-ready."
+        description: "Custom labeling and design to make your products market-ready.",
+        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=800&auto=format&fit=crop",
+        link: "#",
+        dataAiHint: "packaged produce"
     },
     {
-        icon: Tractor,
         title: "Logistics Management",
-        description: "A fully managed, end-to-end supply chain service, so you can focus on farming."
+        description: "A fully managed supply chain service, so you can focus on farming.",
+        image: "https://images.unsplash.com/photo-1578574577315-3f160d005795?q=80&w=800&auto=format&fit=crop",
+        link: "#",
+        dataAiHint: "team loading goods"
     }
 ];
 
@@ -47,20 +60,27 @@ export const ServicesGrid = () => (
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {services.map((service, index) => (
-                    <Card key={index} className="text-center group hover:bg-primary/5 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex flex-col">
-                        <CardHeader>
-                            <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit group-hover:bg-accent transition-colors duration-300">
-                                <service.icon className="h-10 w-10 text-primary group-hover:text-white" />
+                    <Link href={service.link} key={index} className="group relative block overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                        <div className="relative h-96 w-full">
+                            <Image
+                                src={service.image}
+                                alt={service.title}
+                                fill
+                                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                data-ai-hint={service.dataAiHint}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                        </div>
+                        <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <h3 className="text-2xl font-bold">{service.title}</h3>
+                            <p className="mt-2 opacity-90">{service.description}</p>
+                            <div className="mt-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                <Button variant="secondary" className="bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/30">
+                                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                                </Button>
                             </div>
-                        </CardHeader>
-                        <CardContent className="flex flex-col flex-grow">
-                            <CardTitle className="text-xl font-semibold text-primary mb-2">{service.title}</CardTitle>
-                            <p className="text-muted-foreground flex-grow">{service.description}</p>
-                            <Button variant="link" className="mt-4 text-primary font-semibold">
-                                Learn More
-                            </Button>
-                        </CardContent>
-                    </Card>
+                        </div>
+                    </Link>
                 ))}
             </div>
         </div>
