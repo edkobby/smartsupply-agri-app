@@ -30,7 +30,7 @@ const services = [
         title: "Farm-to-Market Transport",
         description: "Efficient bulk and inter-farm logistics for your harvest.",
         image: "https://images.unsplash.com/photo-1616431832405-3ea236a36650?q=80&w=800&auto=format&fit=crop",
-        link: "#",
+        link: "/farm-transport",
         dataAiHint: "truck rural road"
     },
     {
