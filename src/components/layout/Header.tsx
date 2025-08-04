@@ -12,7 +12,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { Menu, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle } from 'lucide-react';
+import { Menu, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle, Tractor } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
@@ -43,9 +43,10 @@ const produceLinks = [
 
 const serviceLinks = [
     { href: '/services', label: 'Services Overview', icon: Building2, description: "Learn about all our agri-services." },
-    { href: '/equipment-rental', label: 'Equipment Rental', icon: Wrench, description: "Tools and machinery for your farm." },
+    { href: '/equipment-rental', label: 'Equipment Rental', icon: Tractor, description: "Tools and machinery for your farm." },
     { href: '/delivery-services', label: 'Delivery Services', icon: Truck, description: "Logistics to get products to market." },
-    { href: '/farmer-storefronts', label: 'Farmer Storefronts', icon: Building2, description: "Set up your own digital storefront." },
+    { href: '/farm-transport', label: 'Farm Transport', icon: Truck, description: "Bulk transport from farm to market." },
+    { href: '/packaging', label: 'Packaging Services', icon: Wrench, description: "Branding and packaging solutions." },
 ];
 
 const pagesLinks = [
@@ -386,5 +387,3 @@ export function Header() {
     </header>
   );
 }
-
-    
