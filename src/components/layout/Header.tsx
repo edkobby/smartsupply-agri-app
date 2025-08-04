@@ -11,7 +11,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus } from 'lucide-react';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu';
+import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
@@ -20,24 +29,26 @@ import { useCountdown } from '@/hooks/use-countdown';
 import { Progress } from '@/components/ui/progress';
 import Image from 'next/image';
 import { ScrollArea } from '../ui/scroll-area';
+import { cn } from '@/lib/utils';
 
-const marketplaceLinks = [
-    { href: '/products', label: 'Browse All Produce' },
-    { href: '/products?category=fruits', label: 'Fruits' },
-    { href: '/products?category=vegetables', label: 'Vegetables' },
-    { href: '/products?category=dairy-eggs', label: 'Dairy & Eggs' },
-    { href: '/products?category=meat-seafood', label: 'Meat & Seafood' },
-    { href: '/products?category=bakery', label: 'Bakery' },
-    { href: '/products?category=pantry', label: 'Pantry' },
-    { href: '/products?category=organic', label: 'Organic Shop' },
+const produceLinks = [
+    { href: '/products', label: 'Browse All Produce', icon: Carrot },
+    { href: '/products?category=fruits', label: 'Fruits', icon: Apple },
+    { href: '/products?category=vegetables', label: 'Vegetables', icon: Carrot },
+    { href: '/products?category=dairy-eggs', label: 'Dairy & Eggs', icon: Milk },
+    { href: '/products?category=meat-seafood', label: 'Meat & Seafood', icon: Fish },
+    { href: '/products?category=bakery', label: 'Bakery', icon: Wheat },
+    { href: '/products?category=pantry', label: 'Pantry', icon: ToyBrick },
+    { href: '/products?category=organic', label: 'Organic Shop', icon: Leaf },
 ];
 
 const serviceLinks = [
-    { href: '/services', label: 'Services' },
-    { href: '/equipment-rental', label: 'Equipment Rental' },
-    { href: '/delivery-services', label: 'Delivery Services' },
-    { href: '/farmer-storefronts', label: 'Farmer Storefronts' },
+    { href: '/services', label: 'Services Overview', icon: Building2 },
+    { href: '/equipment-rental', label: 'Equipment Rental', icon: Wrench },
+    { href: '/delivery-services', label: 'Delivery Services', icon: Truck },
+    { href: '/farmer-storefronts', label: 'Farmer Storefronts', icon: Building2 },
 ];
+
 
 const pagesLinks = [
     { href: '/about', label: 'About Us' },
@@ -47,7 +58,71 @@ const pagesLinks = [
     { href: '/coming-soon', label: 'Coming Soon' },
 ]
 
-function NavMenu({ links, title, hasServices }: { links: {href: string, label: string}[], title: string, hasServices?: boolean }) {
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a"> & { icon: React.ElementType }
+>(({ className, title, children, icon: Icon, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent/10 focus:bg-accent/10 text-primary",
+            className
+          )}
+          {...props}
+        >
+          <div className="flex items-center gap-2">
+            <Icon className="h-5 w-5 text-accent" />
+            <div className="text-base font-semibold leading-none">{title}</div>
+          </div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  )
+})
+ListItem.displayName = "ListItem"
+
+
+function NavMenu() {
+    return (
+        <NavigationMenu>
+            <NavigationMenuList>
+                <NavigationMenuItem>
+                    <NavigationMenuTrigger className="text-base font-semibold text-primary hover:text-secondary px-3 bg-transparent hover:bg-accent/10 focus:bg-accent/10 data-[state=open]:bg-accent/10">
+                        MARKETPLACE
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                        <div className="grid grid-cols-2 gap-x-6 gap-y-4 p-4 w-[600px]">
+                            <div>
+                                <h3 className="font-bold text-primary px-3 mb-2">Fresh Produce</h3>
+                                <ul className="flex flex-col gap-1">
+                                    {produceLinks.map((link) => (
+                                        <ListItem key={link.href} href={link.href} title={link.label} icon={link.icon} className='text-sm' />
+                                    ))}
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-primary px-3 mb-2">Agri Services</h3>
+                                <ul className="flex flex-col gap-1">
+                                    {serviceLinks.map((link) => (
+                                        <ListItem key={link.href} href={link.href} title={link.label} icon={link.icon} className='text-sm' />
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </NavigationMenuContent>
+                </NavigationMenuItem>
+            </NavigationMenuList>
+        </NavigationMenu>
+    )
+}
+
+function PagesNavMenu({ links, title }: { links: {href: string, label: string}[], title: string}) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -58,22 +133,12 @@ function NavMenu({ links, title, hasServices }: { links: {href: string, label: s
                   {title} <ChevronDown className="h-4 w-4 ml-1" />
               </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent onMouseLeave={() => setIsOpen(false)}>
+          <DropdownMenuContent onMouseLeave={() => setIsOpen(false)} className='bg-white'>
               {links.map((link) => (
                   <DropdownMenuItem key={link.href} asChild>
-                      <Link href={link.href}>{link.label}</Link>
+                      <Link href={link.href} className='hover:bg-accent/10 text-primary font-medium'>{link.label}</Link>
                   </DropdownMenuItem>
               ))}
-              {hasServices && (
-                  <>
-                    <DropdownMenuSeparator />
-                    {serviceLinks.map((link) => (
-                        <DropdownMenuItem key={link.href} asChild>
-                            <Link href={link.href}>{link.label}</Link>
-                        </DropdownMenuItem>
-                    ))}
-                  </>
-              )}
           </DropdownMenuContent>
         </div>
       </DropdownMenu>
@@ -203,8 +268,8 @@ export function Header() {
         <Button variant="ghost" asChild>
             <Link href="/" className="text-base font-semibold text-primary hover:text-secondary px-3">HOME</Link>
         </Button>
-        <NavMenu links={marketplaceLinks} title="MARKETPLACE" hasServices />
-        <NavMenu links={pagesLinks} title="PAGES" />
+        <NavMenu />
+        <PagesNavMenu links={pagesLinks} title="PAGES" />
         <Button variant="ghost" asChild>
             <Link href="/farmers" className="text-base font-semibold text-primary hover:text-secondary px-3">FARMERS</Link>
         </Button>
@@ -220,7 +285,7 @@ export function Header() {
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="text-sm">ENGLISH <ChevronDown className="h-4 w-4 ml-1" /></Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent>
+            <DropdownMenuContent className="bg-white">
                 <DropdownMenuItem>ENGLISH</DropdownMenuItem>
                 <DropdownMenuItem>ESPAÑOL</DropdownMenuItem>
             </DropdownMenuContent>
@@ -229,7 +294,7 @@ export function Header() {
             <DropdownMenuTrigger asChild>
                  <Button variant="ghost" size="sm" className="text-sm">GHS ₵ <ChevronDown className="h-4 w-4 ml-1" /></Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent>
+            <DropdownMenuContent className="bg-white">
                 <DropdownMenuItem>GHS ₵</DropdownMenuItem>
                 <DropdownMenuItem>USD $</DropdownMenuItem>
                 <DropdownMenuItem>EUR €</DropdownMenuItem>
@@ -318,3 +383,4 @@ export function Header() {
     </header>
   );
 }
+
