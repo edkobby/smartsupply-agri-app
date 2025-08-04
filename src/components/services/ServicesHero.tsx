@@ -1,0 +1,46 @@
+
+"use client"
+
+import { Button } from "@/components/ui/button";
+import { ArrowDown } from "lucide-react";
+
+export const ServicesHero = () => {
+    const scrollToServices = () => {
+        const servicesGrid = document.getElementById('services-grid');
+        if (servicesGrid) {
+            servicesGrid.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    return (
+        <section className="relative h-screen flex items-center justify-center text-white overflow-hidden">
+            <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
+            >
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-drone-shot-of-a-huge-vineyard-23588-large.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+            <div className="absolute inset-0 bg-black/60 z-10"></div>
+            <div className="relative z-20 text-center px-4 animate-fade-in-up">
+                <h1 className="text-4xl md:text-6xl font-bold mt-4 tracking-tight">Smart Services for Smart Farmers</h1>
+                <p className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-gray-200">
+                    Powerful tools. Seamless logistics. All in one place.
+                </p>
+                <div className="mt-10">
+                    <Button 
+                        size="lg" 
+                        variant="accent" 
+                        onClick={scrollToServices}
+                        className="transition-transform hover:scale-105"
+                    >
+                        Explore Our Services <ArrowDown className="ml-2 h-5 w-5" />
+                    </Button>
+                </div>
+            </div>
+        </section>
+    );
+};
