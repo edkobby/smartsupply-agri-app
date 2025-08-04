@@ -44,7 +44,7 @@ const services = [
         title: "Logistics Management",
         description: "A fully managed supply chain service, so you can focus on farming.",
         image: "https://images.unsplash.com/photo-1578574577315-3f160d005795?q=80&w=800&auto=format&fit=crop",
-        link: "#",
+        link: "/logistics",
         dataAiHint: "team loading goods"
     }
 ];
