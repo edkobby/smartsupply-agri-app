@@ -5,20 +5,12 @@ import Link from 'next/link';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
@@ -30,6 +22,13 @@ import { Progress } from '@/components/ui/progress';
 import Image from 'next/image';
 import { ScrollArea } from '../ui/scroll-area';
 import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
 
 const produceLinks = [
     { href: '/products', label: 'Browse All Produce', icon: Carrot, description: "See everything we have to offer." },
@@ -67,7 +66,7 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent/10 focus:bg-accent/10 text-primary hover:text-primary focus:text-primary",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-primary/10 focus:bg-primary/10 text-primary hover:text-primary focus:text-primary",
             className
           )}
           {...props}
@@ -92,11 +91,11 @@ function NavMenu() {
         <NavigationMenu>
             <NavigationMenuList>
                 <NavigationMenuItem>
-                    <NavigationMenuTrigger className="text-base font-semibold text-primary hover:text-secondary px-3 bg-transparent hover:bg-accent/10 focus:bg-accent/10 data-[state=open]:bg-accent/10">
+                    <NavigationMenuTrigger className="text-base font-semibold text-primary hover:text-secondary px-3 bg-transparent hover:bg-primary/10 focus:bg-primary/10 data-[state=open]:bg-primary/10">
                         MARKETPLACE
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-2 p-4 w-[500px]">
+                        <div className="grid grid-cols-2 gap-x-2 gap-y-2 p-4 w-[480px]">
                             <div>
                                 <h3 className="font-bold text-sm text-primary/80 px-3 mb-2 tracking-wider">FRESH PRODUCE</h3>
                                 <ul className="flex flex-col gap-1">
@@ -126,7 +125,7 @@ function PagesNavMenu() {
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger className="text-base font-semibold text-primary hover:text-secondary px-3 bg-transparent hover:bg-accent/10 focus:bg-accent/10 data-[state=open]:bg-accent/10">
+            <NavigationMenuTrigger className="text-base font-semibold text-primary hover:text-secondary px-3 bg-transparent hover:bg-primary/10 focus:bg-primary/10 data-[state=open]:bg-primary/10">
                 PAGES
             </NavigationMenuTrigger>
             <NavigationMenuContent>
@@ -387,3 +386,5 @@ export function Header() {
     </header>
   );
 }
+
+    
