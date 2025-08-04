@@ -13,7 +13,7 @@ export const ServicesHero = () => {
     }
 
     return (
-        <section className="relative h-screen flex items-center justify-center text-white overflow-hidden">
+        <section className="relative h-[80vh] flex items-center justify-center text-white overflow-hidden">
             <video
                 autoPlay
                 loop
@@ -37,9 +37,15 @@ export const ServicesHero = () => {
                         onClick={scrollToServices}
                         className="transition-transform hover:scale-105"
                     >
-                        Partner With Us <ArrowDown className="ml-2 h-5 w-5" />
+                        Partner With Us
                     </Button>
                 </div>
+            </div>
+             <div 
+                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 cursor-pointer animate-bounce"
+                onClick={scrollToServices}
+            >
+                <ArrowDown className="h-8 w-8 text-white/80" />
             </div>
         </section>
     );

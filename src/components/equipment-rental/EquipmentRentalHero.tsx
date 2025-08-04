@@ -2,6 +2,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button";
+import { ArrowDown } from "lucide-react";
 
 export const EquipmentRentalHero = () => {
     const scrollToCategories = () => {
@@ -12,7 +13,7 @@ export const EquipmentRentalHero = () => {
     }
 
     return (
-        <section className="relative h-screen flex items-center justify-center text-white overflow-hidden">
+        <section className="relative h-[80vh] flex items-center justify-center text-white overflow-hidden">
             <video
                 autoPlay
                 loop
@@ -39,6 +40,12 @@ export const EquipmentRentalHero = () => {
                         Request Equipment
                     </Button>
                 </div>
+            </div>
+             <div 
+                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 cursor-pointer animate-bounce"
+                onClick={scrollToCategories}
+            >
+                <ArrowDown className="h-8 w-8 text-white/80" />
             </div>
         </section>
     );
