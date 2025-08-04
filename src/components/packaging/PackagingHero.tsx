@@ -1,0 +1,46 @@
+
+"use client"
+
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+
+export const PackagingHero = () => {
+    const scrollToForm = () => {
+        const formSection = document.getElementById('packaging-inquiry-form');
+        if (formSection) {
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    return (
+        <section className="relative h-[70vh] flex items-center justify-center text-white overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                 <Image
+                    src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=2940&auto=format&fit=crop"
+                    alt="Packaged farm produce"
+                    fill
+                    className="object-cover"
+                    priority
+                    data-ai-hint="packaged produce"
+                />
+            </div>
+            <div className="absolute inset-0 bg-black/60 z-10"></div>
+            <div className="relative z-20 text-center px-4 animate-fade-in-up">
+                <h1 className="text-4xl md:text-6xl font-bold mt-4 tracking-tight">Make It Market-Ready.</h1>
+                <p className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-gray-200">
+                    We help you package and brand your products to stand out.
+                </p>
+                <div className="mt-10">
+                    <Button 
+                        size="lg" 
+                        variant="accent" 
+                        onClick={scrollToForm}
+                        className="transition-transform hover:scale-105"
+                    >
+                        Request Packaging Services
+                    </Button>
+                </div>
+            </div>
+        </section>
+    );
+};
