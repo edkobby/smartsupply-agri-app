@@ -12,7 +12,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { Menu, Search, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle } from 'lucide-react';
+import { Menu, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
@@ -66,7 +66,7 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-primary/10 focus:bg-primary/10 text-primary hover:text-primary focus:text-primary",
+            "block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-primary/10 focus:bg-primary/10 text-primary hover:text-primary focus:text-primary",
             className
           )}
           {...props}
@@ -95,7 +95,7 @@ function NavMenu() {
                         MARKETPLACE
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-2 p-4 w-[480px]">
+                        <div className="grid grid-cols-2 gap-x-2 gap-y-1 p-4 w-[480px]">
                             <div>
                                 <h3 className="font-bold text-sm text-primary/80 px-3 mb-2 tracking-wider">FRESH PRODUCE</h3>
                                 <ul className="flex flex-col gap-1">
