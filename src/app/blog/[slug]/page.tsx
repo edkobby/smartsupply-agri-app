@@ -7,7 +7,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { blogPosts } from '@/lib/data';
 import { BlogSidebar } from '@/components/blog/BlogSidebar';
-import { PageHeader } from '@/components/blog/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -77,6 +76,35 @@ const RelatedPosts = ({ currentPostId }: { currentPostId: string }) => {
     )
 }
 
+const PostHero = ({ post }: { post: any }) => (
+    <div className="relative h-[50vh] flex items-center justify-center text-white overflow-hidden bg-primary/5">
+        <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            className="object-cover brightness-50"
+            data-ai-hint={post.dataAiHint}
+            priority
+        />
+        <div className="relative z-10 text-center px-4 animate-fade-in-up">
+            <div className="mb-4">
+                <Badge variant="secondary">{post.category}</Badge>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold">{post.title}</h1>
+            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm mt-6">
+                <div className="flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    <span>By {post.author}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4" />
+                    <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+                </div>
+            </div>
+        </div>
+    </div>
+);
+
 export default function BlogPostPage() {
     const params = useParams();
     const slug = params.slug as string;
@@ -89,53 +117,20 @@ export default function BlogPostPage() {
 
     return (
         <div className="bg-background">
-            <PageHeader
-                title={post.title}
-                breadcrumb={[
-                    { name: 'Home', href: '/' },
-                    { name: 'Blog', href: '/blog' },
-                    { name: post.title, href: `/blog/${post.slug}` }
-                ]}
-            />
+            <PostHero post={post} />
              <div className="container mx-auto px-4 py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
                     <article className="lg:col-span-2">
-                         <Card className="overflow-hidden">
-                            <div className="relative w-full h-96">
-                                <Image
-                                    src={post.image}
-                                    alt={post.title}
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint={post.dataAiHint}
-                                    priority
-                                />
-                            </div>
+                         <Card>
                             <CardContent className="p-8">
-                                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground mb-6">
-                                    <div className="flex items-center gap-2">
-                                        <User className="h-4 w-4" />
-                                        <span>By {post.author}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Calendar className="h-4 w-4" />
-                                        <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Tag className="h-4 w-4" />
-                                        <Link href="#" className="hover:text-primary">{post.category}</Link>
-                                    </div>
-                                </div>
-                                
                                 <PostContent />
-
                                 <Separator className="my-8" />
-                                
-                                <div className="flex justify-between items-center">
+                                <div className="flex justify-between items-center flex-wrap gap-4">
+                                    <div className="flex items-center gap-2">
+                                        <span className="font-semibold text-muted-foreground">Tags:</span>
+                                        <Badge variant="outline">{post.category}</Badge>
+                                    </div>
                                     <SocialShare postTitle={post.title} />
-                                     <Button variant="outline" asChild>
-                                        <Link href="/blog"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Blog</Link>
-                                    </Button>
                                 </div>
                             </CardContent>
                          </Card>
@@ -144,12 +139,17 @@ export default function BlogPostPage() {
 
                     </article>
                     <aside className="lg:col-span-1">
-                        <BlogSidebar />
+                        <div className="sticky top-24">
+                           <BlogSidebar />
+                        </div>
                     </aside>
+                </div>
+                 <div className="text-center mt-16">
+                    <Button variant="outline" asChild>
+                        <Link href="/blog"><ArrowLeft className="mr-2 h-4 w-4" /> Back to All Posts</Link>
+                    </Button>
                 </div>
             </div>
         </div>
     )
 }
-
-    
