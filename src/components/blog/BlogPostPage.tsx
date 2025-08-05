@@ -99,6 +99,34 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
 
   return (
     <div className="bg-background">
+        <div className="relative h-[400px] md:h-[500px] flex items-center justify-center text-white overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                 <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover brightness-50"
+                    priority
+                    data-ai-hint={post.dataAiHint}
+                />
+            </div>
+            <div className="absolute inset-0 bg-black/40 z-10"></div>
+            <div className="relative z-20 text-center px-4 animate-fade-in-up max-w-4xl mx-auto">
+                 <Badge variant="secondary" className="mb-4 text-base">{post.category}</Badge>
+                <h1 className="text-4xl md:text-6xl font-bold tracking-tight">{post.title}</h1>
+                <div className="flex items-center justify-center gap-6 mt-6 text-lg text-white/90">
+                    <div className='flex items-center gap-2'>
+                        <User className="h-5 w-5" />
+                        <span>{post.author}</span>
+                    </div>
+                     <div className='flex items-center gap-2'>
+                        <Calendar className="h-5 w-5" />
+                        <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div className="container mx-auto px-4 py-16">
             <div className="mb-8">
                 <Button variant="outline" asChild>
@@ -142,7 +170,7 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
 
                     <AuthorBio authorName={post.author} />
 
-                    {relatedPosts.length > 0 && (
+                    {relatedPosts && relatedPosts.length > 0 && (
                         <div className="mt-16">
                             <h2 className="text-3xl font-bold text-primary mb-6">You Might Also Like</h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">

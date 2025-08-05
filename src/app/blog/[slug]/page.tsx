@@ -16,6 +16,8 @@ export default function SingleBlogPage({ params }: { params: { slug: string } })
     .slice(0, 2);
 
   return (
-    <BlogPostPage post={post} relatedPosts={relatedPosts} />
+    <>
+      <BlogPostPage post={post} relatedPosts={relatedPosts} />
+    </>
   );
 }
