@@ -4,6 +4,7 @@ import { DashboardStatCard } from '../components/DashboardStatCard';
 import { ProfileCompletionCard } from '../components/ProfileCompletionCard';
 import { ShoppingCart, Heart, Package, User } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { RecentActivity } from '../components/RecentActivity';
 
 export default function AccountPage() {
   return (
@@ -38,16 +39,14 @@ export default function AccountPage() {
           iconColor="text-amber-600"
         />
       </div>
-       <div className="grid gap-6 md:grid-cols-1">
-           <ProfileCompletionCard percentage={75} />
+       <div className="grid gap-6 md:grid-cols-3">
+           <div className="md:col-span-2">
+                <RecentActivity />
+           </div>
+           <div className="md:col-span-1">
+                <ProfileCompletionCard percentage={75} />
+           </div>
        </div>
-
-      <Separator />
-
-      <div>
-        <h2 className="text-2xl font-bold text-primary mb-4">My Recent Activity</h2>
-        <p className="text-muted-foreground">Placeholder for recent order list or activity feed.</p>
-      </div>
     </div>
   );
 }

@@ -16,25 +16,21 @@ interface DashboardStatCardProps {
 
 export const DashboardStatCard = ({ title, value, description, icon: Icon, link, color, iconColor }: DashboardStatCardProps) => {
   return (
-    <Card className={cn("group hover:shadow-lg transition-shadow", color)}>
-      <Link href={link} className="block h-full">
-        <CardHeader className="pb-2">
-          <div className="flex justify-between items-start">
-            <CardTitle className="text-base font-semibold">{title}</CardTitle>
-            <div className="p-2 rounded-full bg-black/5">
+    <Card className={cn("group hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1", color)}>
+      <Link href={link} className="block h-full p-6">
+        <div className="flex justify-between items-start">
+            <div className={cn("p-3 rounded-full bg-black/5", color)}>
                 <Icon className={cn("h-6 w-6", iconColor)} />
             </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <p className="text-3xl font-bold text-primary">{value}</p>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </CardContent>
-        <div className="p-4 pt-0">
-          <div className="flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors">
+            <p className="text-3xl font-bold text-primary">{value}</p>
+        </div>
+        <div className="mt-4">
+            <h3 className="text-lg font-semibold text-primary">{title}</h3>
+            <p className="text-sm text-muted-foreground">{description}</p>
+        </div>
+        <div className="flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors mt-4">
             View Details
             <ArrowRight className="h-4 w-4 ml-2 transform transition-transform group-hover:translate-x-1" />
-          </div>
         </div>
       </Link>
     </Card>

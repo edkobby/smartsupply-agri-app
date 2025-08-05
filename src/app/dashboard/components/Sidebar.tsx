@@ -14,7 +14,9 @@ import {
   MapPin, 
   User, 
   LogOut, 
-  Menu 
+  Menu,
+  LifeBuoy,
+  Settings
 } from 'lucide-react';
 
 const sidebarNavItems = [
@@ -29,14 +31,14 @@ const SidebarNav = ({ isMobile = false }: { isMobile?: boolean }) => {
   const pathname = usePathname();
 
   return (
-    <nav className={cn("flex flex-col gap-2", isMobile ? "p-4" : "px-2 py-4")}>
+    <nav className={cn("flex flex-col gap-2", isMobile ? "p-4" : "p-4")}>
       {sidebarNavItems.map((item) => (
         <Link key={item.href} href={item.href}>
           <Button
             variant={pathname === item.href ? 'secondary' : 'ghost'}
-            className="w-full justify-start gap-3 h-11"
+            className="w-full justify-start gap-3 h-12"
           >
-            <item.icon className="h-5 w-5 text-primary/70" />
+            <item.icon className={cn("h-5 w-5", pathname === item.href ? "text-secondary-foreground" : "text-primary/70")} />
             <span className="text-base font-semibold">{item.label}</span>
           </Button>
         </Link>
@@ -56,15 +58,13 @@ export const Sidebar = () => {
               <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-64">
-            <div className="p-4 border-b">
-              <Link href="/">
-                <Logo />
-              </Link>
+          <SheetContent side="left" className="p-0 w-72 bg-primary/5">
+            <div className="p-4 border-b h-20 flex items-center">
+              <Logo />
             </div>
             <SidebarNav isMobile={true} />
             <div className="absolute bottom-0 w-full p-4 border-t">
-              <Button variant="ghost" className="w-full justify-start gap-3">
+              <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-base font-semibold">
                 <LogOut className="h-5 w-5 text-destructive" />
                 <span>Logout</span>
               </Button>
@@ -74,18 +74,24 @@ export const Sidebar = () => {
       </div>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 fixed top-0 left-0 h-screen bg-primary/5 border-r z-40">
+      <aside className="hidden lg:flex flex-col w-72 fixed top-0 left-0 h-screen bg-primary/5 border-r z-40">
         <div className="p-4 border-b h-20 flex items-center">
-          <Link href="/">
-            <Logo />
-          </Link>
+          <Logo />
         </div>
         <div className="flex-grow">
           <SidebarNav />
         </div>
-        <div className="p-4 border-t">
-          <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold">
-            <LogOut className="h-5 w-5 text-destructive" />
+        <div className="p-4 border-t space-y-2">
+            <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-base font-semibold text-muted-foreground hover:text-primary">
+                <LifeBuoy className="h-5 w-5" />
+                <span>Support</span>
+            </Button>
+             <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-base font-semibold text-muted-foreground hover:text-primary">
+                <Settings className="h-5 w-5" />
+                <span>Settings</span>
+            </Button>
+          <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-base font-semibold text-destructive hover:text-destructive hover:bg-destructive/10">
+            <LogOut className="h-5 w-5" />
             <span>Logout</span>
           </Button>
         </div>

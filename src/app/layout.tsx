@@ -21,11 +21,13 @@ export default function RootLayout({
   const segment = childProps?.childProp?.segment;
 
   const isAuthPage = segment === '(auth)';
+  const isDashboardPage = segment === 'dashboard';
   const isInfoPage = segment === '(info)';
   const isFarmerStorefront = segment === 'farmers' && childProps?.childProp?.parallelRoutes?.children?.props?.childProp?.segment.startsWith('[id]');
     
-  const showNewsletter = !isAuthPage && !isInfoPage && !isFarmerStorefront;
-  
+  const showNewsletter = !isAuthPage && !isDashboardPage && !isInfoPage && !isFarmerStorefront;
+  const showHeaderFooter = !isAuthPage && !isDashboardPage;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -35,15 +37,15 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CartProvider>
-            {isAuthPage ? (
-              <main>{children}</main>
-            ) : (
+            {showHeaderFooter ? (
                <div className="flex flex-col min-h-screen">
                   <Header />
                   <main className="flex-grow">{children}</main>
                   {showNewsletter && <NewsletterSection />}
                   <Footer />
               </div>
+            ) : (
+              <main>{children}</main>
             )}
            
             <Toaster />
