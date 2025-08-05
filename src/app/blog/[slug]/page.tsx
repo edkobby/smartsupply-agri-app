@@ -28,22 +28,25 @@ const SocialShare = ({ postTitle }: { postTitle: string }) => {
         return null; // Don't render anything on the server or during the initial client render.
     }
 
+    const encodedUrl = encodeURIComponent(postUrl);
+    const encodedTitle = encodeURIComponent(postTitle);
+
     return (
         <div className="flex items-center gap-4">
             <span className="font-semibold text-muted-foreground">Share this post:</span>
             <div className="flex gap-2">
                 <Button variant="outline" size="icon" asChild>
-                    <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`} target="_blank" aria-label="Share on Facebook">
+                    <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" aria-label="Share on Facebook">
                         <Facebook className="h-4 w-4" />
                     </Link>
                 </Button>
                 <Button variant="outline" size="icon" asChild>
-                     <Link href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(postTitle)}`} target="_blank" aria-label="Share on Twitter">
+                     <Link href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" aria-label="Share on Twitter">
                         <Twitter className="h-4 w-4" />
                     </Link>
                 </Button>
                  <Button variant="outline" size="icon" asChild>
-                     <Link href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(postTitle)}`} target="_blank" aria-label="Share on LinkedIn">
+                     <Link href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}`} target="_blank" aria-label="Share on LinkedIn">
                         <Linkedin className="h-4 w-4" />
                     </Link>
                 </Button>
@@ -117,7 +120,8 @@ const PostHero = ({ post }: { post: any }) => (
     </div>
 );
 
-function BlogPostContent({ slug }: { slug: string }) {
+// This is the client component that handles all the logic.
+function BlogPostClient({ slug }: { slug: string }) {
     const post = useMemo(() => blogPosts.find(p => p.slug === slug), [slug]);
 
     if (!post) {
@@ -161,15 +165,15 @@ function BlogPostContent({ slug }: { slug: string }) {
                 </div>
             </div>
         </div>
-    )
+    );
 }
 
 // This is the main page component that Next.js will render.
-// It safely extracts the 'slug' from the URL parameters.
+// It safely extracts the 'slug' from the URL parameters on the server.
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
     const { slug } = params;
 
     // We then pass the slug to a dedicated client component that handles all the client-side logic.
-    // This separation prevents the "Error reaching server" issue.
-    return <BlogPostContent slug={slug} />;
+    // This separation is a robust way to prevent server/client rendering mismatches.
+    return <BlogPostClient slug={slug} />;
 }
