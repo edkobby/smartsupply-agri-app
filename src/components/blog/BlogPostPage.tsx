@@ -1,0 +1,126 @@
+
+"use client";
+
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Facebook, Twitter, Linkedin, Mail, Copy } from 'lucide-react';
+import type { BlogPost } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { BlogSidebar } from './BlogSidebar';
+import { BlogCard } from './BlogCard';
+
+interface BlogPostPageProps {
+  post: BlogPost;
+  relatedPosts: BlogPost[];
+}
+
+const SocialShare = ({ post }: { post: BlogPost }) => {
+  const [currentUrl, setCurrentUrl] = useState('');
+  const { toast } = useToast();
+
+  useEffect(() => {
+    setCurrentUrl(window.location.href);
+  }, []);
+
+  if (!currentUrl) return null;
+
+  const shareActions = [
+    {
+      name: 'Facebook',
+      icon: Facebook,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`,
+    },
+    {
+      name: 'Twitter',
+      icon: Twitter,
+      href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(post.title)}`,
+    },
+    {
+      name: 'LinkedIn',
+      icon: Linkedin,
+      href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(currentUrl)}`,
+    },
+    {
+      name: 'Email',
+      icon: Mail,
+      href: `mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(currentUrl)}`,
+    },
+  ];
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(currentUrl);
+    toast({ title: 'Link Copied!', description: 'URL has been copied to your clipboard.' });
+  };
+
+  return (
+    <div className="flex items-center gap-2">
+      <span className="font-semibold text-muted-foreground mr-2">Share:</span>
+      {shareActions.map((action) => (
+        <Button key={action.name} variant="outline" size="icon" asChild>
+          <a href={action.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${action.name}`}>
+            <action.icon className="h-4 w-4" />
+          </a>
+        </Button>
+      ))}
+      <Button variant="outline" size="icon" onClick={copyToClipboard} aria-label="Copy link">
+        <Copy className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+};
+
+
+export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) {
+  return (
+    <div className="container mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <article className="lg:col-span-2 prose prose-lg max-w-none">
+                 <div className="relative w-full h-96 mb-8 rounded-lg overflow-hidden shadow-lg">
+                    <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        className="object-cover"
+                        priority
+                        data-ai-hint={post.dataAiHint}
+                    />
+                </div>
+                
+                <p>
+                    This is a placeholder for the full blog post content. In a real application, this would be populated with the actual article body, which could be fetched from a CMS and rendered from Markdown or HTML.
+                </p>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat.
+                </p>
+                <blockquote>
+                    "The best time to plant a tree was 20 years ago. The second best time is now." - Chinese Proverb
+                </blockquote>
+                <p>
+                    Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aliquam nibh.
+                </p>
+
+                <div className="not-prose mt-12 pt-8 border-t">
+                    <SocialShare post={post} />
+                </div>
+                
+                {relatedPosts.length > 0 && (
+                    <div className="mt-16 not-prose">
+                        <h2 className="text-3xl font-bold text-primary mb-6">Related Posts</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            {relatedPosts.map(relatedPost => (
+                                <BlogCard key={relatedPost.id} post={relatedPost} />
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </article>
+
+            <div className="lg:col-span-1">
+                <BlogSidebar />
+            </div>
+        </div>
+    </div>
+  );
+}
