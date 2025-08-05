@@ -124,7 +124,7 @@ export function Sidebar() {
   const content = (
     <div className="flex flex-col h-full">
       <div className="p-4 border-b">
-        <Logo />
+        <Link href="/"><Logo /></Link>
       </div>
       <nav className="flex-1 p-4 space-y-2">
         {navItems.map((item) => (
@@ -140,7 +140,7 @@ export function Sidebar() {
   return (
     <>
       <div className="lg:hidden p-4 border-b flex justify-between items-center bg-background sticky top-0 z-10">
-        <Logo />
+        <Link href="/"><Logo /></Link>
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon">

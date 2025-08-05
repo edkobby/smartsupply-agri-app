@@ -359,7 +359,7 @@ export function Header() {
                            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                         </SheetHeader>
                         <div className="p-4 border-b">
-                            <Logo />
+                            <Link href="/"><Logo /></Link>
                         </div>
                         <nav className="mt-4 flex flex-col gap-2 p-4">
                             {navItems}
@@ -369,7 +369,7 @@ export function Header() {
             </div>
             
             <div className="mr-6 hidden lg:flex">
-                <Logo />
+                <Link href="/"><Logo /></Link>
             </div>
 
             <nav className="hidden lg:flex items-center justify-center gap-1 flex-1">
@@ -377,7 +377,7 @@ export function Header() {
             </nav>
             
             <div className="lg:hidden flex-1 flex justify-center">
-                 <div className="lg:hidden"><Logo /></div>
+                 <div className="lg:hidden"><Link href="/"><Logo /></Link></div>
             </div>
 
             <div className="flex items-center justify-end">
