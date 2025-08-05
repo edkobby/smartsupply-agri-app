@@ -12,7 +12,6 @@ import { BlogSidebar } from './BlogSidebar';
 import { BlogCard } from './BlogCard';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { NewsletterSection } from '@/components/home/NewsletterSection';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 interface BlogPostPageProps {
@@ -99,31 +98,6 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
 
   return (
     <div className="bg-background">
-        <div className="relative h-[50vh] flex items-center justify-center text-white overflow-hidden">
-             <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                className="object-cover brightness-50"
-                priority
-                data-ai-hint={post.dataAiHint}
-            />
-            <div className="absolute inset-0 bg-black/50 z-10"></div>
-            <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-                 <Badge variant="secondary" className="mb-4 text-sm bg-white/20 text-white backdrop-blur-sm border-none">{post.category}</Badge>
-                <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{post.title}</h1>
-                <div className="flex items-center justify-center text-sm text-white/90 mt-6 gap-6">
-                    <div className='flex items-center gap-2'>
-                        <User className="h-4 w-4" />
-                        <span>{post.author}</span>
-                    </div>
-                    <div className='flex items-center gap-2'>
-                        <Calendar className="h-4 w-4" />
-                        <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div className="container mx-auto px-4 py-16">
             <div className="mb-8">
                 <Button variant="outline" asChild>
@@ -171,7 +145,7 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
 
                     {relatedPosts.length > 0 && (
                         <div className="mt-16">
-                            <h2 className="text-3xl font-bold text-primary mb-6">Related Posts</h2>
+                            <h2 className="text-3xl font-bold text-primary mb-6">You Might Also Like</h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                 {relatedPosts.map(relatedPost => (
                                     <BlogCard key={relatedPost.id} post={relatedPost} />
@@ -186,7 +160,6 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
                 </div>
             </div>
         </div>
-        <NewsletterSection />
     </div>
   );
 }
