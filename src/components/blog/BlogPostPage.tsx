@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Facebook, Twitter, Linkedin, Mail, Copy, Calendar, User, Tag } from 'lucide-react';
+import { Facebook, Twitter, Linkedin, Mail, Copy, Calendar, User, Tag, ArrowLeft } from 'lucide-react';
 import type { BlogPost } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +13,7 @@ import { BlogCard } from './BlogCard';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 interface BlogPostPageProps {
   post: BlogPost;
@@ -74,12 +75,30 @@ const SocialShare = ({ post }: { post: BlogPost }) => {
   );
 };
 
+const AuthorBio = ({ authorName }: { authorName: string }) => (
+    <div className="mt-12 p-6 bg-background rounded-xl border">
+        <div className="flex items-center">
+            <Avatar className="h-16 w-16">
+                <AvatarImage src={`https://i.pravatar.cc/150?u=${authorName}`} alt={authorName} data-ai-hint="person portrait" />
+                <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <div className="ml-4">
+                <p className="text-sm text-muted-foreground">Written by</p>
+                <h4 className="text-lg font-bold text-primary">{authorName}</h4>
+                <p className="text-sm text-muted-foreground mt-1">
+                    An expert in sustainable farming and nutrition, passionate about connecting people with wholesome food.
+                </p>
+            </div>
+        </div>
+    </div>
+);
+
 
 export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) {
   const postTags = ['Farming', 'Nutrition', 'Organic']; // Placeholder tags
 
   return (
-    <div>
+    <div className="bg-background">
         <div className="relative h-[50vh] flex items-center justify-center text-white overflow-hidden">
              <Image
                 src={post.image}
@@ -89,10 +108,11 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
                 priority
                 data-ai-hint={post.dataAiHint}
             />
+            <div className="absolute inset-0 bg-black/50 z-10"></div>
             <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-                 <Badge variant="secondary" className="mb-4 text-sm">{post.category}</Badge>
+                 <Badge variant="secondary" className="mb-4 text-sm bg-white/20 text-white backdrop-blur-sm border-none">{post.category}</Badge>
                 <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{post.title}</h1>
-                <div className="flex items-center justify-center text-sm text-white/80 mt-6 gap-6">
+                <div className="flex items-center justify-center text-sm text-white/90 mt-6 gap-6">
                     <div className='flex items-center gap-2'>
                         <User className="h-4 w-4" />
                         <span>{post.author}</span>
@@ -105,8 +125,16 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
             </div>
         </div>
         <div className="container mx-auto px-4 py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2">
+            <div className="mb-8">
+                <Button variant="outline" asChild>
+                    <Link href="/blog">
+                        <ArrowLeft className="mr-2 h-4 w-4" />
+                        Back to Blog
+                    </Link>
+                </Button>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-12">
+                <div className="lg:col-span-2 xl:col-span-3">
                     <article className="prose prose-lg max-w-none">
                         <p>
                             This is a placeholder for the full blog post content. In a real application, this would be populated with the actual article body, which could be fetched from a CMS and rendered from Markdown or HTML.
@@ -124,7 +152,7 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
 
                     <Separator className="my-12" />
                     
-                    <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-4 rounded-xl bg-primary/5 border">
                         <div className="flex items-center gap-2">
                              <Tag className="h-5 w-5 text-muted-foreground" />
                              <span className="font-semibold text-muted-foreground">Tags:</span>
@@ -136,6 +164,8 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
                         </div>
                         <SocialShare post={post} />
                     </div>
+
+                    <AuthorBio authorName={post.author} />
 
                     <Separator className="my-12" />
 
@@ -151,7 +181,7 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
                     )}
                 </div>
 
-                <div className="lg:col-span-1">
+                <div className="lg:col-span-1 xl:col-span-1">
                     <BlogSidebar />
                 </div>
             </div>

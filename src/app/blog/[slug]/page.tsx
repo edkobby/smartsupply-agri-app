@@ -13,19 +13,9 @@ export default function SingleBlogPage({ params }: { params: { slug: string } })
 
   const relatedPosts = blogPosts
     .filter((p) => p.category === post.category && p.id !== post.id)
-    .slice(0, 3);
+    .slice(0, 2);
 
   return (
-    <>
-        <PageHeader 
-             title={post.title}
-             breadcrumb={[
-                { name: 'Home', href: '/' },
-                { name: 'Blog', href: '/blog' },
-                { name: post.title, href: `/blog/${post.slug}` },
-             ]}
-        />
-        <BlogPostPage post={post} relatedPosts={relatedPosts} />
-    </>
+    <BlogPostPage post={post} relatedPosts={relatedPosts} />
   );
 }
