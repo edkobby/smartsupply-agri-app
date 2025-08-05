@@ -13,6 +13,7 @@ import { BlogCard } from './BlogCard';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { NewsletterSection } from '../home/NewsletterSection';
 
 interface BlogPostPageProps {
   post: BlogPost;
@@ -140,8 +141,6 @@ export default function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) 
                     </div>
 
                     <AuthorBio authorName={post.author} />
-
-                    <Separator className="my-12" />
 
                     {relatedPosts.length > 0 && (
                         <div className="mt-16">
