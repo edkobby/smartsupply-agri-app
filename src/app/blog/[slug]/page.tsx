@@ -15,28 +15,31 @@ import { Calendar, User, Tag, ArrowLeft, Facebook, Twitter, Linkedin } from 'luc
 import { Separator } from '@/components/ui/separator';
 import { BlogCard } from '@/components/blog/BlogCard';
 
-const SocialShare = ({ postTitle }: { postTitle: string }) => (
-    <div className="flex items-center gap-4">
-        <span className="font-semibold text-muted-foreground">Share this post:</span>
-        <div className="flex gap-2">
-            <Button variant="outline" size="icon" asChild>
-                <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank">
-                    <Facebook className="h-4 w-4" />
-                </Link>
-            </Button>
-            <Button variant="outline" size="icon" asChild>
-                 <Link href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(postTitle)}`} target="_blank">
-                    <Twitter className="h-4 w-4" />
-                </Link>
-            </Button>
-             <Button variant="outline" size="icon" asChild>
-                 <Link href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(postTitle)}`} target="_blank">
-                    <Linkedin className="h-4 w-4" />
-                </Link>
-            </Button>
+const SocialShare = ({ postTitle }: { postTitle: string }) => {
+    const postUrl = typeof window !== 'undefined' ? window.location.href : '';
+    return (
+        <div className="flex items-center gap-4">
+            <span className="font-semibold text-muted-foreground">Share this post:</span>
+            <div className="flex gap-2">
+                <Button variant="outline" size="icon" asChild>
+                    <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`} target="_blank">
+                        <Facebook className="h-4 w-4" />
+                    </Link>
+                </Button>
+                <Button variant="outline" size="icon" asChild>
+                     <Link href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(postTitle)}`} target="_blank">
+                        <Twitter className="h-4 w-4" />
+                    </Link>
+                </Button>
+                 <Button variant="outline" size="icon" asChild>
+                     <Link href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(postTitle)}`} target="_blank">
+                        <Linkedin className="h-4 w-4" />
+                    </Link>
+                </Button>
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 const PostContent = () => (
     <div className="prose prose-lg max-w-none dark:prose-invert">
