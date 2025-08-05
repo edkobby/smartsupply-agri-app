@@ -18,11 +18,12 @@ const SocialShare = ({ postTitle }: { postTitle: string }) => {
     const [postUrl, setPostUrl] = useState('');
 
     useEffect(() => {
+        // This ensures the code only runs on the client-side
         setPostUrl(window.location.href);
     }, []);
 
     if (!postUrl) {
-        return null;
+        return null; // Don't render anything on the server or initial client render
     }
 
     return (
@@ -114,10 +115,7 @@ const PostHero = ({ post }: { post: any }) => (
     </div>
 );
 
-export default function BlogPostPage() {
-    const params = useParams();
-    const slug = params.slug as string;
-
+function BlogPostContent({ slug }: { slug: string }) {
     const post = useMemo(() => blogPosts.find(p => p.slug === slug), [slug]);
 
     if (!post) {
@@ -161,4 +159,13 @@ export default function BlogPostPage() {
             </div>
         </div>
     )
+}
+
+export default function BlogPostPage() {
+    const params = useParams();
+    const slug = params.slug as string;
+
+    // The component that needs client-side hooks is now wrapped
+    // and we pass the slug down as a prop.
+    return <BlogPostContent slug={slug} />;
 }
