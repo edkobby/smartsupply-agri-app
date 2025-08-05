@@ -18,12 +18,14 @@ const SocialShare = ({ postTitle }: { postTitle: string }) => {
     const [postUrl, setPostUrl] = useState('');
 
     useEffect(() => {
-        // This ensures the code only runs on the client-side
-        setPostUrl(window.location.href);
+        // This ensures the code only runs on the client-side, after hydration.
+        if (typeof window !== 'undefined') {
+            setPostUrl(window.location.href);
+        }
     }, []);
 
     if (!postUrl) {
-        return null; // Don't render anything on the server or initial client render
+        return null; // Don't render anything on the server or during the initial client render.
     }
 
     return (
@@ -31,17 +33,17 @@ const SocialShare = ({ postTitle }: { postTitle: string }) => {
             <span className="font-semibold text-muted-foreground">Share this post:</span>
             <div className="flex gap-2">
                 <Button variant="outline" size="icon" asChild>
-                    <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`} target="_blank">
+                    <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`} target="_blank" aria-label="Share on Facebook">
                         <Facebook className="h-4 w-4" />
                     </Link>
                 </Button>
                 <Button variant="outline" size="icon" asChild>
-                     <Link href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(postTitle)}`} target="_blank">
+                     <Link href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(postTitle)}`} target="_blank" aria-label="Share on Twitter">
                         <Twitter className="h-4 w-4" />
                     </Link>
                 </Button>
                  <Button variant="outline" size="icon" asChild>
-                     <Link href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(postTitle)}`} target="_blank">
+                     <Link href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(postTitle)}`} target="_blank" aria-label="Share on LinkedIn">
                         <Linkedin className="h-4 w-4" />
                     </Link>
                 </Button>
@@ -119,7 +121,7 @@ function BlogPostContent({ slug }: { slug: string }) {
     const post = useMemo(() => blogPosts.find(p => p.slug === slug), [slug]);
 
     if (!post) {
-        return notFound();
+        notFound();
     }
 
     return (
@@ -134,6 +136,7 @@ function BlogPostContent({ slug }: { slug: string }) {
                                 <Separator className="my-8" />
                                 <div className="flex justify-between items-center flex-wrap gap-4">
                                     <div className="flex items-center gap-2">
+                                        <Tag className="h-4 w-4 text-muted-foreground"/>
                                         <span className="font-semibold text-muted-foreground">Tags:</span>
                                         <Badge variant="outline">{post.category}</Badge>
                                     </div>
@@ -161,11 +164,12 @@ function BlogPostContent({ slug }: { slug: string }) {
     )
 }
 
-export default function BlogPostPage() {
-    const params = useParams();
-    const slug = params.slug as string;
+// This is the main page component that Next.js will render.
+// It safely extracts the 'slug' from the URL parameters.
+export default function BlogPostPage({ params }: { params: { slug: string } }) {
+    const { slug } = params;
 
-    // The component that needs client-side hooks is now wrapped
-    // and we pass the slug down as a prop.
+    // We then pass the slug to a dedicated client component that handles all the client-side logic.
+    // This separation prevents the "Error reaching server" issue.
     return <BlogPostContent slug={slug} />;
 }
