@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Phone, Mail } from "lucide-react"
+import Link from "next/link";
 
 export const ServicesCTA = () => {
     return (
@@ -14,11 +15,15 @@ export const ServicesCTA = () => {
                         Our team can work with you to create a tailored plan that fits the unique needs of your farm, cooperative, or region.
                     </p>
                     <div className="mt-8 flex justify-center gap-4">
-                        <Button size="lg" variant="accent" className="transition-transform hover:scale-105">
-                            <Phone className="mr-2 h-5 w-5" /> Request a Callback
+                        <Button size="lg" variant="accent" className="transition-transform hover:scale-105" asChild>
+                           <Link href="/contact#contact-form">
+                                <Phone className="mr-2 h-5 w-5" /> Request a Callback
+                           </Link>
                         </Button>
-                        <Button size="lg" variant="outline" className="transition-transform hover:scale-105">
-                           <Mail className="mr-2 h-5 w-5" /> Contact Our Team
+                        <Button size="lg" variant="outline" className="transition-transform hover:scale-105" asChild>
+                           <Link href="/contact#contact-form">
+                                <Mail className="mr-2 h-5 w-5" /> Contact Our Team
+                           </Link>
                         </Button>
                     </div>
                  </div>

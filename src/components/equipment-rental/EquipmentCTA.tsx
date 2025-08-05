@@ -16,12 +16,12 @@ export const EquipmentCTA = () => {
                     </p>
                     <div className="mt-8 flex justify-center gap-4">
                         <Button size="lg" variant="accent" className="transition-transform hover:scale-105" asChild>
-                            <Link href="/contact">
+                            <Link href="/contact#contact-form">
                                 <Phone className="mr-2 h-5 w-5" /> Talk to Our Team
                             </Link>
                         </Button>
                         <Button size="lg" variant="outline" className="transition-transform hover:scale-105" asChild>
-                           <Link href="/contact">
+                           <Link href="/contact#contact-form">
                                 <Mail className="mr-2 h-5 w-5" /> Send an Inquiry
                            </Link>
                         </Button>
