@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo } from 'react';
+import { useMemo, useEffect, useState } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -15,7 +15,16 @@ import { Separator } from '@/components/ui/separator';
 import { BlogCard } from '@/components/blog/BlogCard';
 
 const SocialShare = ({ postTitle }: { postTitle: string }) => {
-    const postUrl = typeof window !== 'undefined' ? window.location.href : '';
+    const [postUrl, setPostUrl] = useState('');
+
+    useEffect(() => {
+        setPostUrl(window.location.href);
+    }, []);
+
+    if (!postUrl) {
+        return null;
+    }
+
     return (
         <div className="flex items-center gap-4">
             <span className="font-semibold text-muted-foreground">Share this post:</span>
