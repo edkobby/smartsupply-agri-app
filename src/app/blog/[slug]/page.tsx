@@ -2,7 +2,7 @@
 "use client";
 
 import { useMemo } from 'react';
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { blogPosts } from '@/lib/data';
 import { BlogPostClient } from '@/components/blog/BlogPostClient';
 
