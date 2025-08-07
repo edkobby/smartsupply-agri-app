@@ -23,8 +23,10 @@ export default function RootLayout({
   const isAuthPage = segment === '(auth)';
   const isDashboardPage = segment === 'dashboard';
   const isInfoPage = segment === '(info)';
-  const isFarmerStorefront = segment === 'farmers' && childProps?.childProp?.parallelRoutes?.children?.props?.childProp?.segment.startsWith('[id]');
-    
+  
+  // A simplified check for farmer storefronts
+  const isFarmerStorefront = childProps?.childProp?.parallelRoutes?.children?.props?.childProp?.segment?.startsWith('[id]');
+
   const showNewsletter = !isAuthPage && !isDashboardPage && !isInfoPage && !isFarmerStorefront;
   const showHeaderFooter = !isAuthPage && !isDashboardPage;
 
