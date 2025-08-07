@@ -64,8 +64,8 @@ export const Sidebar = () => {
             </div>
             <SidebarNav isMobile={true} />
             <div className="absolute bottom-0 w-full p-4 border-t">
-              <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-base font-semibold">
-                <LogOut className="h-5 w-5 text-destructive" />
+              <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-base font-semibold text-destructive hover:text-destructive hover:bg-destructive/10">
+                <LogOut className="h-5 w-5" />
                 <span>Logout</span>
               </Button>
             </div>

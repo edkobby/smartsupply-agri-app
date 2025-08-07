@@ -22,13 +22,9 @@ export default function RootLayout({
 
   const isAuthPage = segment === '(auth)';
   const isDashboardPage = segment === 'dashboard';
-  const isInfoPage = segment === '(info)';
+  const isComingSoonPage = segment === 'coming-soon';
   
-  // A simplified check for farmer storefronts
-  const isFarmerStorefront = childProps?.childProp?.parallelRoutes?.children?.props?.childProp?.segment?.startsWith('[id]');
-
-  const showNewsletter = !isAuthPage && !isDashboardPage && !isInfoPage && !isFarmerStorefront;
-  const showHeaderFooter = !isAuthPage && !isDashboardPage;
+  const showHeaderFooter = !isAuthPage && !isDashboardPage && !isComingSoonPage;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -43,7 +39,7 @@ export default function RootLayout({
                <div className="flex flex-col min-h-screen">
                   <Header />
                   <main className="flex-grow">{children}</main>
-                  {showNewsletter && <NewsletterSection />}
+                  <NewsletterSection />
                   <Footer />
               </div>
             ) : (
