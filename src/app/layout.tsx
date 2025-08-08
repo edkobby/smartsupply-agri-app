@@ -22,8 +22,9 @@ export default function RootLayout({
 
   const isAuthPage = segment === '(auth)';
   const isComingSoonPage = segment === 'coming-soon';
+  const isDashboardPage = segment === 'dashboard';
   
-  const showHeaderFooter = !isAuthPage && !isComingSoonPage;
+  const showHeaderFooter = !isAuthPage && !isComingSoonPage && !isDashboardPage;
 
   return (
     <html lang="en" suppressHydrationWarning>
