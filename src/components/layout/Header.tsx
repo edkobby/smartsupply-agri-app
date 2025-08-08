@@ -170,8 +170,9 @@ function TopBarCountdown() {
 function CartDrawerCountdown() {
   const [isClient, setIsClient] = useState(false);
   useEffect(() => { setIsClient(true) }, []);
-
+  
   const [days, hours, minutes, seconds] = useCountdown(new Date(Date.now() + 5 * 60 * 1000));
+  
   if (!isClient) return null;
 
   return <span className="font-mono font-bold">{String(minutes).padStart(2, '0')}M : {String(seconds).padStart(2, '0')}S</span>
@@ -196,7 +197,7 @@ function CartDrawer() {
   return (
     <SheetContent className="w-full max-w-md flex flex-col p-0">
       <SheetHeader className="p-6 border-b">
-        <SheetTitle>Shopping Cart ({totalItems})</SheetTitle>
+        <SheetTitle>Shopping Cart ({isCartReady ? totalItems : 0})</SheetTitle>
       </SheetHeader>
       
       {isCartReady && cart.length > 0 ? (
@@ -266,6 +267,11 @@ function CartDrawer() {
 export function Header() {
   const { totalItems, isCartReady } = useCart();
   const { wishlistCount, isWishlistReady } = useWishlist();
+  const [isClient, setIsClient] = useState(false)
+ 
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   const navItems = (
       <>
@@ -309,7 +315,7 @@ export function Header() {
                 <Link href="/wishlist" aria-label="Wishlist">
                 <div className="relative">
                     <Heart className="h-6 w-6 text-primary hover:text-destructive" />
-                    {isWishlistReady && wishlistCount > 0 && (
+                    {isClient && isWishlistReady && wishlistCount > 0 && (
                     <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white text-xs font-bold">
                         {wishlistCount}
                     </span>
@@ -322,7 +328,7 @@ export function Header() {
                     <Button variant="ghost" size="icon" aria-label="Shopping Cart">
                         <div className="relative">
                         <ShoppingCart className="h-6 w-6 text-primary hover:text-secondary" />
-                        {isCartReady && totalItems > 0 && (
+                        {isClient && isCartReady && totalItems > 0 && (
                             <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white text-xs font-bold">
                             {totalItems}
                             </span>

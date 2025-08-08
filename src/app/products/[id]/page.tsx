@@ -69,13 +69,38 @@ const ProductImageGallery = ({ product }: { product: Product }) => {
     );
 };
 
+const SaleCountdown = () => {
+    const [isClient, setIsClient] = useState(false);
+    useEffect(() => { setIsClient(true) }, []);
+    
+    const [days, hours, minutes, seconds] = useCountdown(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000));
+    
+    if (!isClient) {
+        return null;
+    }
+
+    return (
+        <Card className="bg-amber-50 border-amber-200">
+            <CardContent className="p-4 flex items-center justify-between">
+                <div>
+                    <p className="font-semibold text-destructive">FLASH SALE ENDS IN:</p>
+                </div>
+                <div className="flex items-center gap-2 font-mono text-lg font-bold text-destructive">
+                    <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(days).padStart(2, '0')}</span><span className="text-xs font-normal">Days</span></div>
+                    <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(hours).padStart(2, '0')}</span><span className="text-xs font-normal">Hrs</span></div>
+                    <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(minutes).padStart(2, '0')}</span><span className="text-xs font-normal">Min</span></div>
+                    <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(seconds).padStart(2, '0')}</span><span className="text-xs font-normal">Sec</span></div>
+                </div>
+            </CardContent>
+        </Card>
+    )
+}
+
 const ProductInfo = ({ product }: { product: Product }) => {
     const { addToCart } = useCart();
     const { toggleWishlist, isInWishlist } = useWishlist();
     const [quantity, setQuantity] = useState(1);
     
-    const [days, hours, minutes, seconds] = useCountdown(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000));
-
     const isSale = product.tags?.includes('sale');
     const originalPrice = isSale ? product.price * 1.2 : product.price;
 
@@ -101,19 +126,7 @@ const ProductInfo = ({ product }: { product: Product }) => {
 
             <p className="text-muted-foreground">{product.description}</p>
             
-            <Card className="bg-amber-50 border-amber-200">
-                <CardContent className="p-4 flex items-center justify-between">
-                    <div>
-                        <p className="font-semibold text-destructive">FLASH SALE ENDS IN:</p>
-                    </div>
-                    <div className="flex items-center gap-2 font-mono text-lg font-bold text-destructive">
-                        <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(days).padStart(2, '0')}</span><span className="text-xs font-normal">Days</span></div>
-                        <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(hours).padStart(2, '0')}</span><span className="text-xs font-normal">Hrs</span></div>
-                        <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(minutes).padStart(2, '0')}</span><span className="text-xs font-normal">Min</span></div>
-                        <div className="flex flex-col items-center"><span className="p-2 bg-destructive/10 rounded-md">{String(seconds).padStart(2, '0')}</span><span className="text-xs font-normal">Sec</span></div>
-                    </div>
-                </CardContent>
-            </Card>
+            {isSale && <SaleCountdown />}
 
             <Separator />
             
