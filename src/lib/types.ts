@@ -1,4 +1,5 @@
 
+
 export interface Product {
   id: string;
   name: string;
@@ -62,4 +63,19 @@ export interface BlogPost {
     author: string;
     date: string; // ISO 8601 format
     dataAiHint?: string;
+}
+
+export interface OrderItem {
+  productId: string;
+  name: string;
+  quantity: number;
+  price: number;
+}
+
+export interface Order {
+  id: string;
+  date: string; // ISO 8601 format
+  status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
+  items: OrderItem[];
+  total: number;
 }

@@ -1,5 +1,6 @@
 
-import type { Product, Category, Testimonial, Farm, Brand, BlogPost } from './types';
+
+import type { Product, Category, Testimonial, Farm, Brand, BlogPost, Order } from './types';
 
 export const categories: Category[] = [
   { id: 'fruits', name: 'Fruits', image: 'https://images.unsplash.com/photo-157435234734_w=400', dataAiHint: 'fruits basket' },
@@ -354,4 +355,56 @@ export const blogPosts: BlogPost[] = [
         date: '2023-06-15T13:00:00Z',
         dataAiHint: 'compost pile'
     }
+];
+
+export const orders: Order[] = [
+  {
+    id: 'SS-2024001',
+    date: '2024-07-22T10:00:00Z',
+    status: 'Delivered',
+    items: [
+      { productId: '1', name: 'Organic Strawberries', quantity: 2, price: 8.50 },
+      { productId: '3', name: 'Farm Fresh Eggs', quantity: 1, price: 5.50 }
+    ],
+    total: 22.50
+  },
+  {
+    id: 'SS-2024002',
+    date: '2024-07-20T14:30:00Z',
+    status: 'Shipped',
+    items: [
+      { productId: '2', name: 'Heirloom Tomatoes', quantity: 3, price: 6.25 },
+      { productId: '4', name: 'Artisanal Sourdough Bread', quantity: 1, price: 7.99 }
+    ],
+    total: 26.74
+  },
+  {
+    id: 'SS-2024003',
+    date: '2024-07-19T09:15:00Z',
+    status: 'Processing',
+    items: [
+      { productId: '5', name: 'Fresh Spinach', quantity: 2, price: 4.50 },
+      { productId: '7', name: 'Whole Milk', quantity: 1, price: 4.75 }
+    ],
+    total: 13.75
+  },
+  {
+    id: 'SS-2024004',
+    date: '2024-07-18T18:00:00Z',
+    status: 'Cancelled',
+    items: [
+      { productId: '6', name: 'Organic Blueberries', quantity: 1, price: 9.00 }
+    ],
+    total: 9.00
+  },
+   {
+    id: 'SS-2024005',
+    date: '2024-06-15T11:00:00Z',
+    status: 'Delivered',
+    items: [
+      { productId: '8', name: 'Rainbow Carrots', quantity: 2, price: 3.99 },
+      { productId: '3', name: 'Farm Fresh Eggs', quantity: 2, price: 5.50 }
+    ],
+    total: 18.98
+  }
 ];
