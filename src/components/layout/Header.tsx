@@ -15,7 +15,7 @@ import {
 import { Menu, ShoppingCart, Heart, User, ChevronDown, Clock, X, Trash2, Minus, Plus, Carrot, Apple, Milk, Fish, Wheat, ToyBrick, Truck, Wrench, Building2, Leaf, Info, Rss, Phone, HelpCircle, AlertTriangle, Tractor } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { useCart } from '@/hooks/useCart';
-import { useWishlist } from '@/hooks/useWishlist';
+import { useWishlist } from '@/hooks/useWishlist.tsx';
 import React, { useState, useEffect } from 'react';
 import { useCountdown } from '@/hooks/use-countdown';
 import { Progress } from '@/components/ui/progress';

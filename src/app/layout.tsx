@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { CartProvider } from '@/hooks/useCart';
+import { WishlistProvider } from '@/hooks/useWishlist.tsx';
 
 export const metadata: Metadata = {
   title: 'SmartSupply Agri',
@@ -23,8 +24,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CartProvider>
-          {children}
-          <Toaster />
+          <WishlistProvider>
+            {children}
+            <Toaster />
+          </WishlistProvider>
         </CartProvider>
       </body>
     </html>

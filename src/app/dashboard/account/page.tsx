@@ -7,7 +7,7 @@ import { ProfileCompletionCard } from '../components/ProfileCompletionCard';
 import { ShoppingCart, Heart, Package, User } from 'lucide-react';
 import { RecentActivity } from '../components/RecentActivity';
 import { useCart } from '@/hooks/useCart';
-import { useWishlist } from '@/hooks/useWishlist';
+import { useWishlist } from '@/hooks/useWishlist.tsx';
 
 
 export default function AccountDashboardPage() {

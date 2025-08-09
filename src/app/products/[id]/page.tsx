@@ -18,7 +18,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Star, Heart, GitCompare, Minus, Plus, ShoppingCart, ShieldCheck, Truck, CalendarDays } from 'lucide-react';
 import { ProductCard } from '@/components/shared/ProductCard';
 import { useCart } from '@/hooks/useCart';
-import { useWishlist } from '@/hooks/useWishlist';
+import { useWishlist } from '@/hooks/useWishlist.tsx';
 import { useCountdown } from '@/hooks/use-countdown';
 
 const Breadcrumbs = ({ product }: { product: Product }) => (

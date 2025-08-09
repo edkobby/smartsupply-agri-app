@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import type { Product } from '@/lib/types';
 import { useToast } from './use-toast';
 
@@ -13,7 +13,17 @@ type WishlistStore = {
   isWishlistReady: boolean;
 };
 
+export const WishlistContext = createContext<WishlistStore | null>(null);
+
 export const useWishlist = (): WishlistStore => {
+  const context = useContext(WishlistContext);
+  if (!context) {
+    throw new Error('useWishlist must be used within a WishlistProvider');
+  }
+  return context;
+};
+
+export const WishlistProvider = ({ children }: { children: ReactNode }) => {
   const [wishlist, setWishlist] = useState<Product[]>([]);
   const [isWishlistReady, setIsWishlistReady] = useState(false);
   const { toast } = useToast();
@@ -59,5 +69,11 @@ export const useWishlist = (): WishlistStore => {
     return wishlist.some(item => item.id === productId);
   }, [wishlist]);
 
-  return { wishlist, toggleWishlist, isInWishlist, wishlistCount: wishlist.length, isWishlistReady };
+  const store: WishlistStore = { wishlist, toggleWishlist, isInWishlist, wishlistCount: wishlist.length, isWishlistReady };
+
+  return (
+    <WishlistContext.Provider value={store}>
+      {children}
+    </WishlistContext.Provider>
+  );
 };
