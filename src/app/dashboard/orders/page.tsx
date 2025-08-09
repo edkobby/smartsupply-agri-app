@@ -27,6 +27,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
+import Link from "next/link";
 
 type OrderStatus = "All" | "Processing" | "Shipped" | "Delivered" | "Cancelled";
 
@@ -90,9 +91,11 @@ export default function OrdersPage() {
                                 </TableCell>
                                 <TableCell className="text-right">₵{order.total.toFixed(2)}</TableCell>
                                 <TableCell className="text-center">
-                                    <Button variant="outline" size="sm">
+                                    <Button variant="outline" size="sm" asChild>
+                                      <Link href={`/dashboard/orders/${order.id}`}>
                                         <Eye className="mr-2 h-4 w-4"/>
                                         View Details
+                                      </Link>
                                     </Button>
                                 </TableCell>
                                 </TableRow>
