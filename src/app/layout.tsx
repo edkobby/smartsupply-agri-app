@@ -22,6 +22,7 @@ export default function RootLayout({
 
   const isAuthPage = segment === '(auth)';
   const isComingSoonPage = segment === 'coming-soon';
+  // We check for dashboard at the page/layout level now, not here.
   const isDashboardPage = segment === 'dashboard';
   
   const showHeaderFooter = !isAuthPage && !isComingSoonPage && !isDashboardPage;
