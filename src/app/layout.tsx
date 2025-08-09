@@ -1,10 +1,7 @@
 
 import type {Metadata} from 'next';
 import './globals.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
-import { NewsletterSection } from '@/components/home/NewsletterSection';
 import { CartProvider } from '@/hooks/useCart';
 
 export const metadata: Metadata = {
@@ -17,16 +14,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const childProps = (children as React.ReactElement)?.props;
-  const segment = childProps?.childProp?.segment;
-
-  const isAuthPage = segment === '(auth)';
-  const isComingSoonPage = segment === 'coming-soon';
-  // We check for dashboard at the page/layout level now, not here.
-  const isDashboardPage = segment === 'dashboard';
-  
-  const showHeaderFooter = !isAuthPage && !isComingSoonPage && !isDashboardPage;
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -36,18 +23,8 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CartProvider>
-            {showHeaderFooter ? (
-               <div className="flex flex-col min-h-screen">
-                  <Header />
-                  <main className="flex-grow">{children}</main>
-                  <NewsletterSection />
-                  <Footer />
-              </div>
-            ) : (
-              <main>{children}</main>
-            )}
-           
-            <Toaster />
+          {children}
+          <Toaster />
         </CartProvider>
       </body>
     </html>

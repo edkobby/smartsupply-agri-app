@@ -7,9 +7,9 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-background lg:flex">
+    <div className="min-h-screen bg-background flex">
       <Sidebar />
-      <main className="flex-1 lg:ml-64">
+      <main className="flex-1">
         <div className="p-4 sm:p-6 lg:p-8">
             {children}
         </div>
