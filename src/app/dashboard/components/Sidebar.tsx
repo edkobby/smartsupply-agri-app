@@ -51,7 +51,7 @@ export const Sidebar = () => {
   return (
     <>
       {/* Mobile Sidebar */}
-      <div className="lg:hidden fixed top-4 left-4 z-50">
+      <div className="lg:hidden p-4 border-b">
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon">
@@ -84,7 +84,7 @@ export const Sidebar = () => {
       </div>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 fixed top-0 left-0 h-screen bg-primary/5 border-r z-40">
+      <aside className="hidden lg:flex flex-col w-64 bg-primary/5 border-r z-40 h-screen sticky top-0">
         <div className="p-4 border-b h-20 flex items-center bg-background">
           <Link href="/">
             <Logo />
