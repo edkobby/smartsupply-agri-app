@@ -3,6 +3,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -29,6 +30,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuLabel,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -40,9 +42,20 @@ import {
   DialogFooter,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, PlusCircle, FileUp, ListFilter, Search } from "lucide-react";
+import { MoreHorizontal, PlusCircle, FileUp, ListFilter, Edit, Trash2, Eye } from "lucide-react";
 import { products } from "@/lib/data";
 import type { Product } from "@/lib/types";
 import { Input } from "@/components/ui/input";
@@ -131,6 +144,35 @@ const AddEditProductDialog = ({ product, children }: { product?: Product | null,
             </DialogContent>
         </Dialog>
     )
+}
+
+const DeleteProductDialog = ({ product, children }: { product: Product, children: React.ReactNode }) => {
+    const { toast } = useToast();
+    const handleDelete = () => {
+        console.log("Deleting product:", product.id);
+        toast({
+            title: "Product Deleted",
+            description: `${product.name} has been removed.`,
+            variant: "destructive",
+        })
+    }
+    return (
+        <AlertDialog>
+            <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        This action cannot be undone. This will permanently delete the product "{product.name}".
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
 }
 
 
@@ -232,11 +274,22 @@ export default function FarmerProductsPage() {
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end">
                                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                            <DropdownMenuItem asChild>
+                                                <Link href={`/products/${product.id}`} target="_blank">
+                                                    <Eye className="mr-2 h-4 w-4"/> View Details
+                                                </Link>
+                                            </DropdownMenuItem>
                                             <AddEditProductDialog product={product}>
-                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
+                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                                    <Edit className="mr-2 h-4 w-4"/> Edit
+                                                </DropdownMenuItem>
                                             </AddEditProductDialog>
-                                            <DropdownMenuItem>View Details</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                                            <DropdownMenuSeparator />
+                                            <DeleteProductDialog product={product}>
+                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:text-destructive">
+                                                    <Trash2 className="mr-2 h-4 w-4"/> Delete
+                                                </DropdownMenuItem>
+                                            </DeleteProductDialog>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>
@@ -251,4 +304,3 @@ export default function FarmerProductsPage() {
     </div>
   );
 }
-
