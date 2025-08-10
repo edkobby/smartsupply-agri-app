@@ -79,3 +79,15 @@ export interface Order {
   items: OrderItem[];
   total: number;
 }
+
+export interface Address {
+  id: string;
+  name: string;
+  street: string;
+  apartment?: string;
+  city: string;
+  state: string;
+  zip: string;
+  phone: string;
+  isDefault: boolean;
+}

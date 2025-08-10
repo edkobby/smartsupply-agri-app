@@ -1,6 +1,6 @@
 
 
-import type { Product, Category, Testimonial, Farm, Brand, BlogPost, Order } from './types';
+import type { Product, Category, Testimonial, Farm, Brand, BlogPost, Order, Address } from './types';
 
 export const categories: Category[] = [
   { id: 'fruits', name: 'Fruits', image: 'https://images.unsplash.com/photo-157435234734_w=400', dataAiHint: 'fruits basket' },
@@ -408,3 +408,27 @@ export const orders: Order[] = [
     total: 18.98
   }
 ];
+
+export const userAddresses: Address[] = [
+    {
+        id: '1',
+        name: 'Jessica',
+        street: '123 Green Way',
+        city: 'Farmville',
+        state: 'AG',
+        zip: '54321',
+        phone: '(123) 456-7890',
+        isDefault: true,
+    },
+    {
+        id: '2',
+        name: 'Jessica',
+        street: '456 Orchard Lane',
+        apartment: 'Apt. B',
+        city: 'Oakdale',
+        state: 'AG',
+        zip: '54322',
+        phone: '(123) 555-0199',
+        isDefault: false,
+    }
+]
