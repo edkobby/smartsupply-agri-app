@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default function ContactPage() {
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="container mx-auto py-16 sm:py-24">
         <div className="text-center mb-12">
             <h1 className="text-4xl font-bold">Contact Us</h1>
             <p className="mt-4 text-lg text-muted-foreground">

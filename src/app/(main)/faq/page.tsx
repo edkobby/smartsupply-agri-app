@@ -31,23 +31,25 @@ const faqs = [
 
 export default function FaqPage() {
   return (
-    <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold">Frequently Asked Questions</h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-                Find answers to common questions about our service, delivery, and products.
-            </p>
+    <div className="container mx-auto py-16 sm:py-24">
+        <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+                <h1 className="text-4xl font-bold">Frequently Asked Questions</h1>
+                <p className="mt-4 text-lg text-muted-foreground">
+                    Find answers to common questions about our service, delivery, and products.
+                </p>
+            </div>
+            <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, index) => (
+                    <AccordionItem key={index} value={`item-${index}`}>
+                        <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
+                        <AccordionContent className="text-base text-muted-foreground">
+                            {faq.answer}
+                        </AccordionContent>
+                    </AccordionItem>
+                ))}
+            </Accordion>
         </div>
-        <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
-                 <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="text-base text-muted-foreground">
-                        {faq.answer}
-                    </AccordionContent>
-                </AccordionItem>
-            ))}
-        </Accordion>
     </div>
   )
 }
