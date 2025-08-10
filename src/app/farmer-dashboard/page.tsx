@@ -5,6 +5,7 @@ import { DollarSign, Package, ShoppingCart, BarChart2 } from 'lucide-react';
 import { WelcomeBanner } from '../dashboard/components/WelcomeBanner';
 import { DashboardStatCard } from '../dashboard/components/DashboardStatCard';
 import { RecentOrders } from "./components/RecentOrders";
+import { SalesChart } from "./components/SalesChart";
 
 export default function FarmerDashboardPage() {
     const farmerName = "Green Valley Organics";
@@ -63,7 +64,7 @@ export default function FarmerDashboardPage() {
                     <RecentOrders />
                 </div>
                 <div className="md:col-span-2">
-                   {/* Placeholder for another component, like a sales chart */}
+                   <SalesChart />
                 </div>
             </div>
 
