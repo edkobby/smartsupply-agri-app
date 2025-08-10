@@ -25,6 +25,8 @@ const sidebarNavItems = [
   { href: '/wishlist', label: 'Wishlist', icon: Heart },
   { href: '/dashboard/addresses', label: 'My Addresses', icon: MapPin },
   { href: '/dashboard/profile', label: 'Edit Profile', icon: User },
+  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
+  { href: '/dashboard/support', label: 'Support', icon: LifeBuoy },
 ];
 
 const SidebarNav = ({ isMobile = false }: { isMobile?: boolean }) => {
@@ -67,15 +69,7 @@ export const Sidebar = () => {
             </SheetHeader>
             <SidebarNav isMobile={true} />
             <div className="absolute bottom-0 w-full p-2 border-t bg-background">
-               <Button variant="ghost" className="w-full justify-start gap-3 text-base">
-                <Settings className="h-5 w-5 text-primary/70" />
-                <span>Settings</span>
-              </Button>
-              <Button variant="ghost" className="w-full justify-start gap-3 text-base">
-                <LifeBuoy className="h-5 w-5 text-primary/70" />
-                <span>Support</span>
-              </Button>
-              <Button variant="ghost" className="w-full justify-start gap-3 text-base font-semibold">
+              <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold">
                 <LogOut className="h-5 w-5 text-destructive" />
                 <span>Logout</span>
               </Button>
@@ -95,14 +89,6 @@ export const Sidebar = () => {
           <SidebarNav />
         </div>
         <div className="p-2 border-t bg-background">
-            <Button variant="ghost" className="w-full justify-start gap-3 text-base">
-                <Settings className="h-5 w-5 text-primary/70" />
-                <span>Settings</span>
-            </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-base">
-                <LifeBuoy className="h-5 w-5 text-primary/70" />
-                <span>Support</span>
-            </Button>
             <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold">
                 <LogOut className="h-5 w-5 text-destructive" />
                 <span>Logout</span>
