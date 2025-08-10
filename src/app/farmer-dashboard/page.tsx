@@ -1,9 +1,9 @@
 
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Package, ShoppingCart, BarChart2 } from 'lucide-react';
-import { StatCard } from "./components/StatCard";
+import { WelcomeBanner } from '../dashboard/components/WelcomeBanner';
+import { DashboardStatCard } from '../dashboard/components/DashboardStatCard';
 import { RecentOrders } from "./components/RecentOrders";
 
 export default function FarmerDashboardPage() {
@@ -11,52 +11,62 @@ export default function FarmerDashboardPage() {
 
     const stats = [
         {
-            title: "Total Sales",
-            value: "₵12,450.00",
-            icon: DollarSign,
+            title: "Total Revenue",
+            value: "₵12,450",
             description: "+20.1% from last month",
-            color: "text-green-600"
+            icon: DollarSign,
+            link: "/farmer-dashboard/analytics",
+            color: "bg-green-100",
+            iconColor: "text-green-600",
         },
         {
-            title: "New Orders",
-            value: "+32",
-            icon: ShoppingCart,
+            title: "Pending Orders",
+            value: "18",
             description: "Awaiting fulfillment",
-            color: "text-orange-600"
+            icon: ShoppingCart,
+            link: "/farmer-dashboard/orders",
+            color: "bg-orange-100",
+            iconColor: "text-orange-600",
         },
         {
-            title: "Active Listings",
+            title: "Active Products",
             value: "45",
+            description: "Currently listed for sale",
             icon: Package,
-            description: "Products currently for sale",
-            color: "text-blue-600"
+            link: "/farmer-dashboard/products",
+            color: "bg-blue-100",
+            iconColor: "text-blue-600",
         },
-        {
+         {
             title: "Product Views",
-            value: "2,105",
-            icon: BarChart2,
+            value: "+2,105",
             description: "In the last 7 days",
-            color: "text-purple-600"
+            icon: BarChart2,
+            link: "/farmer-dashboard/analytics",
+            color: "bg-purple-100",
+            iconColor: "text-purple-600",
         }
     ];
 
     return (
         <div className="space-y-8">
-            <div>
-                <h1 className="text-3xl font-bold text-primary">Welcome, {farmerName}!</h1>
-                <p className="text-muted-foreground">Here's what's happening with your farm today.</p>
-            </div>
+            <WelcomeBanner name={farmerName} />
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {stats.map(stat => (
-                    <StatCard key={stat.title} {...stat} />
+                    <DashboardStatCard key={stat.title} {...stat} />
                 ))}
             </div>
-
-            <div>
-                <h2 className="text-2xl font-bold text-primary mb-4">Recent Orders</h2>
-                <RecentOrders />
+            
+            <div className="grid gap-8 md:grid-cols-5">
+                <div className="md:col-span-3">
+                    <RecentOrders />
+                </div>
+                <div className="md:col-span-2">
+                   {/* Placeholder for another component, like a sales chart */}
+                </div>
             </div>
+
         </div>
     )
 }
