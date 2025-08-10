@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { 
   LayoutDashboard, 
@@ -59,11 +59,12 @@ export const Sidebar = () => {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-64 bg-primary/5">
-            <div className="p-4 border-b bg-background">
-              <Link href="/">
-                <Logo />
-              </Link>
-            </div>
+            <SheetHeader className="p-4 border-b bg-background">
+                <SheetTitle className="sr-only">Dashboard Navigation</SheetTitle>
+                <Link href="/">
+                    <Logo />
+                </Link>
+            </SheetHeader>
             <SidebarNav isMobile={true} />
             <div className="absolute bottom-0 w-full p-2 border-t bg-background">
                <Button variant="ghost" className="w-full justify-start gap-3 text-base">
