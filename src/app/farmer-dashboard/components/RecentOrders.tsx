@@ -21,7 +21,7 @@ const orders = [
   {
     customer: {
         name: "John Doe",
-        avatar: "https://i.pravatar.cc/150?u=john-doe"
+        avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop"
     },
     product: "Organic Strawberries",
     amount: "₵125.50",
@@ -31,7 +31,7 @@ const orders = [
   {
     customer: {
         name: "Jane Smith",
-        avatar: "https://i.pravatar.cc/150?u=jane-smith"
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop"
     },
     product: "Heirloom Tomatoes (x5)",
     amount: "₵45.00",
@@ -41,7 +41,7 @@ const orders = [
   {
     customer: {
         name: "Sam Wilson",
-        avatar: "https://i.pravatar.cc/150?u=sam-wilson"
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop"
     },
     product: "Farm Fresh Eggs (x3)",
     amount: "₵89.90",
@@ -51,7 +51,7 @@ const orders = [
    {
     customer: {
         name: "Alice Brown",
-        avatar: "https://i.pravatar.cc/150?u=alice-brown"
+        avatar: "https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=400&auto=format&fit=crop"
     },
     product: "Artisanal Sourdough Bread",
     amount: "₵21.00",
