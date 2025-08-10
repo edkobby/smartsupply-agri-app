@@ -55,8 +55,8 @@ export function Footer() {
                 <div>
                     <h3 className="font-semibold text-lg mb-4 text-primary">My Account</h3>
                     <ul className="space-y-3 text-base text-muted-foreground">
-                        <li><Link href="/dashboard" className="hover:text-primary">My Account</Link></li>
-                        <li><Link href="/orders" className="hover:text-primary">Order History</Link></li>
+                        <li><Link href="/dashboard/account" className="hover:text-primary">My Account</Link></li>
+                        <li><Link href="/dashboard/orders" className="hover:text-primary">Order History</Link></li>
                         <li><Link href="/cart" className="hover:text-primary">Shopping Cart</Link></li>
                         <li><Link href="/wishlist" className="hover:text-primary">Wishlist</Link></li>
                     </ul>
@@ -66,16 +66,16 @@ export function Footer() {
                     <ul className="space-y-3 text-base text-muted-foreground">
                         <li><Link href="/faq" className="hover:text-primary">Help Center</Link></li>
                         <li><Link href="#" className="hover:text-primary">Track Your Order</Link></li>
-                        <li><Link href="#" className="hover:text-primary">Shipping & Delivery</Link></li>
+                        <li><Link href="/delivery-services" className="hover:text-primary">Shipping & Delivery</Link></li>
                         <li><Link href="#" className="hover:text-primary">Returns</Link></li>
                     </ul>
                 </div>
                  <div>
                     <h3 className="font-semibold text-lg mb-4 text-primary">For Farmers</h3>
                      <ul className="space-y-3 text-base text-muted-foreground">
-                        <li><Link href="#" className="hover:text-primary">Become a Partner</Link></li>
-                        <li><Link href="#" className="hover:text-primary">Farmer Tools</Link></li>
-                        <li><Link href="#" className="hover:text-primary">Affiliate Program</Link></li>
+                        <li><Link href="/services" className="hover:text-primary">Become a Partner</Link></li>
+                        <li><Link href="/services" className="hover:text-primary">Farmer Tools</Link></li>
+                        <li><Link href="/about" className="hover:text-primary">Affiliate Program</Link></li>
                     </ul>
                 </div>
             </div>
@@ -96,4 +96,3 @@ export function Footer() {
     </footer>
   );
 }
-
