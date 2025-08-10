@@ -1,14 +1,23 @@
 
 "use client"
 
+import React from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 
 export const EquipmentRentalHero = () => {
+    const [isClient, setIsClient] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     const scrollToCategories = () => {
-        const categoriesGrid = document.getElementById('equipment-categories');
-        if (categoriesGrid) {
-            categoriesGrid.scrollIntoView({ behavior: 'smooth' });
+        if (typeof window !== 'undefined') {
+            const categoriesGrid = document.getElementById('equipment-categories');
+            if (categoriesGrid) {
+                categoriesGrid.scrollIntoView({ behavior: 'smooth' });
+            }
         }
     }
 
@@ -41,12 +50,14 @@ export const EquipmentRentalHero = () => {
                     </Button>
                 </div>
             </div>
-             <div 
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 cursor-pointer animate-bounce"
-                onClick={scrollToCategories}
-            >
-                <ArrowDown className="h-8 w-8 text-white/80" />
-            </div>
+             {isClient && (
+                <div 
+                    className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 cursor-pointer animate-bounce"
+                    onClick={scrollToCategories}
+                >
+                    <ArrowDown className="h-8 w-8 text-white/80" />
+                </div>
+             )}
         </section>
     );
 };
