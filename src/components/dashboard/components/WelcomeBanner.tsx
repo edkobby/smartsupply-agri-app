@@ -15,6 +15,7 @@ export const WelcomeBanner = ({ name }: WelcomeBannerProps) => {
           alt="Fresh produce background"
           fill
           className="object-cover"
+          priority
           data-ai-hint="fresh produce"
         />
         <div className="absolute inset-0 bg-primary/70 backdrop-blur-sm"></div>

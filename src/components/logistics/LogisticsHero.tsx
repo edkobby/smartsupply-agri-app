@@ -24,7 +24,8 @@ export const LogisticsHero = () => {
                     data-ai-hint="team loading goods"
                 />
             </div>
-            <div className="absolute inset-0 bg-black/60 z-10"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[--primary] via-transparent to-transparent opacity-70 z-10"></div>
+            <div className="absolute inset-0 bg-black/40 z-10"></div>
             <div className="relative z-20 text-center px-4 animate-fade-in-up">
                 <h1 className="text-4xl md:text-6xl font-bold mt-4 tracking-tight">End-to-End Logistics, Handled by SmartSupply</h1>
                 <p className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-gray-200">

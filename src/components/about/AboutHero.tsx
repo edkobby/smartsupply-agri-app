@@ -13,7 +13,8 @@ export const AboutHero = () => (
             <source src="https://assets.mixkit.co/videos/preview/mixkit-a-tractor-plowing-a-field-444-large.mp4" type="video/mp4" />
             Your browser does not support the video tag.
         </video>
-        <div className="absolute inset-0 bg-black/60 z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[--primary] via-transparent to-transparent opacity-70 z-10"></div>
+        <div className="absolute inset-0 bg-black/40 z-10"></div>
         <div className="relative z-20 text-center px-4 animate-fade-in-up">
             <span className="text-sm font-bold tracking-widest uppercase text-accent">
                 SMARTSUPPLY COMPANY
