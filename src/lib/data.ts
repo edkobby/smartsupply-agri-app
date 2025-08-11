@@ -436,7 +436,7 @@ export const userAddresses: Address[] = [
 
 export const heroSlides: HeroSlide[] = [
   {
-    image: 'https://images.unsplash.com/photo-1619566636858-58a745811d21?q=80&w=2940&auto=format&fit=crop',
+    image: '/images/hero/imgi_5_african-man-harvesting-vegetables_23-2151441271-min.jpg',
     alt: 'A farmer in a lush green field holding a crate of fresh vegetables',
     hint: 'farmer fresh vegetables',
     badge: 'FARM-FRESH DAILY',
@@ -452,7 +452,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1601252323199-18c0cd15a31a?q=80&w=2832&auto=format&fit=crop',
+    image: '/images/hero/slide2.jpg',
     alt: 'A vibrant assortment of fresh fruits',
     hint: 'fresh fruits',
     badge: 'SWEET & JUICY',
@@ -468,7 +468,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1505672203323-915e8b4d82f7?q=80&w=2940&auto=format&fit=crop',
+    image: '/images/hero/slide3.jpg',
     alt: 'A field of golden grain ready for harvest',
     hint: 'grain field',
     badge: 'HEART OF THE HARVEST',
@@ -484,7 +484,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2940&auto=format&fit=crop',
+    image: '/images/hero/slide4.jpg',
     alt: 'A basket filled with fresh organic produce',
     hint: 'organic produce',
     badge: 'CERTIFIED ORGANIC',
@@ -500,7 +500,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1586201375822-52c674c5e8b4?q=80&w=2940&auto=format&fit=crop',
+    image: '/images/hero/slide5.jpg',
     alt: 'A person holding a handful of quality seeds',
     hint: 'seeds planting',
     badge: 'FOR OUR FARMERS',
@@ -516,7 +516,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1615114811284-956662d93704?q=80&w=2940&auto=format&fit=crop',
+    image: '/images/hero/slide6.jpg',
     alt: 'Bags of fertilizer stacked neatly',
     hint: 'fertilizer bags',
     badge: 'FARM ESSENTIALS',
@@ -532,7 +532,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
    {
-    image: 'https://images.unsplash.com/photo-1621443431955-8a27488c9462?q=80&w=2940&auto=format&fit=crop',
+    image: '/images/hero/slide7.jpg',
     alt: 'Farming tools organized in a workshop',
     hint: 'farming tools',
     badge: 'TOOLS & EQUIPMENT',
