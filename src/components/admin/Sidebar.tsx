@@ -32,6 +32,7 @@ import {
 import { ScrollArea } from '../ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { useState } from 'react';
+import { useSidebar } from '../ui/sidebar';
 
 const sidebarNavItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -83,7 +84,7 @@ const sidebarNavItems = [
 ];
 
 
-const SidebarNav = ({ isMobile = false }: { isMobile?: boolean }) => {
+const SidebarNav = () => {
   const pathname = usePathname();
   const [openCollapsibles, setOpenCollapsibles] = useState<string[]>(['Management', 'Logistics', 'Financials', 'Support', 'Settings']);
 
@@ -141,33 +142,31 @@ const SidebarNav = ({ isMobile = false }: { isMobile?: boolean }) => {
 };
 
 export const AdminSidebar = () => {
-  return (
-    <>
-      {/* Mobile Sidebar */}
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button variant="outline" size="icon" className="lg:hidden fixed top-4 left-4 z-50">
-            <Menu className="h-6 w-6" />
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="p-0 w-72 bg-white">
-            <SheetHeader className="p-4 border-b">
-                <SheetTitle className="sr-only">Admin Navigation Menu</SheetTitle>
-                <Link href="/admin/dashboard">
-                    <Logo />
-                </Link>
-            </SheetHeader>
-            <SidebarNav isMobile={true} />
-            <div className="absolute bottom-0 w-full p-2 border-t bg-gray-50">
-              <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-destructive hover:text-destructive">
-                <LogOut className="h-5 w-5" />
-                <span>Logout</span>
-              </Button>
-            </div>
-        </SheetContent>
-      </Sheet>
+    const { isMobile, openMobile, setOpenMobile } = useSidebar();
 
-      {/* Desktop Sidebar */}
+    if (isMobile) {
+        return (
+             <Sheet open={openMobile} onOpenChange={setOpenMobile}>
+                <SheetContent side="left" className="p-0 w-72 bg-white">
+                    <SheetHeader className="p-4 border-b">
+                         <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
+                        <Link href="/admin/dashboard">
+                            <Logo />
+                        </Link>
+                    </SheetHeader>
+                    <SidebarNav />
+                    <div className="absolute bottom-0 w-full p-2 border-t bg-gray-50">
+                    <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-destructive hover:text-destructive">
+                        <LogOut className="h-5 w-5" />
+                        <span>Logout</span>
+                    </Button>
+                    </div>
+                </SheetContent>
+            </Sheet>
+        )
+    }
+
+  return (
       <aside className="hidden lg:flex flex-col w-72 bg-white border-r h-screen sticky top-0">
         <div className="p-4 border-b h-16 flex items-center">
           <Link href="/admin/dashboard">
@@ -184,6 +183,5 @@ export const AdminSidebar = () => {
             </Button>
         </div>
       </aside>
-    </>
   );
 };
