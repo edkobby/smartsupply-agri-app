@@ -61,7 +61,6 @@ const sidebarNavItems = [
     icon: Banknote,
     subItems: [
         { href: '/admin/financials/revenue-reports', label: 'Revenue Reports', icon: FileBarChart },
-        { href: '/admin/financials/commission-reports', label: 'Commission Reports', icon: FileBarChart },
         { href: '/admin/financials/payouts', label: 'Payouts to Farmers', icon: HandCoins },
     ]
   },
@@ -94,7 +93,7 @@ const SidebarNav = () => {
     );
   }
 
-  const navLinkClasses = "w-full justify-start gap-3 h-10 text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent transition-colors duration-200 ease-in-out";
+  const navLinkClasses = "w-full justify-start gap-3 h-10 text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent transition-colors duration-200 ease-in-out rounded-md";
   const activeLinkClasses = "bg-sidebar-accent text-sidebar-accent-foreground font-semibold";
   const collapsibleTriggerClasses = "w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground";
 
@@ -106,7 +105,7 @@ const SidebarNav = () => {
             item.subItems ? (
                 <Collapsible key={item.label} open={openCollapsibles.includes(item.label)} onOpenChange={() => toggleCollapsible(item.label)}>
                     <CollapsibleTrigger asChild>
-                        <Button variant={'ghost'} className={cn(collapsibleTriggerClasses, "hover:bg-sidebar-accent/20")}>
+                        <Button variant={'ghost'} className={cn(collapsibleTriggerClasses, "hover:bg-sidebar-accent/20 rounded-md")}>
                             <item.icon className="h-5 w-5" />
                             {item.label}
                             <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", openCollapsibles.includes(item.label) && 'rotate-180')}/>
@@ -146,22 +145,34 @@ const SidebarNav = () => {
 export const AdminSidebar = () => {
     const { isMobile, openMobile, setOpenMobile } = useSidebar();
 
+    const SidebarContent = () => (
+        <>
+            <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
+                <Link href="/admin/dashboard">
+                    <Logo className="[&>span]:text-white" />
+                </Link>
+            </div>
+            <div className="flex-grow">
+                <SidebarNav />
+            </div>
+            <div className="p-2 border-t border-sidebar-border">
+                <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent rounded-md">
+                    <LogOut className="h-5 w-5" />
+                    <span>Logout</span>
+                </Button>
+            </div>
+        </>
+    );
+
     if (isMobile) {
         return (
              <Sheet open={openMobile} onOpenChange={setOpenMobile}>
                 <SheetContent side="left" className="p-0 w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground">
-                    <SheetHeader className="p-4 border-b border-sidebar-border">
+                    <SheetHeader>
                          <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
-                        <Link href="/admin/dashboard">
-                            <Logo className="[&>span]:text-white"/>
-                        </Link>
                     </SheetHeader>
-                    <SidebarNav />
-                    <div className="absolute bottom-0 w-full p-2 border-t border-sidebar-border">
-                    <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent">
-                        <LogOut className="h-5 w-5" />
-                        <span>Logout</span>
-                    </Button>
+                    <div className="flex flex-col h-full">
+                        <SidebarContent />
                     </div>
                 </SheetContent>
             </Sheet>
@@ -170,20 +181,7 @@ export const AdminSidebar = () => {
 
   return (
       <aside className="hidden lg:flex flex-col w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground border-r border-sidebar-border h-screen sticky top-0 shadow-lg">
-        <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
-          <Link href="/admin/dashboard">
-            <Logo className="[&>span]:text-white" />
-          </Link>
-        </div>
-        <div className="flex-grow">
-          <SidebarNav />
-        </div>
-        <div className="p-2 border-t border-sidebar-border">
-            <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent">
-                <LogOut className="h-5 w-5" />
-                <span>Logout</span>
-            </Button>
-        </div>
+        <SidebarContent />
       </aside>
   );
 };
