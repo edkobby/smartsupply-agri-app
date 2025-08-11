@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { 
   LayoutDashboard, 
@@ -25,7 +25,8 @@ import {
   HandCoins,
   Ticket,
   Shield,
-  UserCog
+  UserCog,
+  Menu
 } from 'lucide-react';
 import { ScrollArea } from '../ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
@@ -145,12 +146,11 @@ export const AdminSidebar = () => {
 
     const SidebarContent = () => (
         <div className="flex flex-col h-full">
-            <SheetHeader className="p-4 border-b border-sidebar-border h-16 flex items-center">
+            <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
                 <Link href="/admin/dashboard">
                     <Logo className="[&>span]:text-white" />
                 </Link>
-                <SheetTitle className="sr-only">Admin Navigation Menu</SheetTitle>
-            </SheetHeader>
+            </div>
             <div className="flex-grow">
                 <SidebarNav />
             </div>
@@ -171,7 +171,21 @@ export const AdminSidebar = () => {
             
             <Sheet open={isSidebarOpen} onOpenChange={setSidebarOpen}>
                 <SheetContent side="left" className="p-0 w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground lg:hidden">
-                    <SidebarContent />
+                    <SheetHeader className="p-4 border-b border-sidebar-border h-16 flex flex-row items-center">
+                        <Link href="/admin/dashboard">
+                            <Logo className="[&>span]:text-white" />
+                        </Link>
+                        <SheetTitle className="sr-only">Admin Navigation Menu</SheetTitle>
+                    </SheetHeader>
+                    <div className="flex-grow">
+                        <SidebarNav />
+                    </div>
+                    <div className="p-2 border-t border-sidebar-border">
+                        <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent rounded-md">
+                            <LogOut className="h-5 w-5" />
+                            <span>Logout</span>
+                        </Button>
+                    </div>
                 </SheetContent>
             </Sheet>
         </>
