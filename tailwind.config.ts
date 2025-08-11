@@ -57,7 +57,8 @@ export default {
           '5': 'hsl(var(--chart-5))',
         },
         sidebar: {
-          DEFAULT: 'hsl(var(--sidebar-background))',
+          start: 'hsl(var(--sidebar-start))',
+          end: 'hsl(var(--sidebar-end))',
           foreground: 'hsl(var(--sidebar-foreground))',
           accent: {
             DEFAULT: 'hsl(var(--sidebar-accent))',

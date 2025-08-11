@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { 
   LayoutDashboard, 
@@ -94,9 +94,9 @@ const SidebarNav = () => {
     );
   }
 
-  const navLinkClasses = "w-full justify-start gap-3 h-10 text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/10";
-  const activeLinkClasses = "bg-sidebar-accent/20 text-sidebar-foreground font-semibold";
-  const collapsibleTriggerClasses = "w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground/80 hover:text-sidebar-foreground";
+  const navLinkClasses = "w-full justify-start gap-3 h-10 text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent transition-colors duration-200 ease-in-out";
+  const activeLinkClasses = "bg-sidebar-accent text-sidebar-accent-foreground font-semibold";
+  const collapsibleTriggerClasses = "w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground";
 
 
   return (
@@ -106,7 +106,7 @@ const SidebarNav = () => {
             item.subItems ? (
                 <Collapsible key={item.label} open={openCollapsibles.includes(item.label)} onOpenChange={() => toggleCollapsible(item.label)}>
                     <CollapsibleTrigger asChild>
-                        <Button variant={'ghost'} className={collapsibleTriggerClasses}>
+                        <Button variant={'ghost'} className={cn(collapsibleTriggerClasses, "hover:bg-sidebar-accent/20")}>
                             <item.icon className="h-5 w-5" />
                             {item.label}
                             <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", openCollapsibles.includes(item.label) && 'rotate-180')}/>
@@ -149,7 +149,7 @@ export const AdminSidebar = () => {
     if (isMobile) {
         return (
              <Sheet open={openMobile} onOpenChange={setOpenMobile}>
-                <SheetContent side="left" className="p-0 w-72 bg-sidebar text-sidebar-foreground">
+                <SheetContent side="left" className="p-0 w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground">
                     <SheetHeader className="p-4 border-b border-sidebar-border">
                          <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
                         <Link href="/admin/dashboard">
@@ -158,7 +158,7 @@ export const AdminSidebar = () => {
                     </SheetHeader>
                     <SidebarNav />
                     <div className="absolute bottom-0 w-full p-2 border-t border-sidebar-border">
-                    <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/10">
+                    <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent">
                         <LogOut className="h-5 w-5" />
                         <span>Logout</span>
                     </Button>
@@ -169,7 +169,7 @@ export const AdminSidebar = () => {
     }
 
   return (
-      <aside className="hidden lg:flex flex-col w-72 bg-sidebar text-sidebar-foreground border-r border-sidebar-border h-screen sticky top-0 shadow-lg">
+      <aside className="hidden lg:flex flex-col w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground border-r border-sidebar-border h-screen sticky top-0 shadow-lg">
         <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
           <Link href="/admin/dashboard">
             <Logo className="[&>span]:text-white" />
@@ -179,7 +179,7 @@ export const AdminSidebar = () => {
           <SidebarNav />
         </div>
         <div className="p-2 border-t border-sidebar-border">
-            <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/10">
+            <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent">
                 <LogOut className="h-5 w-5" />
                 <span>Logout</span>
             </Button>
