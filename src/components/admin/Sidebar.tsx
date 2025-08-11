@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { 
   LayoutDashboard, 
@@ -151,11 +151,12 @@ export const AdminSidebar = () => {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="p-0 w-72 bg-white">
-            <div className="p-4 border-b">
+            <SheetHeader className="p-4 border-b">
+                <SheetTitle className="sr-only">Admin Navigation Menu</SheetTitle>
                 <Link href="/admin/dashboard">
                     <Logo />
                 </Link>
-            </div>
+            </SheetHeader>
             <SidebarNav isMobile={true} />
             <div className="absolute bottom-0 w-full p-2 border-t bg-gray-50">
               <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-destructive hover:text-destructive">
