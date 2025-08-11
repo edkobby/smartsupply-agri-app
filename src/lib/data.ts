@@ -3,8 +3,8 @@
 import type { Product, Category, Testimonial, Farm, Brand, BlogPost, Order, Address, HeroSlide } from './types';
 
 export const categories: Category[] = [
-  { id: 'fruits', name: 'Fruits', image: 'https://placehold.co/80x80.png', dataAiHint: 'fruits basket' },
-  { id: 'vegetables', name: 'Vegetables', image: 'https://placehold.co/80x80.png', dataAiHint: 'vegetable crate' },
+  { id: 'fruits', name: 'Fruits', image: '/images/hero/fruit1.jpeg', dataAiHint: 'fruits basket' },
+  { id: 'vegetables', name: 'Vegetables', image: '/images/hero/vege1.jpg', dataAiHint: 'vegetable crate' },
   { id: 'dairy-eggs', name: 'Dairy & Eggs', image: 'https://placehold.co/80x80.png', dataAiHint: 'milk eggs' },
   { id: 'meat-seafood', name: 'Meat & Seafood', image: 'https://placehold.co/80x80.png', dataAiHint: 'fresh meat' },
   { id: 'bakery', name: 'Bakery', image: 'https://placehold.co/80x80.png', dataAiHint: 'fresh bread' },
@@ -436,7 +436,7 @@ export const userAddresses: Address[] = [
 
 export const heroSlides: HeroSlide[] = [
   {
-    image: '/images/hero/imgi_5_african-man-harvesting-vegetables_23-2151441271-min.jpg',
+    image: '/images/hero/farmer2.jpg',
     alt: 'A farmer in a lush green field holding a crate of fresh vegetables',
     hint: 'farmer fresh vegetables',
     badge: 'FARM-FRESH DAILY',
@@ -452,7 +452,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: '/images/hero/slide2.jpg',
+    image: '/images/hero/imgi_2_mixed-fruits-with-apple-banana-orange-other_74190-938-min.jpg',
     alt: 'A vibrant assortment of fresh fruits',
     hint: 'fresh fruits',
     badge: 'SWEET & JUICY',
@@ -468,7 +468,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: '/images/hero/slide3.jpg',
+    image: '/images/hero/imgi_5_combine-harvester-working-wheat-field_342744-508-min.jpg',
     alt: 'A field of golden grain ready for harvest',
     hint: 'grain field',
     badge: 'HEART OF THE HARVEST',
@@ -484,7 +484,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: '/images/hero/slide4.jpg',
+    image: '/images/hero/imgi_32_vegetables-herbs-basket_23-2147694078-min.jpg',
     alt: 'A basket filled with fresh organic produce',
     hint: 'organic produce',
     badge: 'CERTIFIED ORGANIC',
@@ -500,7 +500,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: '/images/hero/slide5.jpg',
+    image: '/images/hero/imgi_1_paddy-hands-men-with-paddy_1150-17231-min.jpg',
     alt: 'A person holding a handful of quality seeds',
     hint: 'seeds planting',
     badge: 'FOR OUR FARMERS',
@@ -516,7 +516,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    image: '/images/hero/slide6.jpg',
+    image: '/images/hero/imgi_45_stack-hemp-sacks-rice_51195-2531-min.jpg',
     alt: 'Bags of fertilizer stacked neatly',
     hint: 'fertilizer bags',
     badge: 'FARM ESSENTIALS',
@@ -532,7 +532,7 @@ export const heroSlides: HeroSlide[] = [
     },
   },
    {
-    image: '/images/hero/slide7.jpg',
+    image: '/images/hero/imgi_4_composition-garden-tools_93675-131214-min.jpg',
     alt: 'Farming tools organized in a workshop',
     hint: 'farming tools',
     badge: 'TOOLS & EQUIPMENT',

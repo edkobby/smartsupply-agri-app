@@ -41,11 +41,11 @@ export function HeroSection() {
                   alt={slide.alt}
                   fill
                   objectFit="cover"
-                  className="brightness-50"
+                  className=""
                   priority={index === 0}
                   data-ai-hint={slide.hint}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent"></div>
                 <div className="container mx-auto px-4 relative z-10">
                   <div className="max-w-2xl">
                     <div className="inline-block bg-accent text-white font-semibold py-1 px-3 rounded-md text-sm mb-4 animate-fade-in-up">
