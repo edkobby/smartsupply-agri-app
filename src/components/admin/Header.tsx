@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useSidebar } from "@/components/ui/sidebar";
+import { ThemeToggle } from "../shared/ThemeToggle";
 
 export function AdminHeader() {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <header className="flex h-16 items-center gap-4 border-b bg-white px-6 sticky top-0 z-30">
+    <header className="flex h-16 items-center gap-4 border-b bg-white px-6 sticky top-0 z-30 dark:bg-card">
         <Button
           variant="ghost"
           size="icon"
@@ -24,10 +25,11 @@ export function AdminHeader() {
 
       <div className="relative flex-1">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search..." className="pl-9 bg-gray-100/70 border-0" />
+        <Input placeholder="Search..." className="pl-9 bg-gray-100/70 border-0 dark:bg-background" />
       </div>
 
       <div className="flex items-center gap-2">
+        <ThemeToggle />
         <Button variant="ghost" size="icon" className="relative">
           <Bell className="h-5 w-5" />
           <span className="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
