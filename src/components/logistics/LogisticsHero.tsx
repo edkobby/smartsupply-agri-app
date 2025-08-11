@@ -16,7 +16,7 @@ export const LogisticsHero = () => {
         <section className="relative h-[80vh] flex items-center justify-center text-white overflow-hidden">
             <div className="absolute inset-0 z-0">
                  <Image
-                    src="https://images.unsplash.com/photo-1578574577315-3f160d005795?q=80&w=2940&auto=format&fit=crop"
+                    src="https://placehold.co/1920x1080.png"
                     alt="Logistics team coordinating"
                     fill
                     className="object-cover"

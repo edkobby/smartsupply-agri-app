@@ -16,7 +16,7 @@ export const PackagingHero = () => {
         <section className="relative h-[70vh] flex items-center justify-center text-white overflow-hidden">
             <div className="absolute inset-0 z-0">
                  <Image
-                    src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=2940&auto=format&fit=crop"
+                    src="https://placehold.co/1920x1080.png"
                     alt="Packaged farm produce"
                     fill
                     className="object-cover"

@@ -30,6 +30,7 @@ export const ServicesHero = () => {
                 playsInline
                 className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
             >
+                {/* You can replace this with your own video file */}
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-drone-shot-of-a-huge-vineyard-23588-large.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
             </video>

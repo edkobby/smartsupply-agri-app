@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const campaigns = [
   {
-    image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=600&auto=format&fit=crop",
+    image: "https://placehold.co/150x150.png",
     title: "Fresh Vegetables",
     subtitle: "UPTO 35% OFF",
     link: "/products?category=vegetables",
@@ -13,7 +13,7 @@ const campaigns = [
     dataAiHint: "fresh vegetables"
   },
   {
-    image: "https://images.unsplash.com/photo-1619566636858-58a745811d21?q=80&w=600&auto=format&fit=crop",
+    image: "https://placehold.co/150x150.png",
     title: "Fresh Fruits",
     subtitle: "UPTO 25% OFF",
     link: "/products?category=fruits",
@@ -22,7 +22,7 @@ const campaigns = [
     dataAiHint: "fresh fruits"
   },
   {
-    image: "https://images.unsplash.com/photo-1628088062854-37a1e856373b?q=80&w=600&auto=format&fit=crop",
+    image: "https://placehold.co/150x150.png",
     title: "Farm Dairy",
     subtitle: "UPTO 45% OFF",
     link: "/products?category=dairy-eggs",
@@ -31,7 +31,7 @@ const campaigns = [
     dataAiHint: "dairy products"
   },
   {
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600&auto=format&fit=crop",
+    image: "https://placehold.co/150x150.png",
     title: "Organic Food",
     subtitle: "UPTO 55% OFF",
     link: "/products?category=organic",

@@ -35,7 +35,8 @@ export default function ComingSoonPage() {
     <div className="relative min-h-screen flex flex-col items-center justify-center bg-primary text-white p-4 overflow-hidden">
         <div 
             className="absolute inset-0 bg-cover bg-center opacity-20" 
-            style={{backgroundImage: "url('https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1974&auto=format&fit=crop')"}}
+            style={{backgroundImage: "url('https://placehold.co/1920x1080.png')"}}
+            data-ai-hint="farm field"
         ></div>
         <div className="absolute inset-0 bg-primary/60"></div>
 

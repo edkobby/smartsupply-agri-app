@@ -22,6 +22,7 @@ export const DeliveryHero = () => {
                 playsInline
                 className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
             >
+                {/* You can replace this with your own video file */}
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-man-working-at-a-shipping-center-4186-large.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
             </video>

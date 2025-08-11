@@ -7,37 +7,37 @@ import { ArrowRight } from 'lucide-react';
 const transportItems = [
     {
         title: "Fruits & Vegetables",
-        image: "https://images.unsplash.com/photo-1597362925123-77861d3fbac8?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         link: "#",
         dataAiHint: "fresh vegetables"
     },
     {
         title: "Grains & Cereals",
-        image: "https://images.unsplash.com/photo-1505672203323-915e8b4d82f7?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         link: "#",
         dataAiHint: "grain field"
     },
     {
         title: "Packaged & Labeled Goods",
-        image: "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         link: "#",
         dataAiHint: "packaged goods"
     },
     {
         title: "Livestock",
-        image: "https://images.unsplash.com/photo-1592205193012-424a91901173?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         link: "#",
         dataAiHint: "cattle truck"
     },
     {
         title: "Dairy & Eggs",
-        image: "https://images.unsplash.com/photo-1628088062854-37a1e856373b?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         link: "#",
         dataAiHint: "dairy products"
     },
     {
         title: "Farming Equipment",
-        image: "https://images.unsplash.com/photo-1594745561081-35618ac6a64e?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         link: "#",
         dataAiHint: "farm machinery"
     }

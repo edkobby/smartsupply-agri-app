@@ -11,7 +11,7 @@ export const WelcomeBanner = ({ name }: WelcomeBannerProps) => {
     <div className="relative rounded-xl overflow-hidden p-8 flex items-center min-h-[200px] text-white">
       <div className="absolute inset-0 z-0">
         <Image 
-          src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=2940&auto=format&fit=crop"
+          src="https://placehold.co/1200x400.png"
           alt="Fresh produce background"
           fill
           className="object-cover"

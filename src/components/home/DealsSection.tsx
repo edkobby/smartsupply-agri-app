@@ -13,7 +13,7 @@ import Autoplay from 'embla-carousel-autoplay';
 
 const bannerSlides = [
     {
-        image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         alt: "Fresh vegetables",
         hint: "fresh vegetables",
         title: "Summer Harvest Deals",
@@ -21,7 +21,7 @@ const bannerSlides = [
         link: "/products?tag=sale",
     },
     {
-        image: "https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         alt: "Fresh fruits",
         hint: "fresh fruits",
         title: "Juicy Fruit Bonanza",
@@ -29,7 +29,7 @@ const bannerSlides = [
         link: "/products?category=fruits",
     },
      {
-        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800&auto=format&fit=crop",
+        image: "https://placehold.co/800x800.png",
         alt: "Organic produce",
         hint: "organic produce",
         title: "Go Organic",
