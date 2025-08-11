@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ArrowUp, ArrowDown, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -34,9 +35,6 @@ export const StatCard = ({ title, value, percentage, trend, period, icon: Icon }
                 {Math.abs(percentage)}%
             </span>
             <span className="text-muted-foreground">{period}</span>
-             <Link href="#" className="ml-auto text-primary font-semibold hover:underline">
-                View More
-            </Link>
         </div>
       </CardContent>
     </Card>

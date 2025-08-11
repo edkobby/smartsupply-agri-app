@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -16,7 +17,17 @@ import {
   Settings,
   LogOut,
   Menu,
-  ChevronDown
+  ChevronDown,
+  FileCheck2,
+  Truck,
+  Route,
+  TriangleAlert,
+  FileBarChart,
+  Banknote,
+  HandCoins,
+  Ticket,
+  Shield,
+  UserCog
 } from 'lucide-react';
 import { ScrollArea } from '../ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
@@ -32,15 +43,49 @@ const sidebarNavItems = [
         { href: '/admin/farmers', label: 'Farmers', icon: Tractor },
         { href: '/admin/products', label: 'Products', icon: Package },
         { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
+        { href: '/admin/storefront-requests', label: 'Storefront Requests', icon: FileCheck2 },
     ]
   },
-  { href: '/admin/analytics', label: 'Analytics', icon: AreaChart },
+  { 
+    label: 'Logistics',
+    icon: Truck,
+    subItems: [
+        { href: '/admin/logistics/active-deliveries', label: 'Active Deliveries', icon: Truck },
+        { href: '/admin/logistics/routes', label: 'Routes', icon: Route },
+        { href: '/admin/logistics/delivery-issues', label: 'Delivery Issues', icon: TriangleAlert },
+    ]
+  },
+    { 
+    label: 'Financials',
+    icon: Banknote,
+    subItems: [
+        { href: '/admin/financials/revenue-reports', label: 'Revenue Reports', icon: FileBarChart },
+        { href: '/admin/financials/commission-reports', label: 'Commission Reports', icon: FileBarChart },
+        { href: '/admin/financials/payouts', label: 'Payouts to Farmers', icon: HandCoins },
+    ]
+  },
+  { 
+    label: 'Support',
+    icon: Ticket,
+    subItems: [
+        { href: '/admin/support/customer-tickets', label: 'Customer Tickets', icon: Ticket },
+        { href: '/admin/support/farmer-tickets', label: 'Farmer Tickets', icon: Ticket },
+    ]
+  },
+  { 
+    label: 'Settings',
+    icon: UserCog,
+    subItems: [
+        { href: '/admin/settings/roles', label: 'User Roles', icon: Shield },
+        { href: '/admin/settings/permissions', label: 'Permissions', icon: UserCog },
+    ]
+  },
 ];
 
 
 const SidebarNav = ({ isMobile = false }: { isMobile?: boolean }) => {
   const pathname = usePathname();
-  const [openCollapsibles, setOpenCollapsibles] = useState<string[]>(['Management']);
+  const [openCollapsibles, setOpenCollapsibles] = useState<string[]>(['Management', 'Logistics', 'Financials', 'Support', 'Settings']);
 
   const toggleCollapsible = (label: string) => {
     setOpenCollapsibles(prev => 

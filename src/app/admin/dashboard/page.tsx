@@ -1,69 +1,78 @@
+
 import { StatCard } from "@/components/admin/StatCard";
-import { PerformanceChart } from "@/components/admin/PerformanceChart";
-import { ConversionsChart } from "@/components/admin/ConversionsChart";
-import { SessionByBrowser } from "@/components/admin/SessionByBrowser";
-import { SessionsByCountry } from "@/components/admin/SessionsByCountry";
-import { TopPages } from "@/components/admin/TopPages";
+import { SalesChart } from "./components/SalesChart";
+import { OrdersByCategoryChart } from "./components/OrdersByCategoryChart";
+import { RecentOrdersTable } from "./components/RecentOrdersTable";
+import { FarmerRequestsTable } from "./components/FarmerRequestsTable";
 import { 
-    Eye, 
-    MousePointerClick, 
-    Goal,
+    ShoppingCart,
+    Banknote,
+    Truck,
     UserPlus,
+    Package,
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
     return (
         <div className="space-y-8">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
                 <StatCard 
-                    title="Page View"
-                    value="13,647"
-                    percentage={2.3}
+                    title="Total Orders"
+                    value="1,250"
+                    percentage={2.5}
                     trend="up"
-                    period="Last Month"
-                    icon={Eye}
+                    period="vs yesterday"
+                    icon={ShoppingCart}
                 />
                  <StatCard 
-                    title="Clicks"
-                    value="9,526"
-                    percentage={8.1}
+                    title="Revenue This Week"
+                    value="₵8,420"
+                    percentage={-1.2}
+                    trend="down"
+                    period="vs last week"
+                    icon={Banknote}
+                />
+                 <StatCard 
+                    title="Active Deliveries"
+                    value="32"
+                    percentage={10}
                     trend="up"
-                    period="Last Month"
-                    icon={MousePointerClick}
+                    period="in the last hour"
+                    icon={Truck}
                 />
                  <StatCard 
-                    title="Conversions"
-                    value="976"
-                    percentage={-0.3}
-                    trend="down"
-                    period="Last Month"
-                    icon={Goal}
-                />
-                 <StatCard 
-                    title="New Users"
-                    value="$123.6k"
-                    percentage={-10.6}
-                    trend="down"
-                    period="Last Month"
+                    title="New Farmers"
+                    value="8"
+                    percentage={0}
+                    trend="up"
+                    period="this month"
                     icon={UserPlus}
+                />
+                <StatCard 
+                    title="Low Stock Products"
+                    value="15"
+                    percentage={5}
+                    trend="down"
+                    period="needs review"
+                    icon={Package}
                 />
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-1">
-                    <ConversionsChart />
+                <div className="lg:col-span-2">
+                    <SalesChart />
                 </div>
-                 <div className="lg:col-span-2">
-                    <PerformanceChart />
+                 <div className="lg:col-span-1">
+                    <OrdersByCategoryChart />
                 </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2">
-                     <TopPages />
+                     <RecentOrdersTable />
                 </div>
                 <div className="lg:col-span-1">
-                    <SessionByBrowser />
+                    <FarmerRequestsTable />
                 </div>
             </div>
         </div>
