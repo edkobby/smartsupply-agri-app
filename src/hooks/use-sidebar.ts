@@ -1,7 +1,7 @@
 
 "use client"
 
-import * as React from "react"
+import React, { createContext, useContext, useState, ReactNode } from "react";
 
 type SidebarContextType = {
   isSidebarOpen: boolean;
@@ -9,10 +9,10 @@ type SidebarContextType = {
   toggleSidebar: () => void;
 };
 
-const SidebarContext = React.createContext<SidebarContextType | undefined>(undefined);
+const SidebarContext = createContext<SidebarContextType | undefined>(undefined);
 
-export const SidebarProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isSidebarOpen, setSidebarOpen] = React.useState(false);
+export const SidebarProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   const toggleSidebar = () => {
     setSidebarOpen(prev => !prev);
@@ -23,10 +23,10 @@ export const SidebarProvider: React.FC<{ children: React.ReactNode }> = ({ child
       {children}
     </SidebarContext.Provider>
   );
-}
+};
 
 export function useSidebar() {
-  const context = React.useContext(SidebarContext);
+  const context = useContext(SidebarContext);
   if (context === undefined) {
     throw new Error("useSidebar must be used within a SidebarProvider");
   }
