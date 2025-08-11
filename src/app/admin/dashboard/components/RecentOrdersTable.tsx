@@ -23,6 +23,7 @@ import {
   } from "@/components/ui/table"
   import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
+import { cn } from "@/lib/utils"
 
 const orders = [
     { id: 'SS-2024001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: '/avatars/01.png', total: 42.99, status: 'Shipped' },
