@@ -102,3 +102,20 @@ export interface Customer {
     totalSpent: number;
     status: 'Active' | 'New' | 'Inactive';
 }
+
+export interface HeroSlide {
+  image: string;
+  alt: string;
+  hint: string;
+  badge: string;
+  title: string;
+  description: string;
+  primaryCta: {
+    text: string;
+    link: string;
+  };
+  secondaryCta: {
+    text: string;
+    link: string;
+  };
+}

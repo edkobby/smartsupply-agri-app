@@ -1,6 +1,6 @@
 
 
-import type { Product, Category, Testimonial, Farm, Brand, BlogPost, Order, Address } from './types';
+import type { Product, Category, Testimonial, Farm, Brand, BlogPost, Order, Address, HeroSlide } from './types';
 
 export const categories: Category[] = [
   { id: 'fruits', name: 'Fruits', image: 'https://placehold.co/80x80.png', dataAiHint: 'fruits basket' },
@@ -431,4 +431,120 @@ export const userAddresses: Address[] = [
         phone: '(123) 555-0199',
         isDefault: false,
     }
-]
+];
+
+
+export const heroSlides: HeroSlide[] = [
+  {
+    image: 'https://images.unsplash.com/photo-1619566636858-58a745811d21?q=80&w=2940&auto=format&fit=crop',
+    alt: 'A farmer in a lush green field holding a crate of fresh vegetables',
+    hint: 'farmer fresh vegetables',
+    badge: 'FARM-FRESH DAILY',
+    title: 'Straight from the Farm, to You',
+    description: "Discover the freshest, locally-sourced vegetables delivered directly to your doorstep. Taste the difference quality makes.",
+    primaryCta: {
+      text: 'Shop Vegetables',
+      link: '/products?category=vegetables',
+    },
+    secondaryCta: {
+      text: 'Find a Farm',
+      link: '/farms',
+    },
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1601252323199-18c0cd15a31a?q=80&w=2832&auto=format&fit=crop',
+    alt: 'A vibrant assortment of fresh fruits',
+    hint: 'fresh fruits',
+    badge: 'SWEET & JUICY',
+    title: 'A Symphony of Fruits',
+    description: "Explore our wide selection of seasonal and exotic fruits, picked at the peak of ripeness for maximum flavor.",
+    primaryCta: {
+      text: 'Shop Fruits',
+      link: '/products?category=fruits',
+    },
+    secondaryCta: {
+      text: 'Our Mission',
+      link: '/about',
+    },
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1505672203323-915e8b4d82f7?q=80&w=2940&auto=format&fit=crop',
+    alt: 'A field of golden grain ready for harvest',
+    hint: 'grain field',
+    badge: 'HEART OF THE HARVEST',
+    title: 'Wholesome Grains & Cereals',
+    description: "From nutritious oats to hearty wheat, stock your pantry with the finest grains sourced from local fields.",
+    primaryCta: {
+      text: 'Browse Grains',
+      link: '/products?category=grains',
+    },
+    secondaryCta: {
+      text: 'Learn More',
+      link: '/about',
+    },
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2940&auto=format&fit=crop',
+    alt: 'A basket filled with fresh organic produce',
+    hint: 'organic produce',
+    badge: 'CERTIFIED ORGANIC',
+    title: 'Pure Goodness, Grown Naturally',
+    description: 'From organic greens to natural dairy, find everything you need for a healthy, sustainable lifestyle.',
+    primaryCta: {
+      text: 'Shop Organic',
+      link: '/products?category=organic',
+    },
+    secondaryCta: {
+      text: 'Our Standards',
+      link: '/about',
+    },
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1586201375822-52c674c5e8b4?q=80&w=2940&auto=format&fit=crop',
+    alt: 'A person holding a handful of quality seeds',
+    hint: 'seeds planting',
+    badge: 'FOR OUR FARMERS',
+    title: 'Quality Seeds for Great Yields',
+    description: "Start your season right with our high-quality, tested seeds for a variety of crops.",
+    primaryCta: {
+      text: 'Shop Seeds',
+      link: '/products?category=seeds',
+    },
+    secondaryCta: {
+      text: 'Farmer Services',
+      link: '/services',
+    },
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1615114811284-956662d93704?q=80&w=2940&auto=format&fit=crop',
+    alt: 'Bags of fertilizer stacked neatly',
+    hint: 'fertilizer bags',
+    badge: 'FARM ESSENTIALS',
+    title: 'Nourish Your Soil',
+    description: "Boost your crop health and productivity with our range of organic and conventional fertilizers.",
+    primaryCta: {
+      text: 'Shop Fertilizers',
+      link: '/products?category=fertilizers',
+    },
+    secondaryCta: {
+      text: 'Soil Health Tips',
+      link: '/blog',
+    },
+  },
+   {
+    image: 'https://images.unsplash.com/photo-1621443431955-8a27488c9462?q=80&w=2940&auto=format&fit=crop',
+    alt: 'Farming tools organized in a workshop',
+    hint: 'farming tools',
+    badge: 'TOOLS & EQUIPMENT',
+    title: 'The Right Tools for the Job',
+    description: "From hand tools to light machinery, find reliable equipment to make your farm work more efficient.",
+    primaryCta: {
+      text: 'Browse Equipment',
+      link: '/products?category=tools',
+    },
+    secondaryCta: {
+      text: 'Equipment Rental',
+      link: '/equipment-rental',
+    },
+  },
+];
