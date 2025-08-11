@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { 
   LayoutDashboard, 
@@ -145,11 +145,12 @@ export const AdminSidebar = () => {
 
     const SidebarContent = () => (
         <div className="flex flex-col h-full">
-            <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
+            <SheetHeader className="p-4 border-b border-sidebar-border h-16 flex items-center">
                 <Link href="/admin/dashboard">
                     <Logo className="[&>span]:text-white" />
                 </Link>
-            </div>
+                <SheetTitle className="sr-only">Admin Navigation Menu</SheetTitle>
+            </SheetHeader>
             <div className="flex-grow">
                 <SidebarNav />
             </div>
