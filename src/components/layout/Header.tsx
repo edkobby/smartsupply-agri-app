@@ -339,7 +339,7 @@ export function Header() {
                 <CartDrawer />
             </Sheet>
              <Button variant="ghost" size="icon" asChild>
-                <Link href="/dashboard/account" aria-label="My Account">
+                <Link href="/login" aria-label="Login / Register">
                     <User className="h-6 w-6 text-primary hover:text-secondary" />
                 </Link>
             </Button>
