@@ -91,3 +91,14 @@ export interface Address {
   phone: string;
   isDefault: boolean;
 }
+
+export interface Customer {
+    id: string;
+    name: string;
+    email: string;
+    avatar: string;
+    location: string;
+    orders: number;
+    totalSpent: number;
+    status: 'Active' | 'New' | 'Inactive';
+}
