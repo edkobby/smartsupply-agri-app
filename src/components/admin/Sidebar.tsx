@@ -94,6 +94,11 @@ const SidebarNav = () => {
     );
   }
 
+  const navLinkClasses = "w-full justify-start gap-3 h-10 text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/10";
+  const activeLinkClasses = "bg-sidebar-accent/20 text-sidebar-foreground font-semibold";
+  const collapsibleTriggerClasses = "w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground/80 hover:text-sidebar-foreground";
+
+
   return (
     <ScrollArea className="h-full">
         <nav className={cn("flex flex-col gap-1 p-4")}>
@@ -101,23 +106,20 @@ const SidebarNav = () => {
             item.subItems ? (
                 <Collapsible key={item.label} open={openCollapsibles.includes(item.label)} onOpenChange={() => toggleCollapsible(item.label)}>
                     <CollapsibleTrigger asChild>
-                        <Button
-                            variant={'ghost'}
-                            className="w-full justify-start gap-3 h-11 text-base font-semibold"
-                        >
-                            <item.icon className="h-5 w-5 text-primary/70" />
+                        <Button variant={'ghost'} className={collapsibleTriggerClasses}>
+                            <item.icon className="h-5 w-5" />
                             {item.label}
                             <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", openCollapsibles.includes(item.label) && 'rotate-180')}/>
                         </Button>
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="pl-8 space-y-1 mt-1">
+                    <CollapsibleContent className="pl-6 space-y-1 mt-1 border-l-2 border-sidebar-accent/20 ml-3">
                         {item.subItems.map(subItem => (
                             <Link key={subItem.href} href={subItem.href}>
                                 <Button
-                                    variant={pathname === subItem.href ? 'secondary' : 'ghost'}
-                                    className="w-full justify-start gap-3 h-10"
+                                    variant={'ghost'}
+                                    className={cn(navLinkClasses, pathname === subItem.href && activeLinkClasses, "h-9")}
                                 >
-                                    <subItem.icon className="h-4 w-4 text-primary/70" />
+                                    <subItem.icon className="h-4 w-4" />
                                     <span className="text-sm font-medium">{subItem.label}</span>
                                 </Button>
                             </Link>
@@ -127,10 +129,10 @@ const SidebarNav = () => {
             ) : (
                 <Link key={item.href} href={item.href}>
                 <Button
-                    variant={pathname === item.href ? 'secondary' : 'ghost'}
-                    className="w-full justify-start gap-3 h-11"
+                    variant={'ghost'}
+                    className={cn(navLinkClasses, pathname === item.href && activeLinkClasses, "h-11 text-base font-semibold")}
                 >
-                    <item.icon className="h-5 w-5 text-primary/70" />
+                    <item.icon className="h-5 w-5" />
                     <span className="text-base font-semibold">{item.label}</span>
                 </Button>
                 </Link>
@@ -147,16 +149,16 @@ export const AdminSidebar = () => {
     if (isMobile) {
         return (
              <Sheet open={openMobile} onOpenChange={setOpenMobile}>
-                <SheetContent side="left" className="p-0 w-72 bg-white">
-                    <SheetHeader className="p-4 border-b">
+                <SheetContent side="left" className="p-0 w-72 bg-sidebar text-sidebar-foreground">
+                    <SheetHeader className="p-4 border-b border-sidebar-border">
                          <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
                         <Link href="/admin/dashboard">
-                            <Logo />
+                            <Logo className="[&>span]:text-white"/>
                         </Link>
                     </SheetHeader>
                     <SidebarNav />
-                    <div className="absolute bottom-0 w-full p-2 border-t bg-gray-50">
-                    <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-destructive hover:text-destructive">
+                    <div className="absolute bottom-0 w-full p-2 border-t border-sidebar-border">
+                    <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/10">
                         <LogOut className="h-5 w-5" />
                         <span>Logout</span>
                     </Button>
@@ -167,17 +169,17 @@ export const AdminSidebar = () => {
     }
 
   return (
-      <aside className="hidden lg:flex flex-col w-72 bg-white border-r h-screen sticky top-0">
-        <div className="p-4 border-b h-16 flex items-center">
+      <aside className="hidden lg:flex flex-col w-72 bg-sidebar text-sidebar-foreground border-r border-sidebar-border h-screen sticky top-0 shadow-lg">
+        <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
           <Link href="/admin/dashboard">
-            <Logo />
+            <Logo className="[&>span]:text-white" />
           </Link>
         </div>
         <div className="flex-grow">
           <SidebarNav />
         </div>
-        <div className="p-2 border-t bg-gray-50">
-            <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-destructive hover:text-destructive">
+        <div className="p-2 border-t border-sidebar-border">
+            <Button variant="ghost" className="w-full justify-start gap-3 h-11 text-base font-semibold text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/10">
                 <LogOut className="h-5 w-5" />
                 <span>Logout</span>
             </Button>

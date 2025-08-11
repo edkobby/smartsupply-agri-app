@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -24,6 +25,13 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 152 63% 22%;
     --radius: 0.5rem;
+
+    --sidebar-background: 152 63% 22%; /* Deep Green #17593D */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-accent: 36 100% 50%; /* Light Orange #FFAA00 */
+    --sidebar-accent-foreground: 152 63% 15%;
+    --sidebar-border: 152 63% 28%; /* Slightly lighter green for borders */
+    --sidebar-ring: 36 100% 50%;
   }
 
   .dark {
@@ -46,6 +54,13 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 152 63% 22%;
+
+    --sidebar-background: 152 63% 18%; 
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-accent: 36 100% 50%;
+    --sidebar-accent-foreground: 152 63% 10%;
+    --sidebar-border: 152 63% 24%;
+    --sidebar-ring: 36 100% 50%;
   }
 }
 
