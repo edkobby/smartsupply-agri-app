@@ -1,7 +1,7 @@
 
 import { AdminHeader } from '@/components/admin/Header';
 import { AdminSidebar } from '@/components/admin/Sidebar';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/hooks/use-sidebar';
 
 export default function AdminLayout({
   children,
@@ -10,7 +10,7 @@ export default function AdminLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="min-h-screen bg-gray-100/30 flex">
+      <div className="min-h-screen bg-gray-100/30 flex dark:bg-background">
         <AdminSidebar />
         <div className="flex-1 flex flex-col">
           <AdminHeader />

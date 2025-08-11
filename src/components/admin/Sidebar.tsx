@@ -30,7 +30,7 @@ import {
 import { ScrollArea } from '../ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { useState } from 'react';
-import { useSidebar } from '@/hooks/use-sidebar';
+import { useSidebar } from '../../hooks/use-sidebar';
 
 const sidebarNavItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
