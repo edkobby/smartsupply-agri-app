@@ -26,11 +26,11 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 const orders = [
-    { id: 'SS-2024001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: '/avatars/01.png', total: 42.99, status: 'Shipped' },
-    { id: 'SS-2024002', name: 'Jackson Lee', email: 'jackson.lee@email.com', avatar: '/avatars/02.png', total: 99.50, status: 'Processing' },
-    { id: 'SS-2024003', name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', avatar: '/avatars/03.png', total: 125.00, status: 'Shipped' },
-    { id: 'SS-2024004', name: 'William Kim', email: 'will@email.com', avatar: '/avatars/04.png', total: 25.80, status: 'Delivered' },
-    { id: 'SS-2024005', name: 'Sophia Davis', email: 'sophia.davis@email.com', avatar: '/avatars/05.png', total: 75.25, status: 'Cancelled' },
+    { id: 'SS-2024001', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: 'https://i.pravatar.cc/150?u=olivia-martin', total: 42.99, status: 'Shipped' },
+    { id: 'SS-2024002', name: 'Jackson Lee', email: 'jackson.lee@email.com', avatar: 'https://i.pravatar.cc/150?u=jackson-lee', total: 99.50, status: 'Processing' },
+    { id: 'SS-2024003', name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', avatar: 'https://i.pravatar.cc/150?u=isabella-nguyen', total: 125.00, status: 'Shipped' },
+    { id: 'SS-2024004', name: 'William Kim', email: 'will@email.com', avatar: 'https://i.pravatar.cc/150?u=william-kim', total: 25.80, status: 'Delivered' },
+    { id: 'SS-2024005', name: 'Sophia Davis', email: 'sophia.davis@email.com', avatar: 'https://i.pravatar.cc/150?u=sophia-davis', total: 75.25, status: 'Cancelled' },
 ]
   
   export function RecentOrdersTable() {
@@ -64,19 +64,28 @@ const orders = [
               {orders.map(order => (
                 <TableRow key={order.id}>
                     <TableCell>
-                        <div className="font-medium">{order.name}</div>
-                        <div className="hidden text-sm text-muted-foreground md:inline">
-                        {order.email}
+                        <div className="flex items-center gap-3">
+                           <Avatar className="h-9 w-9">
+                              <AvatarImage src={order.avatar} alt={order.name} data-ai-hint="person portrait" />
+                              <AvatarFallback>{order.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <div className="font-medium">{order.name}</div>
+                                <div className="hidden text-sm text-muted-foreground md:inline">
+                                {order.email}
+                                </div>
+                            </div>
                         </div>
                     </TableCell>
                     <TableCell>
                         <Badge 
                             variant={order.status === 'Cancelled' ? 'destructive' : 'default'}
                             className={cn(
-                                order.status === 'Shipped' && 'bg-blue-500/20 text-blue-700',
-                                order.status === 'Processing' && 'bg-yellow-500/20 text-yellow-700',
-                                order.status === 'Delivered' && 'bg-green-500/20 text-green-700',
-                                'border-none'
+                                'border-transparent',
+                                order.status === 'Shipped' && 'bg-blue-500/20 text-blue-700 hover:bg-blue-500/30',
+                                order.status === 'Processing' && 'bg-yellow-500/20 text-yellow-700 hover:bg-yellow-500/30',
+                                order.status === 'Delivered' && 'bg-green-500/20 text-green-700 hover:bg-green-500/30',
+                                order.status === 'Cancelled' && 'bg-red-500/20 text-red-700 hover:bg-red-500/30'
                             )}
                         >
                             {order.status}

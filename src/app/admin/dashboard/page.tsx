@@ -1,21 +1,27 @@
 
 import { StatCard } from "@/components/admin/StatCard";
-import { SalesChart } from "./components/SalesChart";
-import { OrdersByCategoryChart } from "./components/OrdersByCategoryChart";
+import { PerformanceChart } from "@/components/admin/PerformanceChart";
+import { ConversionsChart } from "@/components/admin/ConversionsChart";
 import { RecentOrdersTable } from "./components/RecentOrdersTable";
 import { FarmerRequestsTable } from "./components/FarmerRequestsTable";
+import { SessionByBrowser } from "@/components/admin/SessionByBrowser";
+import { TopPages } from "@/components/admin/TopPages";
 import { 
     ShoppingCart,
     Banknote,
     Truck,
     UserPlus,
     Package,
+    Clock,
+    RefreshCw,
+    FileText,
+    Hourglass
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
     return (
         <div className="space-y-8">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <StatCard 
                     title="Total Orders"
                     value="1,250"
@@ -49,29 +55,62 @@ export default function AdminDashboardPage() {
                     icon={UserPlus}
                 />
                 <StatCard 
-                    title="Low Stock Products"
-                    value="15"
-                    percentage={5}
+                    title="Pending Orders"
+                    value="45"
+                    percentage={15}
+                    trend="up"
+                    period="needs action"
+                    icon={Clock}
+                />
+                 <StatCard 
+                    title="Refund Requests"
+                    value="5"
+                    percentage={-50}
                     trend="down"
+                    period="vs last week"
+                    icon={RefreshCw}
+                />
+                 <StatCard 
+                    title="Farmer Applications"
+                    value="12"
+                    percentage={0}
+                    trend="up"
+                    period="in review"
+                    icon={FileText}
+                />
+                <StatCard 
+                    title="Logistics Delays"
+                    value="3"
+                    percentage={200}
+                    trend="up"
                     period="needs review"
-                    icon={Package}
+                    icon={Hourglass}
                 />
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2">
-                    <SalesChart />
+                    <PerformanceChart />
                 </div>
                  <div className="lg:col-span-1">
-                    <OrdersByCategoryChart />
+                    <ConversionsChart />
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2">
                      <RecentOrdersTable />
                 </div>
                 <div className="lg:col-span-1">
+                     <SessionByBrowser />
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <TopPages />
+                </div>
+                <div>
                     <FarmerRequestsTable />
                 </div>
             </div>
