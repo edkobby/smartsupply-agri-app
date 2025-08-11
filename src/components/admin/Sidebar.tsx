@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { 
   LayoutDashboard, 
@@ -13,10 +13,8 @@ import {
   Tractor,
   Package,
   ShoppingCart,
-  AreaChart,
   Settings,
   LogOut,
-  Menu,
   ChevronDown,
   FileCheck2,
   Truck,
@@ -32,7 +30,7 @@ import {
 import { ScrollArea } from '../ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { useState } from 'react';
-import { useSidebar } from '../ui/sidebar';
+import { useSidebar } from '@/hooks/use-sidebar';
 
 const sidebarNavItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -143,10 +141,10 @@ const SidebarNav = () => {
 };
 
 export const AdminSidebar = () => {
-    const { isMobile, openMobile, setOpenMobile } = useSidebar();
+    const { isSidebarOpen, setSidebarOpen } = useSidebar();
 
     const SidebarContent = () => (
-        <>
+        <div className="flex flex-col h-full">
             <div className="p-4 border-b border-sidebar-border h-16 flex items-center">
                 <Link href="/admin/dashboard">
                     <Logo className="[&>span]:text-white" />
@@ -161,27 +159,20 @@ export const AdminSidebar = () => {
                     <span>Logout</span>
                 </Button>
             </div>
-        </>
+        </div>
     );
-
-    if (isMobile) {
-        return (
-             <Sheet open={openMobile} onOpenChange={setOpenMobile}>
-                <SheetContent side="left" className="p-0 w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground">
-                    <SheetHeader>
-                         <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
-                    </SheetHeader>
-                    <div className="flex flex-col h-full">
-                        <SidebarContent />
-                    </div>
+    
+    return (
+        <>
+            <aside className="hidden lg:flex flex-col w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground border-r border-sidebar-border h-screen sticky top-0 shadow-lg">
+              <SidebarContent />
+            </aside>
+            
+            <Sheet open={isSidebarOpen} onOpenChange={setSidebarOpen}>
+                <SheetContent side="left" className="p-0 w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground lg:hidden">
+                    <SidebarContent />
                 </SheetContent>
             </Sheet>
-        )
-    }
-
-  return (
-      <aside className="hidden lg:flex flex-col w-72 bg-gradient-to-b from-sidebar-start to-sidebar-end text-sidebar-foreground border-r border-sidebar-border h-screen sticky top-0 shadow-lg">
-        <SidebarContent />
-      </aside>
-  );
+        </>
+    );
 };
