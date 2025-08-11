@@ -34,6 +34,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useTheme } from "@/hooks/use-theme";
 
 const settingsFormSchema = z.object({
   orderUpdates: z.boolean().default(true),
@@ -43,6 +44,7 @@ const settingsFormSchema = z.object({
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   const form = useForm<z.infer<typeof settingsFormSchema>>({
     resolver: zodResolver(settingsFormSchema),
@@ -123,7 +125,7 @@ export default function SettingsPage() {
         <CardContent className="space-y-6">
             <div className="space-y-2">
                 <Label htmlFor="theme">Theme</Label>
-                <Select defaultValue="system">
+                <Select value={theme} onValueChange={setTheme}>
                     <SelectTrigger id="theme">
                         <SelectValue placeholder="Select theme" />
                     </SelectTrigger>
