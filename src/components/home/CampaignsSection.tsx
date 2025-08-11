@@ -25,7 +25,7 @@ const campaigns = [
     image: "https://images.unsplash.com/photo-1628088062854-37a1e856373b?q=80&w=600&auto=format&fit=crop",
     title: "Farm Dairy",
     subtitle: "UPTO 45% OFF",
-    link: "/products?category=dairy",
+    link: "/products?category=dairy-eggs",
     bgColor: "bg-blue-100",
     buttonColor: "bg-blue-500 hover:bg-blue-600",
     dataAiHint: "dairy products"
@@ -59,7 +59,8 @@ export function CampaignsSection() {
                 <Image
                   src={campaign.image}
                   alt={campaign.title}
-                  fill
+                  width={150}
+                  height={150}
                   className="object-contain opacity-80"
                   data-ai-hint={campaign.dataAiHint}
                 />
