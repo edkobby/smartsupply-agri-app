@@ -1,6 +1,7 @@
 
 "use client";
 
+import * as React from "react";
 import {
   Table,
   TableBody,
@@ -12,7 +13,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, ArrowUpDown } from "lucide-react";
+import { MoreHorizontal, ArrowUpDown, Eye, Edit, Trash2 } from "lucide-react";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -21,7 +22,28 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { 
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import type { Customer } from "@/lib/types";
+import { CustomerForm } from "./CustomerForm";
+import { useToast } from "@/hooks/use-toast";
 
 const customers: Customer[] = [
     { id: '1', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: 'https://i.pravatar.cc/150?u=olivia-martin', location: 'Accra, Ghana', orders: 12, totalSpent: 1250.75, status: 'Active' },
@@ -33,6 +55,23 @@ const customers: Customer[] = [
 ];
 
 export function CustomersTable() {
+    const { toast } = useToast();
+
+    const handleViewDetails = (customerName: string) => {
+        toast({
+            title: "Feature Coming Soon",
+            description: `Details for ${customerName} will be available here.`,
+        });
+    }
+
+    const handleDelete = (customerName: string) => {
+        toast({
+            title: "Customer Deleted",
+            description: `${customerName} has been removed successfully.`,
+            variant: "destructive",
+        })
+    }
+
     return (
          <Table>
             <TableHeader>
@@ -43,7 +82,7 @@ export function CustomersTable() {
                 <TableHead className="hidden sm:table-cell">
                   Status
                 </TableHead>
-                <TableHead className="hidden md:table-cell">
+                <TableHead>
                     <Button variant="ghost" className="px-2">
                         Orders <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
@@ -80,32 +119,64 @@ export function CustomersTable() {
                             {customer.status}
                         </Badge>
                     </TableCell>
-                    <TableCell className="hidden md:table-cell text-center font-medium">
+                    <TableCell className="text-center font-medium">
                         {customer.orders}
                     </TableCell>
                     <TableCell className="text-right font-medium">
                        ₵{customer.totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </TableCell>
                     <TableCell>
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                            <Button
-                                aria-haspopup="true"
-                                size="icon"
-                                variant="ghost"
-                            >
-                                <MoreHorizontal className="h-4 w-4" />
-                                <span className="sr-only">Toggle menu</span>
-                            </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem>View Details</DropdownMenuItem>
-                            <DropdownMenuItem>Edit</DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                        <Dialog>
+                            <AlertDialog>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                                            <MoreHorizontal className="h-4 w-4" />
+                                            <span className="sr-only">Toggle menu</span>
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                        <DropdownMenuItem onSelect={() => handleViewDetails(customer.name)}>
+                                            <Eye className="mr-2 h-4 w-4" />
+                                            View Details
+                                        </DropdownMenuItem>
+                                        <DialogTrigger asChild>
+                                            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                                <Edit className="mr-2 h-4 w-4" />
+                                                Edit
+                                            </DropdownMenuItem>
+                                        </DialogTrigger>
+                                        <DropdownMenuSeparator />
+                                        <AlertDialogTrigger asChild>
+                                             <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={(e) => e.preventDefault()}>
+                                                <Trash2 className="mr-2 h-4 w-4" />
+                                                Delete
+                                            </DropdownMenuItem>
+                                        </AlertDialogTrigger>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            This action cannot be undone. This will permanently delete {customer.name}'s account and remove their data from our servers.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => handleDelete(customer.name)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                            <DialogContent className="sm:max-w-[480px]">
+                                <DialogHeader>
+                                    <DialogTitle>Edit Customer</DialogTitle>
+                                    <DialogDescription>Update the details for {customer.name}.</DialogDescription>
+                                </DialogHeader>
+                                <CustomerForm customer={customer} />
+                            </DialogContent>
+                        </Dialog>
                     </TableCell>
                 </TableRow>
               ))}
