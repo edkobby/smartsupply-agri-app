@@ -45,7 +45,7 @@ export function HeroSection() {
                   priority={index === 0}
                   data-ai-hint={slide.hint}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
                 <div className="container mx-auto px-4 relative z-10">
                   <div className="max-w-2xl">
                     <div className="inline-block bg-accent text-white font-semibold py-1 px-3 rounded-md text-sm mb-4 animate-fade-in-up">
@@ -71,7 +71,7 @@ export function HeroSection() {
                         asChild
                         size="lg"
                         variant="accent"
-                        className="px-8 py-6 text-base font-semibold transition-transform hover:scale-105 rounded-md"
+                        className="px-8 py-6 text-base font-semibold transition-transform hover:scale-105 rounded-full"
                       >
                         <Link href={slide.primaryCta.link}>
                           {slide.primaryCta.text}{' '}
@@ -82,7 +82,7 @@ export function HeroSection() {
                         asChild
                         size="lg"
                         variant="outline"
-                        className="border-white text-white hover:bg-white hover:text-primary px-8 py-6 text-base font-semibold transition-transform hover:scale-105 bg-white/10 backdrop-blur-sm rounded-md"
+                        className="border-white text-white hover:bg-white hover:text-primary px-8 py-6 text-base font-semibold transition-transform hover:scale-105 bg-white/10 backdrop-blur-sm rounded-full"
                       >
                         <Link href={slide.secondaryCta.link}>
                           {slide.secondaryCta.text}
