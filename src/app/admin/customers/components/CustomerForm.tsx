@@ -40,6 +40,13 @@ export function CustomerForm({ customer, onSuccess }: CustomerFormProps) {
         }
     }
 
+    const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            setAvatarUrl(URL.createObjectURL(file));
+        }
+    }
+
     return (
         <form onSubmit={handleSubmit} className="space-y-6 pt-4">
             <div className="space-y-2 flex items-center gap-4">
@@ -48,13 +55,14 @@ export function CustomerForm({ customer, onSuccess }: CustomerFormProps) {
                     <AvatarFallback>{customer?.name?.charAt(0) || 'U'}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1 space-y-2">
-                    <Label htmlFor="avatar">Avatar URL</Label>
+                    <Label htmlFor="avatar">Avatar</Label>
                     <Input 
                         id="avatar" 
-                        name="avatar" 
-                        defaultValue={customer?.avatar} 
-                        placeholder="https://example.com/avatar.png"
-                        onChange={(e) => setAvatarUrl(e.target.value)}
+                        name="avatar"
+                        type="file"
+                        accept="image/*"
+                        onChange={handleAvatarChange}
+                        className="file:text-primary file:font-semibold"
                     />
                 </div>
             </div>
