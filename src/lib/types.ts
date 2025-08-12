@@ -45,6 +45,14 @@ export interface Farm {
   rating: number;
   reviews: number;
   dataAiHint?: string;
+  email?: string;
+  phone?: string;
+  status?: 'Active' | 'Pending' | 'Inactive';
+  productsCount?: number;
+  totalSales?: number;
+  contactName?: string;
+  description?: string;
+  coverImage?: string;
 }
 
 export interface Brand {

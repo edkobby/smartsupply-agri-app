@@ -250,12 +250,12 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const farms: Farm[] = [
-    { id: '1', name: 'Green Valley Organics', logo: 'https://placehold.co/150x50.png', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 124, dataAiHint: 'farm logo' },
-    { id: '2', name: 'Sunshine Farms', logo: 'https://placehold.co/150x50.png', location: 'Oakdale', management: 'Self-managed', rating: 4.9, reviews: 210, dataAiHint: 'farm logo' },
-    { id: '3', name: 'Homestead Farms', logo: 'https://placehold.co/150x50.png', location: 'Maple Creek', management: 'Self-managed', rating: 4.6, reviews: 75, dataAiHint: 'farm logo' },
-    { id: '4', name: 'Evergreen Acres', logo: 'https://placehold.co/150x50.png', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 150, dataAiHint: 'farm logo' },
-    { id: '5', name: 'The Local Loaf', logo: 'https://placehold.co/150x50.png', location: 'Oakdale', management: 'Self-managed', rating: 4.7, reviews: 98, dataAiHint: 'farm logo' },
-    { id: '6', name: 'Creekside Dairy', logo: 'https://placehold.co/150x50.png', location: 'Maple Creek', management: 'Self-managed', rating: 4.9, reviews: 180, dataAiHint: 'farm logo' }
+    { id: '1', name: 'Green Valley Organics', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-1.svg', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 124, dataAiHint: 'farm logo', email: 'contact@gvo.com', phone: '024-111-2222', status: 'Active', productsCount: 2, totalSales: 25000.50, contactName: 'Adwoa Mensah', description: 'Certified organic vegetables and herbs.', coverImage: 'https://images.unsplash.com/photo-1444858291040-5c7f765d8767?q=80&w=2940&auto=format&fit=crop' },
+    { id: '2', name: 'Sunshine Farms', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-2.svg', location: 'Oakdale', management: 'Self-managed', rating: 4.9, reviews: 210, dataAiHint: 'farm logo', email: 'hello@sunshine.com', phone: '024-333-4444', status: 'Active', productsCount: 2, totalSales: 48000.00, contactName: 'Kofi Annan', description: 'The sweetest fruits and berries.', coverImage: 'https://images.unsplash.com/photo-1470162656305-6f429ba81a4e?q=80&w=2940&auto=format&fit=crop' },
+    { id: '3', name: 'Homestead Farms', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-3.svg', location: 'Maple Creek', management: 'Self-managed', rating: 4.6, reviews: 75, dataAiHint: 'farm logo', email: 'info@homestead.farm', phone: '024-555-6666', status: 'Active', productsCount: 2, totalSales: 15600.75, contactName: 'Esi Doe', description: 'Pasture-raised eggs and dairy.', coverImage: 'https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=2940&auto=format&fit=crop' },
+    { id: '4', name: 'Evergreen Acres', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-4.svg', location: 'Greenwood', management: 'SmartSupply-managed', rating: 4.8, reviews: 150, dataAiHint: 'farm logo', email: 'sales@evergreen.com', phone: '024-777-8888', status: 'Pending', productsCount: 1, totalSales: 9800.00, contactName: 'Bisi Adewale', description: 'Lush greens and specialty vegetables.', coverImage: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=2874&auto=format&fit=crop' },
+    { id: '5', name: 'The Local Loaf', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-5.svg', location: 'Oakdale', management: 'Self-managed', rating: 4.7, reviews: 98, dataAiHint: 'farm logo', email: 'baker@localloaf.com', phone: '024-999-0000', status: 'Inactive', productsCount: 1, totalSales: 12050.25, contactName: 'Chen Ling', description: 'Artisanal breads and pastries.', coverImage: 'https://images.unsplash.com/photo-1500595046743-cd27a16e443c?q=80&w=2942&auto=format&fit=crop' },
+    { id: '6', name: 'Creekside Dairy', logo: 'https://smartsupplyagridemo.netlify.app/assets/images/brands/farm-1.svg', location: 'Maple Creek', management: 'Self-managed', rating: 4.9, reviews: 180, dataAiHint: 'farm logo', email: 'support@creekside.com', phone: '024-123-7890', status: 'Active', productsCount: 0, totalSales: 22300.00, contactName: 'Femi Williams', description: 'Fresh milk, cheese, and yogurt.', coverImage: 'https://images.unsplash.com/photo-1505672203323-915e8b4d82f7?q=80&w=2940&auto=format&fit=crop' }
 ];
 
 export const brands: Brand[] = [
@@ -436,7 +436,7 @@ export const userAddresses: Address[] = [
 
 export const heroSlides: HeroSlide[] = [
   {
-    image: '/images/hero/farmer2.jpg',
+    image: '/images/hero/imgi_5_african-man-harvesting-vegetables_23-2151441271-min.jpg',
     alt: 'A farmer in a lush green field holding a crate of fresh vegetables',
     hint: 'farmer fresh vegetables',
     badge: 'FARM-FRESH DAILY',

@@ -41,9 +41,6 @@ const sidebarNavItems = [
     subItems: [
         { href: '/admin/customers', label: 'Customers', icon: Users },
         { href: '/admin/farmers', label: 'Farmers', icon: Tractor },
-        { href: '/admin/products', label: 'Products', icon: Package },
-        { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
-        { href: '/admin/storefront-requests', label: 'Storefront Requests', icon: FileCheck2 },
     ]
   },
   { 
