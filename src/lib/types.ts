@@ -101,6 +101,8 @@ export interface Customer {
     orders: number;
     totalSpent: number;
     status: 'Active' | 'New' | 'Inactive';
+    phone?: string;
+    notes?: string;
 }
 
 export interface HeroSlide {

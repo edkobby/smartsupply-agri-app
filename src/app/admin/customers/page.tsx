@@ -37,6 +37,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function AdminCustomersPage() {
     const { toast } = useToast();
+    const [isAddCustomerOpen, setIsAddCustomerOpen] = React.useState(false);
 
     const handleExport = () => {
         toast({
@@ -61,7 +62,7 @@ export default function AdminCustomersPage() {
                         Export
                         </span>
                     </Button>
-                    <Dialog>
+                    <Dialog open={isAddCustomerOpen} onOpenChange={setIsAddCustomerOpen}>
                         <DialogTrigger asChild>
                             <Button size="sm" className="h-9 gap-1">
                                 <PlusCircle className="h-3.5 w-3.5" />
@@ -70,12 +71,12 @@ export default function AdminCustomersPage() {
                                 </span>
                             </Button>
                         </DialogTrigger>
-                        <DialogContent className="sm:max-w-[480px]">
+                        <DialogContent className="sm:max-w-2xl">
                              <DialogHeader>
                                 <DialogTitle>Add New Customer</DialogTitle>
                                 <DialogDescription>Fill out the form below to create a new customer profile.</DialogDescription>
                             </DialogHeader>
-                            <CustomerForm />
+                            <CustomerForm onSuccess={() => setIsAddCustomerOpen(false)} />
                         </DialogContent>
                     </Dialog>
                 </div>
