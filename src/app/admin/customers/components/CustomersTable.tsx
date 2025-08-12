@@ -44,6 +44,7 @@ import {
 import type { Customer } from "@/lib/types";
 import { CustomerForm } from "./CustomerForm";
 import { useToast } from "@/hooks/use-toast";
+import { CustomerDetails } from "./CustomerDetails";
 
 const customers: Customer[] = [
     { id: '1', name: 'Olivia Martin', email: 'olivia.martin@email.com', avatar: 'https://i.pravatar.cc/150?u=olivia-martin', location: 'Accra, Ghana', orders: 12, totalSpent: 1250.75, status: 'Active' },
@@ -56,13 +57,6 @@ const customers: Customer[] = [
 
 export function CustomersTable() {
     const { toast } = useToast();
-
-    const handleViewDetails = (customerName: string) => {
-        toast({
-            title: "Feature Coming Soon",
-            description: `Details for ${customerName} will be available here.`,
-        });
-    }
 
     const handleDelete = (customerName: string) => {
         toast({
@@ -137,10 +131,12 @@ export function CustomersTable() {
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end">
                                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                        <DropdownMenuItem onSelect={() => handleViewDetails(customer.name)}>
-                                            <Eye className="mr-2 h-4 w-4" />
-                                            View Details
-                                        </DropdownMenuItem>
+                                        <DialogTrigger asChild>
+                                            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                                <Eye className="mr-2 h-4 w-4" />
+                                                View Details
+                                            </DropdownMenuItem>
+                                        </DialogTrigger>
                                         <DialogTrigger asChild>
                                             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
                                                 <Edit className="mr-2 h-4 w-4" />
@@ -168,19 +164,19 @@ export function CustomersTable() {
                                         <AlertDialogAction onClick={() => handleDelete(customer.name)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
+                                <DialogContent className="sm:max-w-2xl">
+                                    <DialogHeader>
+                                        <DialogTitle>Customer Details</DialogTitle>
+                                        <DialogDescription>Viewing details for {customer.name}.</DialogDescription>
+                                    </DialogHeader>
+                                    <CustomerDetails customer={customer} />
+                                </DialogContent>
                             </AlertDialog>
-                            <DialogContent className="sm:max-w-[480px]">
-                                <DialogHeader>
-                                    <DialogTitle>Edit Customer</DialogTitle>
-                                    <DialogDescription>Update the details for {customer.name}.</DialogDescription>
-                                </DialogHeader>
-                                <CustomerForm customer={customer} />
-                            </DialogContent>
                         </Dialog>
                     </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-    )
+    );
 }
