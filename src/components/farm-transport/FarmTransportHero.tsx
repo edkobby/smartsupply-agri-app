@@ -16,7 +16,7 @@ export const FarmTransportHero = () => {
         <section className="relative h-[70vh] flex items-center justify-center text-white overflow-hidden">
             <div className="absolute inset-0 z-0">
                  <Image
-                    src="https://placehold.co/1920x1080.png"
+                    src="https://images.unsplash.com/photo-1616431832405-3ea236a36650?q=80&w=2940&auto=format&fit=crop"
                     alt="Truck transporting produce on a rural road"
                     fill
                     className="object-cover"

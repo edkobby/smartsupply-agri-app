@@ -20,7 +20,7 @@ export function SuperCampaignsSection() {
                             </Button>
                         </div>
                         <div className="absolute right-4 bottom-4 w-[200px] h-[200px]">
-                            <Image src="https://placehold.co/600x400.png" alt="Fresh Strawberry" fill className="object-contain" data-ai-hint="fresh strawberries" />
+                            <Image src="https://images.unsplash.com/photo-1587393855524-087f83d95c9f?q=80&w=800&auto=format&fit=crop" alt="Fresh Strawberry" fill className="object-contain" data-ai-hint="fresh strawberries" />
                         </div>
                     </div>
                      <div className="relative rounded-lg p-8 flex items-center bg-green-100/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-105">
@@ -33,7 +33,7 @@ export function SuperCampaignsSection() {
                             </Button>
                         </div>
                         <div className="absolute right-4 bottom-4 w-[200px] h-[200px]">
-                            <Image src="https://placehold.co/600x400.png" alt="Green Cabbage" fill className="object-contain" data-ai-hint="green cabbage" />
+                            <Image src="https://images.unsplash.com/photo-1569149726240-f133748e5977?q=80&w=800&auto=format&fit=crop" alt="Green Cabbage" fill className="object-contain" data-ai-hint="green cabbage" />
                         </div>
                     </div>
                 </div>

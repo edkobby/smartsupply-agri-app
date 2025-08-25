@@ -11,12 +11,12 @@ export const WelcomeBanner = ({ name }: WelcomeBannerProps) => {
     <div className="relative rounded-xl overflow-hidden p-8 flex items-center min-h-[200px] text-white">
       <div className="absolute inset-0 z-0">
         <Image 
-          src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2940&auto=format&fit=crop"
+          src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop"
           alt="Fresh produce background"
           fill
           className="object-cover"
           priority
-          data-ai-hint="organic produce"
+          data-ai-hint="fresh produce"
         />
         <div className="absolute inset-0 bg-primary/70 backdrop-blur-sm"></div>
       </div>
@@ -27,7 +27,7 @@ export const WelcomeBanner = ({ name }: WelcomeBannerProps) => {
         </Avatar>
         <div>
           <h1 className="text-3xl font-bold">Hi {name},</h1>
-          <p className="text-lg text-white/90">welcome back! Here's a quick overview of your account.</p>
+          <p className="text-lg text-white/90">welcome back to SmartSupply!</p>
         </div>
       </div>
     </div>

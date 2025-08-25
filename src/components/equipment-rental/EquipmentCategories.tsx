@@ -7,37 +7,37 @@ import { ArrowRight } from 'lucide-react';
 const equipmentCategories = [
     {
         title: "Tractors",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1594745561081-35618ac6a64e?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "farm tractor"
     },
     {
         title: "Power Tillers",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1621443431955-8a27488c9462?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "power tiller"
     },
     {
         title: "Crop Sprayers",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1627920361339-b2f5b5c5d012?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "crop sprayer"
     },
     {
         title: "Irrigation Pumps",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1525286102393-8bf942695c68?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "irrigation pump"
     },
     {
         title: "Seed Planters",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1625807971434-5b458853a8a3?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "seed planter"
     },
     {
         title: "Harvesting Machines",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1625246333195-b9d6a33cf642?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "harvester machine"
     }

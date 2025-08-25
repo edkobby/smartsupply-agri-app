@@ -8,42 +8,42 @@ const services = [
     {
         title: "Equipment Rental",
         description: "Access farming machines like tractors, tillers, and sprayers.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1594745561081-35618ac6a64e?q=80&w=800&auto=format&fit=crop",
         link: "/equipment-rental",
         dataAiHint: "farm machinery"
     },
     {
         title: "Delivery Services",
         description: "Fast and safe transport for your produce directly to customers.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800&auto=format&fit=crop",
         link: "/delivery-services",
         dataAiHint: "delivery van"
     },
     {
         title: "Storage & Warehousing",
         description: "Secure local storage centers to keep your produce fresh.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1586769852836-bc069f19e1b6?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "warehouse interior"
     },
     {
         title: "Farm-to-Market Transport",
         description: "Efficient bulk and inter-farm logistics for your harvest.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1616431832405-3ea236a36650?q=80&w=800&auto=format&fit=crop",
         link: "/farm-transport",
         dataAiHint: "truck rural road"
     },
     {
         title: "Packaging & Branding",
         description: "Custom labeling and design to make your products market-ready.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1585331471375-acd2f3a6a9b4?q=80&w=800&auto=format&fit=crop",
         link: "/packaging",
         dataAiHint: "packaged produce"
     },
     {
         title: "Logistics Management",
         description: "A fully managed supply chain service, so you can focus on farming.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1578575437130-5278e69142ae?q=80&w=800&auto=format&fit=crop",
         link: "/logistics",
         dataAiHint: "team loading goods"
     }

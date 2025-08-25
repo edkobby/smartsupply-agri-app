@@ -85,7 +85,7 @@ export function Footer() {
         <div className="container py-6 flex flex-wrap justify-between items-center text-sm text-muted-foreground gap-4">
           <p>&copy; {new Date().getFullYear()} SmartSupply Agri. All Rights Reserved.</p>
           <div className="flex items-center gap-4 transition-opacity hover:opacity-80">
-            <Image src="https://placehold.co/288x20.png" alt="Payment methods" width={288} height={20} data-ai-hint="payment methods"/>
+            <Image src="https://smartsupplyagridemo.netlify.app/assets/images/payment-methods.png" alt="Payment methods" width={288} height={20} data-ai-hint="payment methods"/>
           </div>
           <div className="flex gap-6">
             <Link href="/terms" className="hover:text-primary">Terms of Service</Link>

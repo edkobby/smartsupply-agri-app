@@ -8,42 +8,42 @@ const services = [
     {
         title: "Custom Produce Bags",
         description: "For fruits, grains, herbs, and more.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1594282498263-545c3639e4e4?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "produce bag"
     },
     {
         title: "Eco-Friendly Boxes",
         description: "For shipping, local sales, and gift sets.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1587560419429-37e408819d67?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "eco friendly box"
     },
     {
         title: "Branded Labels & Tags",
         description: "Add logos, QR codes, and product info.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1620917669809-1af03ab72863?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "branded label"
     },
     {
         title: "Tamper-Proof Seals",
         description: "For packaged dairy, juices, and sauces.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1618506455198-d21c9a63b018?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "tamper proof seal"
     },
     {
         title: "Batch & Date Coding",
         description: "Print harvest dates and batch info.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1518683554823-693df839c366?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "date coding"
     },
     {
         title: "Complete Branding Kits",
         description: "A full suite of design services for your brand.",
-        image: "https://placehold.co/800x800.png",
+        image: "https://images.unsplash.com/photo-1549499232-23b0a7263594?q=80&w=800&auto=format&fit=crop",
         link: "#",
         dataAiHint: "branding kit"
     }
