@@ -436,7 +436,7 @@ export const userAddresses: Address[] = [
 
 export const heroSlides: HeroSlide[] = [
   {
-    image: '/images/hero/imgi_5_african-man-harvesting-vegetables_23-2151441271-min.jpg',
+    image: '/images/hero/farmer1.jpg',
     alt: 'A farmer in a lush green field holding a crate of fresh vegetables',
     hint: 'farmer fresh vegetables',
     badge: 'FARM-FRESH DAILY',
